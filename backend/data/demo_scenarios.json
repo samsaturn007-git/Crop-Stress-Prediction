@@ -1,0 +1,276 @@
+[
+  {
+    "id": "demo-tomato-blight",
+    "created_at": "2026-04-12T10:30:00Z",
+    "image_path": "/demo_images/tomato_late_blight.jpg",
+    "crop_name": "Tomato",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "visual": {
+      "top_prediction": "Tomato___Late_blight",
+      "top_confidence": 0.92,
+      "top_5_predictions": [
+        { "label": "Tomato___Late_blight", "confidence": 0.92, "stress_category": "Blight" },
+        { "label": "Tomato___Early_blight", "confidence": 0.04, "stress_category": "Blight" },
+        { "label": "Tomato___Septoria_leaf_spot", "confidence": 0.02, "stress_category": "Fungal Disease" },
+        { "label": "Tomato___Leaf_Mold", "confidence": 0.01, "stress_category": "Fungal Disease" },
+        { "label": "Tomato___healthy", "confidence": 0.01, "stress_category": "Healthy" }
+      ],
+      "stress_category": "Blight",
+      "health_score": 26.4,
+      "visual_stress_score": 73.6,
+      "disease_flag": true,
+      "explanation": "Visual analysis detected Tomato Late Blight with 92.0% confidence. This is classified as Blight."
+    },
+    "weather": {
+      "current": {
+        "temperature": 38.2,
+        "humidity": 82.0,
+        "precipitation": 2.5,
+        "wind_speed": 8.3,
+        "apparent_temperature": 42.1
+      },
+      "daily_forecast": [
+        { "date": "2026-04-12", "temp_max": 39.5, "temp_min": 27.1, "precipitation_sum": 5.2, "wind_speed_max": 14.0, "et0": 5.8 },
+        { "date": "2026-04-13", "temp_max": 40.1, "temp_min": 28.0, "precipitation_sum": 0.0, "wind_speed_max": 12.5, "et0": 6.1 },
+        { "date": "2026-04-14", "temp_max": 38.8, "temp_min": 26.5, "precipitation_sum": 8.0, "wind_speed_max": 18.2, "et0": 4.9 },
+        { "date": "2026-04-15", "temp_max": 37.2, "temp_min": 25.8, "precipitation_sum": 15.0, "wind_speed_max": 22.0, "et0": 4.2 },
+        { "date": "2026-04-16", "temp_max": 36.0, "temp_min": 25.0, "precipitation_sum": 3.0, "wind_speed_max": 10.5, "et0": 5.5 },
+        { "date": "2026-04-17", "temp_max": 37.5, "temp_min": 26.2, "precipitation_sum": 0.5, "wind_speed_max": 9.0, "et0": 5.9 },
+        { "date": "2026-04-18", "temp_max": 38.0, "temp_min": 27.0, "precipitation_sum": 0.0, "wind_speed_max": 11.0, "et0": 6.0 }
+      ],
+      "severity_score": 52.3,
+      "heat_risk": 74.0,
+      "drought_risk": 15.0,
+      "waterlogging_risk": 10.0,
+      "humidity_risk": 47.0
+    },
+    "soil": {
+      "ph": 6.8,
+      "organic_carbon": 14.5,
+      "sand": 35.0,
+      "silt": 40.0,
+      "clay": 25.0,
+      "bulk_density": 1.35,
+      "cec": 18.5,
+      "nitrogen": 1.6,
+      "properties": [
+        { "name": "Soil pH", "value": 6.8, "unit": "pH", "rating": "Normal" },
+        { "name": "Organic Carbon", "value": 14.5, "unit": "g/kg", "rating": "Normal" },
+        { "name": "Sand Content", "value": 35.0, "unit": "%", "rating": "Normal" },
+        { "name": "Silt Content", "value": 40.0, "unit": "%", "rating": "Normal" },
+        { "name": "Clay Content", "value": 25.0, "unit": "%", "rating": "Normal" },
+        { "name": "Bulk Density", "value": 1.35, "unit": "kg/dm\u00b3", "rating": "Normal" },
+        { "name": "Cation Exchange Capacity", "value": 18.5, "unit": "cmol/kg", "rating": "Normal" },
+        { "name": "Nitrogen", "value": 1.6, "unit": "g/kg", "rating": "Normal" }
+      ],
+      "vulnerability_score": 12.0,
+      "texture_class": "Loam"
+    },
+    "risk_score": 78.0,
+    "risk_band": "Severe",
+    "primary_cause": "Visual Analysis",
+    "secondary_cause": "Current Weather",
+    "explanation": "Overall risk for Tomato is Severe (78/100), primarily driven by Visual Analysis. Visual analysis detected Blight (confidence 92%). Current conditions: 38.2\u00b0C, 82% humidity. Elevated heat risk detected. Secondary concern: Current Weather.",
+    "recommendations": [
+      "Apply systemic fungicide immediately to slow disease progression.",
+      "Remove and destroy all infected plant tissue; do not compost.",
+      "Improve air circulation and reduce humidity around affected plants.",
+      "Avoid overhead watering; irrigate at soil level only.",
+      "Apply preventive fungicide to nearby unaffected plants.",
+      "Plan crop rotation for next season; avoid planting same crop family.",
+      "Monitor weather forecasts and apply protective treatments before rain events.",
+      "Apply mulch (5-10 cm) around plant bases to regulate soil temperature.",
+      "Increase irrigation frequency but avoid waterlogging; prefer early morning watering.",
+      "Use shade cloth (30-50% shade) during peak heat hours if possible."
+    ],
+    "contributing_factors": [
+      { "factor": "Visual Analysis", "score": 73.6, "weight": 0.4, "description": "Blight detected with 92% confidence." },
+      { "factor": "Current Weather", "score": 52.3, "weight": 0.25, "description": "Temperature 38.2\u00b0C, humidity 82%, precipitation 2.5mm." },
+      { "factor": "Weather Forecast", "score": 56.0, "weight": 0.2, "description": "7-day forecast severity: 56/100." },
+      { "factor": "Soil Conditions", "score": 12.0, "weight": 0.15, "description": "Soil vulnerability 12/100, texture: Loam, pH: 6.8." }
+    ],
+    "warnings": [
+      "High temperature may accelerate blight progression.",
+      "Humid conditions favor fungal and oomycete pathogens."
+    ]
+  },
+  {
+    "id": "demo-corn-rust",
+    "created_at": "2026-04-12T11:15:00Z",
+    "image_path": "/demo_images/corn_common_rust.jpg",
+    "crop_name": "Maize",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "visual": {
+      "top_prediction": "Corn_(maize)___Common_rust_",
+      "top_confidence": 0.85,
+      "top_5_predictions": [
+        { "label": "Corn_(maize)___Common_rust_", "confidence": 0.85, "stress_category": "Fungal Disease" },
+        { "label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot", "confidence": 0.07, "stress_category": "Fungal Disease" },
+        { "label": "Corn_(maize)___Northern_Leaf_Blight", "confidence": 0.04, "stress_category": "Blight" },
+        { "label": "Corn_(maize)___healthy", "confidence": 0.03, "stress_category": "Healthy" },
+        { "label": "Soybean___healthy", "confidence": 0.01, "stress_category": "Healthy" }
+      ],
+      "stress_category": "Fungal Disease",
+      "health_score": 53.3,
+      "visual_stress_score": 46.7,
+      "disease_flag": true,
+      "explanation": "Visual analysis detected Corn Common Rust with 85.0% confidence. This is classified as Fungal Disease."
+    },
+    "weather": {
+      "current": {
+        "temperature": 28.0,
+        "humidity": 65.0,
+        "precipitation": 0.0,
+        "wind_speed": 12.5,
+        "apparent_temperature": 30.2
+      },
+      "daily_forecast": [
+        { "date": "2026-04-12", "temp_max": 29.0, "temp_min": 18.5, "precipitation_sum": 0.0, "wind_speed_max": 15.0, "et0": 4.5 },
+        { "date": "2026-04-13", "temp_max": 30.5, "temp_min": 19.0, "precipitation_sum": 2.5, "wind_speed_max": 13.0, "et0": 4.2 },
+        { "date": "2026-04-14", "temp_max": 27.0, "temp_min": 17.5, "precipitation_sum": 8.0, "wind_speed_max": 20.0, "et0": 3.8 },
+        { "date": "2026-04-15", "temp_max": 25.5, "temp_min": 16.0, "precipitation_sum": 12.0, "wind_speed_max": 18.0, "et0": 3.5 },
+        { "date": "2026-04-16", "temp_max": 26.0, "temp_min": 16.5, "precipitation_sum": 3.0, "wind_speed_max": 14.0, "et0": 4.0 },
+        { "date": "2026-04-17", "temp_max": 28.0, "temp_min": 17.0, "precipitation_sum": 0.5, "wind_speed_max": 11.0, "et0": 4.3 },
+        { "date": "2026-04-18", "temp_max": 29.5, "temp_min": 18.0, "precipitation_sum": 0.0, "wind_speed_max": 10.5, "et0": 4.6 }
+      ],
+      "severity_score": 18.5,
+      "heat_risk": 0.0,
+      "drought_risk": 20.0,
+      "waterlogging_risk": 0.0,
+      "humidity_risk": 15.0
+    },
+    "soil": {
+      "ph": 6.2,
+      "organic_carbon": 22.0,
+      "sand": 42.0,
+      "silt": 38.0,
+      "clay": 20.0,
+      "bulk_density": 1.28,
+      "cec": 15.0,
+      "nitrogen": 2.1,
+      "properties": [
+        { "name": "Soil pH", "value": 6.2, "unit": "pH", "rating": "Normal" },
+        { "name": "Organic Carbon", "value": 22.0, "unit": "g/kg", "rating": "Normal" },
+        { "name": "Sand Content", "value": 42.0, "unit": "%", "rating": "Normal" },
+        { "name": "Silt Content", "value": 38.0, "unit": "%", "rating": "Normal" },
+        { "name": "Clay Content", "value": 20.0, "unit": "%", "rating": "Normal" },
+        { "name": "Bulk Density", "value": 1.28, "unit": "kg/dm\u00b3", "rating": "Normal" },
+        { "name": "Cation Exchange Capacity", "value": 15.0, "unit": "cmol/kg", "rating": "Normal" },
+        { "name": "Nitrogen", "value": 2.1, "unit": "g/kg", "rating": "Normal" }
+      ],
+      "vulnerability_score": 8.0,
+      "texture_class": "Loam"
+    },
+    "risk_score": 45.0,
+    "risk_band": "Moderate",
+    "primary_cause": "Visual Analysis",
+    "secondary_cause": "Current Weather",
+    "explanation": "Overall risk for Maize is Moderate (45/100), primarily driven by Visual Analysis. Visual analysis detected Fungal Disease (confidence 85%). Current conditions: 28.0\u00b0C, 65% humidity. Secondary concern: Current Weather.",
+    "recommendations": [
+      "Apply appropriate fungicide treatment following label directions.",
+      "Remove and destroy infected plant material to reduce spore spread.",
+      "Improve air circulation by pruning dense canopy growth.",
+      "Avoid overhead irrigation; use drip or furrow methods instead.",
+      "Ensure proper plant spacing to reduce humidity around foliage.",
+      "Rotate crops to break disease cycles; avoid planting same family in same location.",
+      "Apply preventive copper-based fungicide to unaffected plants nearby."
+    ],
+    "contributing_factors": [
+      { "factor": "Visual Analysis", "score": 46.7, "weight": 0.4, "description": "Fungal Disease detected with 85% confidence." },
+      { "factor": "Current Weather", "score": 18.5, "weight": 0.25, "description": "Temperature 28.0\u00b0C, humidity 65%, precipitation 0.0mm." },
+      { "factor": "Weather Forecast", "score": 10.0, "weight": 0.2, "description": "7-day forecast severity: 10/100." },
+      { "factor": "Soil Conditions", "score": 8.0, "weight": 0.15, "description": "Soil vulnerability 8/100, texture: Loam, pH: 6.2." }
+    ],
+    "warnings": []
+  },
+  {
+    "id": "demo-healthy-apple",
+    "created_at": "2026-04-12T09:00:00Z",
+    "image_path": "/demo_images/healthy_apple.jpg",
+    "crop_name": "Apple",
+    "latitude": 47.6062,
+    "longitude": -122.3321,
+    "visual": {
+      "top_prediction": "Apple___healthy",
+      "top_confidence": 0.96,
+      "top_5_predictions": [
+        { "label": "Apple___healthy", "confidence": 0.96, "stress_category": "Healthy" },
+        { "label": "Apple___Apple_scab", "confidence": 0.02, "stress_category": "Fungal Disease" },
+        { "label": "Apple___Cedar_apple_rust", "confidence": 0.01, "stress_category": "Fungal Disease" },
+        { "label": "Apple___Black_rot", "confidence": 0.005, "stress_category": "Fungal Disease" },
+        { "label": "Cherry_(including_sour)___healthy", "confidence": 0.005, "stress_category": "Healthy" }
+      ],
+      "stress_category": "Healthy",
+      "health_score": 99.6,
+      "visual_stress_score": 0.4,
+      "disease_flag": false,
+      "explanation": "The plant appears healthy (Healthy Apple) with 96.0% confidence. No significant disease or stress indicators found."
+    },
+    "weather": {
+      "current": {
+        "temperature": 22.0,
+        "humidity": 55.0,
+        "precipitation": 0.0,
+        "wind_speed": 10.0,
+        "apparent_temperature": 22.5
+      },
+      "daily_forecast": [
+        { "date": "2026-04-12", "temp_max": 23.0, "temp_min": 12.0, "precipitation_sum": 0.0, "wind_speed_max": 15.0, "et0": 3.5 },
+        { "date": "2026-04-13", "temp_max": 21.5, "temp_min": 11.0, "precipitation_sum": 2.0, "wind_speed_max": 12.0, "et0": 3.2 },
+        { "date": "2026-04-14", "temp_max": 20.0, "temp_min": 10.5, "precipitation_sum": 5.0, "wind_speed_max": 18.0, "et0": 2.8 },
+        { "date": "2026-04-15", "temp_max": 22.0, "temp_min": 11.5, "precipitation_sum": 1.0, "wind_speed_max": 14.0, "et0": 3.4 },
+        { "date": "2026-04-16", "temp_max": 24.0, "temp_min": 13.0, "precipitation_sum": 0.0, "wind_speed_max": 10.0, "et0": 3.8 },
+        { "date": "2026-04-17", "temp_max": 25.0, "temp_min": 14.0, "precipitation_sum": 0.0, "wind_speed_max": 9.5, "et0": 4.0 },
+        { "date": "2026-04-18", "temp_max": 23.5, "temp_min": 12.5, "precipitation_sum": 3.0, "wind_speed_max": 13.0, "et0": 3.3 }
+      ],
+      "severity_score": 8.0,
+      "heat_risk": 0.0,
+      "drought_risk": 15.0,
+      "waterlogging_risk": 0.0,
+      "humidity_risk": 0.0
+    },
+    "soil": {
+      "ph": 6.5,
+      "organic_carbon": 25.0,
+      "sand": 38.0,
+      "silt": 42.0,
+      "clay": 20.0,
+      "bulk_density": 1.22,
+      "cec": 20.0,
+      "nitrogen": 2.5,
+      "properties": [
+        { "name": "Soil pH", "value": 6.5, "unit": "pH", "rating": "Normal" },
+        { "name": "Organic Carbon", "value": 25.0, "unit": "g/kg", "rating": "Normal" },
+        { "name": "Sand Content", "value": 38.0, "unit": "%", "rating": "Normal" },
+        { "name": "Silt Content", "value": 42.0, "unit": "%", "rating": "Normal" },
+        { "name": "Clay Content", "value": 20.0, "unit": "%", "rating": "Normal" },
+        { "name": "Bulk Density", "value": 1.22, "unit": "kg/dm\u00b3", "rating": "Normal" },
+        { "name": "Cation Exchange Capacity", "value": 20.0, "unit": "cmol/kg", "rating": "Normal" },
+        { "name": "Nitrogen", "value": 2.5, "unit": "g/kg", "rating": "Normal" }
+      ],
+      "vulnerability_score": 5.0,
+      "texture_class": "Loam"
+    },
+    "risk_score": 12.0,
+    "risk_band": "Low",
+    "primary_cause": "Weather Forecast",
+    "secondary_cause": "Current Weather",
+    "explanation": "Overall risk for Apple is Low (12/100), primarily driven by Weather Forecast. Visual analysis indicates the plant appears healthy (confidence 96%). Current conditions: 22.0\u00b0C, 55% humidity. Secondary concern: Current Weather.",
+    "recommendations": [
+      "Continue current management practices to maintain plant health.",
+      "Monitor regularly for early signs of stress or disease.",
+      "Ensure balanced nutrition with scheduled fertilization.",
+      "Maintain proper irrigation schedules based on crop needs.",
+      "Consider preventive fungicide application during high-humidity periods."
+    ],
+    "contributing_factors": [
+      { "factor": "Visual Analysis", "score": 0.4, "weight": 0.4, "description": "Plant appears healthy (health score 100/100)." },
+      { "factor": "Current Weather", "score": 8.0, "weight": 0.25, "description": "Temperature 22.0\u00b0C, humidity 55%, precipitation 0.0mm." },
+      { "factor": "Weather Forecast", "score": 15.0, "weight": 0.2, "description": "7-day forecast severity: 15/100." },
+      { "factor": "Soil Conditions", "score": 5.0, "weight": 0.15, "description": "Soil vulnerability 5/100, texture: Loam, pH: 6.5." }
+    ],
+    "warnings": []
+  }
+]
