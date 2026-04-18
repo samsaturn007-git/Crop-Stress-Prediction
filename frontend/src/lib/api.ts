@@ -558,7 +558,13 @@ export interface BatchSummary {
   mean_severity: number;
   std_severity: number;
   heatmap_cells?: Array<{ lat: number; lon: number; risk: number; count: number }>;
-  worst_images?: Array<{ id: string; risk_score: number; image_path: string }>;
+  worst_images?: Array<{
+    id: string;
+    risk_score: number;
+    image_path: string;
+    severity_pct?: number | null;
+    top_prediction?: string | null;
+  }>;
   total: number;
 }
 

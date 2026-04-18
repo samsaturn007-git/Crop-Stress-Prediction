@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ArrowClockwise, Satellite } from "@phosphor-icons/react";
+import { ArrowClockwise, GlobeHemisphereWest } from "@phosphor-icons/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getLatestNdvi, getNdviHistory, refreshNdvi, type NdviEntry } from "@/lib/api";
@@ -56,7 +56,7 @@ export function NdviPanel({ fieldId }: Props) {
       <Card>
         <CardHeader>
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <Satellite size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-primary" />
             Satellite NDVI
           </CardTitle>
         </CardHeader>
@@ -72,7 +72,7 @@ export function NdviPanel({ fieldId }: Props) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <Satellite size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-primary" />
             Satellite NDVI
           </CardTitle>
           <Button variant="outline" size="sm" className="gap-2" disabled={refreshing} onClick={onRefresh}>
@@ -109,7 +109,7 @@ export function NdviPanel({ fieldId }: Props) {
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <Satellite size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-primary" />
             Satellite NDVI
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-1">
