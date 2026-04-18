@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -60,18 +60,33 @@ export default function DashboardPage() {
   const [systemOnline, setSystemOnline] = useState<boolean | null>(null);
   const [preset, setPreset] = useState<DatePreset>("90d");
 
-  useEffect(() => {
+  const loadDashboard = useCallback(async () => {
     const { from, to } = presetToDateRange(preset);
     setLoading(true);
-    Promise.allSettled([
-      getAnalyticsSummary().then(setSummary),
-      getDiseaseTrends({ from, to }).then(setTrends),
-      getRiskDistribution({ period_days: parseInt(preset, 10) }).then(setDistribution),
-      getFieldHeatmap().then(setHeatmap),
-      getNeedsAttention(5).then((r) => setAttention(r.fields)),
-      checkHealth().then(() => setSystemOnline(true)).catch(() => setSystemOnline(false)),
-    ]).finally(() => setLoading(false));
+    try {
+      const results = await Promise.allSettled([
+        getAnalyticsSummary(),
+        getDiseaseTrends({ from, to }),
+        getRiskDistribution({ period_days: parseInt(preset, 10) }),
+        getFieldHeatmap(),
+        getNeedsAttention(5),
+        checkHealth(),
+      ]);
+      const [s, tr, dist, hm, att, health] = results;
+      if (s.status === "fulfilled") setSummary(s.value);
+      if (tr.status === "fulfilled") setTrends(tr.value);
+      if (dist.status === "fulfilled") setDistribution(dist.value);
+      if (hm.status === "fulfilled") setHeatmap(hm.value);
+      if (att.status === "fulfilled") setAttention(att.value.fields);
+      setSystemOnline(health.status === "fulfilled");
+    } finally {
+      setLoading(false);
+    }
   }, [preset]);
+
+  useEffect(() => {
+    void loadDashboard();
+  }, [loadDashboard]);
 
   const totalAnalyses = summary?.total_90d ?? 0;
   const avgRiskScore = summary?.avg_risk_7d ?? summary?.avg_risk_90d ?? 0;

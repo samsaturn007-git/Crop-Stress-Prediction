@@ -17,7 +17,6 @@ from typing import Any
 
 import httpx
 
-from config import settings
 from database import _rest_url, get_client
 from services import batch_aggregator
 from services.job_queue import job_queue

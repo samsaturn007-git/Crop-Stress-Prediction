@@ -18,7 +18,7 @@ from typing import Any, Optional
 
 import httpx
 import jwt
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Header, HTTPException, status
 
 from config import settings
 

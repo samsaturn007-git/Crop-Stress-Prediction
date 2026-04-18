@@ -79,7 +79,7 @@ export function SeverityIndicator({ percent, cropName }: SeverityIndicatorProps)
           <Warning size={14} weight="duotone" className="mt-0.5 shrink-0" />
           <span>
             This cultivar has purple/red foliage — the color-based severity estimate is
-            unreliable. Rely on the Grad-CAM heatmap and the model's prediction instead.
+            unreliable. Rely on the Grad-CAM heatmap and the model&apos;s prediction instead.
           </span>
         </div>
       ) : (

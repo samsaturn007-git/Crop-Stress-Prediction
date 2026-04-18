@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState, useMemo } from "react";
+import { Suspense, useCallback, useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -41,13 +41,21 @@ function HistoryInner() {
   const [sortBy, setSortBy] = useState<SortBy>("date");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
 
-  useEffect(() => {
+  const loadHistory = useCallback(async () => {
     setLoading(true);
-    getHistory(fieldFilter ? { field_id: fieldFilter } : undefined)
-      .then((data) => setAnalyses(data.analyses))
-      .catch(() => {})
-      .finally(() => setLoading(false));
+    try {
+      const data = await getHistory(fieldFilter ? { field_id: fieldFilter } : undefined);
+      setAnalyses(data.analyses);
+    } catch {
+      // ignore
+    } finally {
+      setLoading(false);
+    }
   }, [fieldFilter]);
+
+  useEffect(() => {
+    void loadHistory();
+  }, [loadHistory]);
 
   useEffect(() => {
     if (!user) {

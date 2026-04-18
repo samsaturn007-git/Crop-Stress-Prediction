@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import hashlib
 import logging
-import secrets
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -113,7 +111,7 @@ class TeamService:
         )
         try:
             resp.raise_for_status()
-        except Exception as exc:
+        except Exception:
             logger.error("Invite insert failed: %s - %s", resp.status_code, resp.text)
             raise
 

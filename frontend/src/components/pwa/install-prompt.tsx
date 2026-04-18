@@ -11,20 +11,20 @@ interface BeforeInstallPromptEvent extends Event {
 
 export function InstallPrompt() {
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("cropguard_install_dismissed") === "1";
+  });
 
   useEffect(() => {
-    if (localStorage.getItem("cropguard_install_dismissed") === "1") {
-      setDismissed(true);
-      return;
-    }
+    if (dismissed) return;
     const h = (e: Event) => {
       e.preventDefault();
       setEvent(e as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", h);
     return () => window.removeEventListener("beforeinstallprompt", h);
-  }, []);
+  }, [dismissed]);
 
   if (!event || dismissed) return null;
 

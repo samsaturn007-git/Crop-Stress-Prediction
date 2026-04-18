@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -59,18 +59,25 @@ export default function IntegrationsPage() {
   const [farmosPass, setFarmosPass] = useState("");
   const [keyName, setKeyName] = useState("");
 
-  const refresh = () => {
+  const refresh = useCallback(async () => {
     setLoading(true);
-    Promise.allSettled([
-      listWebhooks().then((r) => setWebhooks(r.webhooks)),
-      listIntegrations().then((r) => setIntegrations(r.integrations)),
-      listApiKeys().then((r) => setApiKeys(r.keys)),
-    ]).finally(() => setLoading(false));
-  };
+    try {
+      const [wh, integ, keys] = await Promise.allSettled([
+        listWebhooks(),
+        listIntegrations(),
+        listApiKeys(),
+      ]);
+      if (wh.status === "fulfilled") setWebhooks(wh.value.webhooks);
+      if (integ.status === "fulfilled") setIntegrations(integ.value.integrations);
+      if (keys.status === "fulfilled") setApiKeys(keys.value.keys);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    refresh();
-  }, []);
+    void refresh();
+  }, [refresh]);
 
   const handleCreateWebhook = async () => {
     if (!webhookUrl || webhookEvents.length === 0) {

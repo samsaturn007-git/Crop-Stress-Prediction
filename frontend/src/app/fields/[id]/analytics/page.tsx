@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download } from "@phosphor-icons/react";
 import {
@@ -38,14 +38,25 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
   const [metric, setMetric] = useState<"severity" | "risk">("severity");
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const load = useCallback(async () => {
     setLoading(true);
-    Promise.all([
-      getField(id).then(setField).catch(() => null),
-      getFieldTimeline(id).then(setTimeline).catch(() => null),
-      getYoY(id, metric, 12).then(setYoy).catch(() => null),
-    ]).finally(() => setLoading(false));
+    try {
+      const [f, tl, yy] = await Promise.all([
+        getField(id).catch(() => null),
+        getFieldTimeline(id).catch(() => null),
+        getYoY(id, metric, 12).catch(() => null),
+      ]);
+      setField(f);
+      setTimeline(tl);
+      setYoy(yy);
+    } finally {
+      setLoading(false);
+    }
   }, [id, metric]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   const timelineData = (timeline?.analyses ?? [])
     .slice()

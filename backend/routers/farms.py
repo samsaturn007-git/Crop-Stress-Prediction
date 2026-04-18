@@ -6,7 +6,6 @@ from pydantic import BaseModel, Field
 from auth import AuthUser, get_current_user
 from services.farm_service import farm_service
 from services.field_service import field_service
-from services.history_service import history_service
 
 router = APIRouter()
 

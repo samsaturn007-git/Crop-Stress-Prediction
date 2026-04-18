@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
 from typing import Any, Optional
 
 import numpy as np
@@ -182,14 +181,14 @@ def _simulate(
 ) -> np.ndarray:
     """Integrate logistic growth with Euler steps (1 day per step)."""
     K = params.carrying_capacity
-    I = max(0.1, initial_severity)  # seed value for growth
+    sev = max(0.1, initial_severity)  # seed value for growth
     out: list[float] = []
     for row in daily_env:
         mod = _rate_modifier(params, row["temp_c"], row["rh_pct"], row["wet_hours"])
         r = params.base_r * mod * (1.0 + r_noise)
-        dI = r * I * max(0.0, 1.0 - I / K)
-        I = min(100.0, I + dI)
-        out.append(I)
+        dI = r * sev * max(0.0, 1.0 - sev / K)
+        sev = min(100.0, sev + dI)
+        out.append(sev)
     return np.array(out)
 
 

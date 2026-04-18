@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   I18nContext,
   type Locale,
@@ -10,11 +10,7 @@ import {
 } from "@/i18n";
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
-
-  useEffect(() => {
-    setLocaleState(detectLocale());
-  }, []);
+  const [locale, setLocaleState] = useState<Locale>(() => detectLocale());
 
   const messages = useMemo(() => getMessages(locale), [locale]);
   const fallback = useMemo(() => getMessages("en"), []);

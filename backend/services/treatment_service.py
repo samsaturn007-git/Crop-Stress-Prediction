@@ -13,7 +13,6 @@ import json
 import logging
 from datetime import date, datetime
 from functools import lru_cache
-from pathlib import Path
 from typing import Any, Optional
 
 from config import settings

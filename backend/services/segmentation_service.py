@@ -12,8 +12,6 @@ Output payload is JSON-friendly (polygon outlines, not raw arrays).
 
 from __future__ import annotations
 
-import base64
-import io
 import logging
 from pathlib import Path
 from typing import Any, Optional
