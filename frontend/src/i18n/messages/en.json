@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "analyze": "New Analysis",
+    "scout": "Scout",
+    "farms": "Farms & Fields",
+    "alerts": "Alerts",
+    "batches": "Batch Upload",
+    "demo": "Demo Scenarios",
+    "history": "History",
+    "documentation": "Documentation",
+    "settings": "Settings"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "trend_title": "Risk trend",
+    "disease_frequency": "Disease frequency",
+    "needs_attention": "Needs attention",
+    "heatmap": "Field heatmap",
+    "yoy": "Year over year",
+    "insufficient_history": "Insufficient history (need ≥1 year of data)",
+    "date_from": "From",
+    "date_to": "To",
+    "refresh": "Refresh"
+  },
+  "exports": {
+    "title": "Exports & Integrations",
+    "csv_analyses": "Analyses (CSV)",
+    "csv_applications": "Spray log (CSV)",
+    "geojson_fields": "Fields (GeoJSON)",
+    "geojson_analyses": "Analyses (GeoJSON)",
+    "download": "Download"
+  },
+  "integrations": {
+    "farmos": "FarmOS",
+    "zapier": "Zapier",
+    "webhooks": "Webhooks",
+    "api_keys": "API keys",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "test": "Send test",
+    "create": "Create"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "copy": "Copy",
+    "copied": "Copied!"
+  }
+}

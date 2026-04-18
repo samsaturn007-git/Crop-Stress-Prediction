@@ -1,44 +1,44 @@
-import aiosqlite
-import json
-from pathlib import Path
+"""
+Supabase REST client for database operations.
+Uses httpx to call the PostgREST API exposed by Supabase.
+"""
+
+import httpx
 from config import settings
 
-DB_PATH = settings.database_path
+
+def _headers() -> dict[str, str]:
+    return {
+        "apikey": settings.supabase_anon_key,
+        "Authorization": f"Bearer {settings.supabase_anon_key}",
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+    }
 
 
-async def get_db():
-    db = await aiosqlite.connect(str(DB_PATH))
-    db.row_factory = aiosqlite.Row
-    try:
-        yield db
-    finally:
-        await db.close()
+def _rest_url(table: str) -> str:
+    return f"{settings.supabase_url}/rest/v1/{table}"
+
+
+def _storage_url(path: str) -> str:
+    return f"{settings.supabase_url}/storage/v1{path}"
+
+
+_client: httpx.AsyncClient | None = None
+
+
+def get_client() -> httpx.AsyncClient:
+    global _client
+    if _client is None:
+        _client = httpx.AsyncClient(headers=_headers(), timeout=30.0)
+    return _client
 
 
 async def init_db():
-    async with aiosqlite.connect(str(DB_PATH)) as db:
-        await db.execute("""
-            CREATE TABLE IF NOT EXISTS analyses (
-                id TEXT PRIMARY KEY,
-                created_at TEXT NOT NULL,
-                image_path TEXT,
-                crop_name TEXT,
-                latitude REAL,
-                longitude REAL,
-                top_prediction TEXT,
-                confidence REAL,
-                stress_category TEXT,
-                all_predictions TEXT,
-                weather_data TEXT,
-                soil_data TEXT,
-                risk_score REAL,
-                risk_band TEXT,
-                primary_cause TEXT,
-                secondary_cause TEXT,
-                recommendations TEXT,
-                explanation TEXT,
-                contributing_factors TEXT,
-                analysis_mode TEXT DEFAULT 'full'
-            )
-        """)
-        await db.commit()
+    """Verify connectivity to Supabase by querying the analyses table."""
+    client = get_client()
+    resp = await client.get(_rest_url("analyses"), params={"limit": "1"})
+    if resp.status_code == 200:
+        print("Supabase connection verified")
+    else:
+        print(f"Supabase connection warning: {resp.status_code} - {resp.text}")

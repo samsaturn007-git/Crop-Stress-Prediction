@@ -41,3 +41,6 @@ backend/.model_cache/
 # Reports
 backend/reports/*
 !backend/reports/.gitkeep
+
+# Docs
+docs/

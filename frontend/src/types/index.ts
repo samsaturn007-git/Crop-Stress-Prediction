@@ -13,6 +13,8 @@ export interface ImageAnalysisResult {
   visual_stress_score: number;
   disease_flag: boolean;
   explanation: string;
+  severity_percent?: number | null;
+  heatmap_base64?: string | null;
 }
 
 export interface WeatherCurrent {
@@ -88,6 +90,11 @@ export interface AnalysisResult {
   recommendations: string[];
   contributing_factors: ContributingFactor[];
   warnings: string[];
+  severity_percent?: number | null;
+  heatmap_url?: string | null;
+  field_id?: string | null;
+  crop_cycle_id?: string | null;
+  growth_stage_bbch?: number | null;
 }
 
 export interface HistorySummary {

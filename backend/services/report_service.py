@@ -138,16 +138,28 @@ class ReportService:
         if analysis.visual is not None:
             story.append(Paragraph("Image Analysis", heading_style))
 
-            # Try to include the uploaded image
-            image_path = Path(analysis.image_path)
-            if image_path.exists() and image_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp"):
-                try:
-                    img = RLImage(str(image_path), width=8 * cm, height=6 * cm)
-                    img.hAlign = "LEFT"
-                    story.append(img)
-                    story.append(Spacer(1, 3 * mm))
-                except Exception:
-                    pass
+            # Try to include the uploaded image (local path or Supabase URL)
+            image_path_str = analysis.image_path or ""
+            try:
+                if image_path_str.startswith("http"):
+                    # Download from Supabase Storage
+                    import httpx
+                    resp = httpx.get(image_path_str, timeout=15.0)
+                    if resp.status_code == 200:
+                        img_buf = BytesIO(resp.content)
+                        img = RLImage(img_buf, width=8 * cm, height=6 * cm)
+                        img.hAlign = "LEFT"
+                        story.append(img)
+                        story.append(Spacer(1, 3 * mm))
+                else:
+                    image_path = Path(image_path_str)
+                    if image_path.exists() and image_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp"):
+                        img = RLImage(str(image_path), width=8 * cm, height=6 * cm)
+                        img.hAlign = "LEFT"
+                        story.append(img)
+                        story.append(Spacer(1, 3 * mm))
+            except Exception:
+                pass
 
             vis = analysis.visual
             vis_data = [
@@ -158,6 +170,11 @@ class ReportService:
                 ["Visual Stress Score:", f"{vis.visual_stress_score:.0f}/100"],
                 ["Disease Detected:", "Yes" if vis.disease_flag else "No"],
             ]
+            severity_pct = analysis.severity_percent
+            if severity_pct is None and vis.severity_percent is not None:
+                severity_pct = vis.severity_percent
+            if severity_pct is not None:
+                vis_data.append(["Severity (estimated):", f"{severity_pct:.1f}% leaf area"])
             vis_table = Table(vis_data, colWidths=[5 * cm, 11 * cm])
             vis_table.setStyle(TableStyle([
                 ("FONTNAME", (0, 0), (0, -1), "Helvetica-Bold"),
@@ -166,6 +183,28 @@ class ReportService:
             ]))
             story.append(vis_table)
             story.append(Spacer(1, 4 * mm))
+
+            # Grad-CAM heatmap (if stored)
+            heatmap_src = analysis.heatmap_url or ""
+            if heatmap_src:
+                try:
+                    from config import settings as _settings
+                    if heatmap_src.startswith("http"):
+                        import httpx
+                        resp = httpx.get(heatmap_src, timeout=15.0)
+                        if resp.status_code == 200:
+                            img_buf = BytesIO(resp.content)
+                            story.append(Paragraph("Model Attention (Grad-CAM)", heading_style))
+                            story.append(RLImage(img_buf, width=8 * cm, height=6 * cm))
+                            story.append(Spacer(1, 4 * mm))
+                    elif heatmap_src.startswith("/heatmaps/"):
+                        local_hm = _settings.heatmaps_dir / Path(heatmap_src).name
+                        if local_hm.exists():
+                            story.append(Paragraph("Model Attention (Grad-CAM)", heading_style))
+                            story.append(RLImage(str(local_hm), width=8 * cm, height=6 * cm))
+                            story.append(Spacer(1, 4 * mm))
+                except Exception:
+                    pass
 
         # ---- 5. Weather Summary ----
         if analysis.weather is not None:

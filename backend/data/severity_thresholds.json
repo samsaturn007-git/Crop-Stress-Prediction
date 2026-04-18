@@ -1,0 +1,12 @@
+{
+  "_comment": "Disease-specific action thresholds (% leaf area affected) for spray recommendations. Values drawn from extension service guidelines; treat as defaults.",
+  "_default": { "monitor": 5, "spray": 15 },
+  "Late Blight": { "monitor": 0.5, "spray": 1 },
+  "Early Blight": { "monitor": 5, "spray": 10 },
+  "Rust": { "monitor": 3, "spray": 10 },
+  "Powdery Mildew": { "monitor": 5, "spray": 15 },
+  "Leaf Spot": { "monitor": 5, "spray": 15 },
+  "Bacterial Spot": { "monitor": 3, "spray": 10 },
+  "Mosaic Virus": { "monitor": 1, "spray": 5 },
+  "Leaf Mold": { "monitor": 5, "spray": 15 }
+}

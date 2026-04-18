@@ -38,6 +38,17 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* Surface hierarchy tokens */
+  --color-surface: var(--surface);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,6 +59,7 @@
 }
 
 :root {
+  /* Core palette */
   --background: oklch(0.975 0.005 85);
   --foreground: oklch(0.16 0.02 85);
   --card: oklch(1 0 0);
@@ -63,32 +75,53 @@
   --accent: oklch(0.92 0.04 155);
   --accent-foreground: oklch(0.30 0.06 155);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.008 85);
-  --input: oklch(0.91 0.008 85);
+  --border: oklch(0.93 0.005 85);
+  --input: oklch(0.93 0.005 85);
   --ring: oklch(0.50 0.12 155);
+
+  /* Surface hierarchy - the layering system */
+  --surface: oklch(0.975 0.005 85);
+  --surface-bright: oklch(0.985 0.003 85);
+  --surface-dim: oklch(0.92 0.008 85);
+  --surface-container-lowest: oklch(1 0 0);
+  --surface-container-low: oklch(0.97 0.004 85);
+  --surface-container: oklch(0.955 0.006 85);
+  --surface-container-high: oklch(0.94 0.008 155);
+  --surface-container-highest: oklch(0.92 0.01 85);
+
+  /* Chart colors */
   --chart-1: oklch(0.40 0.12 155);
   --chart-2: oklch(0.50 0.14 160);
   --chart-3: oklch(0.60 0.13 155);
   --chart-4: oklch(0.45 0.10 200);
   --chart-5: oklch(0.55 0.12 140);
+
   --radius: 0.625rem;
+
+  /* Sidebar */
   --sidebar: oklch(0.985 0.005 155);
   --sidebar-foreground: oklch(0.18 0.02 85);
   --sidebar-primary: oklch(0.40 0.12 155);
   --sidebar-primary-foreground: oklch(0.99 0.002 85);
   --sidebar-accent: oklch(0.94 0.03 155);
   --sidebar-accent-foreground: oklch(0.18 0.02 85);
-  --sidebar-border: oklch(0.91 0.008 85);
+  --sidebar-border: oklch(0.93 0.005 85);
   --sidebar-ring: oklch(0.50 0.12 155);
   --sidebar-muted: oklch(0.50 0.015 85);
+
+  /* Ambient shadow */
+  --shadow-ambient: 0 20px 40px -12px rgba(0, 54, 41, 0.08);
+  --shadow-ambient-hover: 0 24px 48px -12px rgba(0, 54, 41, 0.14);
+  --shadow-elevated: 0 8px 30px -4px rgba(0, 54, 41, 0.10);
+  --shadow-float: 0 32px 64px -16px rgba(0, 54, 41, 0.12);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border/40 outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface text-foreground;
   }
   html {
     @apply font-sans scroll-smooth;
@@ -97,39 +130,78 @@
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.80 0.01 85);
-  border-radius: 3px;
+  background: oklch(0.82 0.01 85);
+  border-radius: 100px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.70 0.01 85);
+  background: oklch(0.72 0.01 85);
 }
 
-/* Smooth card hover */
+/* ===== CARD SYSTEM ===== */
+
+/* Smooth card hover - the "Precision Organicism" interaction */
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px -5px oklch(0.50 0.02 155 / 0.12), 0 4px 10px -4px oklch(0.50 0.02 155 / 0.08);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-ambient-hover);
 }
 
-/* Gradient backgrounds */
+/* Tonal lift card - no borders, uses surface layering */
+.card-tonal {
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow-ambient);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-tonal:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-ambient-hover);
+}
+
+/* ===== GRADIENT SYSTEM ===== */
+
 .gradient-primary {
-  background: linear-gradient(135deg, oklch(0.30 0.10 155), oklch(0.38 0.12 160));
+  background: linear-gradient(135deg, oklch(0.28 0.10 155), oklch(0.36 0.12 160));
 }
 .gradient-accent {
-  background: linear-gradient(135deg, oklch(0.92 0.04 155), oklch(0.95 0.02 180));
+  background: linear-gradient(135deg, oklch(0.94 0.04 155), oklch(0.97 0.02 180));
 }
 .gradient-warm {
   background: linear-gradient(135deg, oklch(0.95 0.03 80), oklch(0.97 0.02 100));
 }
+.gradient-surface {
+  background: linear-gradient(180deg, var(--surface-container-low), var(--surface));
+}
+
+/* ===== GLASSMORPHISM ===== */
+
+.glass {
+  background: oklch(0.975 0.005 85 / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.glass-dark {
+  background: oklch(0.20 0.02 155 / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.glass-card {
+  background: oklch(1 0 0 / 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ===== ANIMATIONS ===== */
 
 /* Pulse animation for live indicators */
 @keyframes pulse-dot {
@@ -149,4 +221,64 @@
   background: linear-gradient(90deg, oklch(0.94 0.005 85) 25%, oklch(0.97 0.003 85) 50%, oklch(0.94 0.005 85) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Gentle float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ===== TYPOGRAPHY ===== */
+
+/* Editorial display - for "Moments of Truth" */
+.text-display {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.text-headline {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.text-label-upper {
+  font-weight: 600;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ===== UTILITY ===== */
+
+/* Ghost border for accessibility fallback */
+.ghost-border {
+  outline: 1px solid oklch(0.90 0.01 85 / 0.15);
+  outline-offset: -1px;
+}
+
+/* Organic section divider - replaces hard borders */
+.section-divide {
+  background: linear-gradient(90deg, transparent 0%, oklch(0.90 0.01 155 / 0.3) 50%, transparent 100%);
+  height: 1px;
+}
+
+/* Stress feed heatmap corners */
+.heatmap-warm {
+  background: radial-gradient(ellipse at bottom right, oklch(0.95 0.04 80 / 0.3), transparent 70%);
+}
+.heatmap-cool {
+  background: radial-gradient(ellipse at bottom right, oklch(0.94 0.04 155 / 0.3), transparent 70%);
 }

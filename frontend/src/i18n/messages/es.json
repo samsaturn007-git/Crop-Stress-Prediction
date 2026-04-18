@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "dashboard": "Panel",
+    "analyze": "Nuevo análisis",
+    "scout": "Explorar",
+    "farms": "Fincas y parcelas",
+    "alerts": "Alertas",
+    "batches": "Carga por lotes",
+    "demo": "Ejemplos",
+    "history": "Historial",
+    "documentation": "Documentación",
+    "settings": "Ajustes"
+  },
+  "analytics": {
+    "title": "Analítica",
+    "trend_title": "Tendencia de riesgo",
+    "disease_frequency": "Frecuencia de enfermedades",
+    "needs_attention": "Requiere atención",
+    "heatmap": "Mapa de calor de parcelas",
+    "yoy": "Año a año",
+    "insufficient_history": "Historial insuficiente (se necesita ≥1 año de datos)",
+    "date_from": "Desde",
+    "date_to": "Hasta",
+    "refresh": "Actualizar"
+  },
+  "exports": {
+    "title": "Exportaciones e integraciones",
+    "csv_analyses": "Análisis (CSV)",
+    "csv_applications": "Registro de aplicaciones (CSV)",
+    "geojson_fields": "Parcelas (GeoJSON)",
+    "geojson_analyses": "Análisis (GeoJSON)",
+    "download": "Descargar"
+  },
+  "integrations": {
+    "farmos": "FarmOS",
+    "zapier": "Zapier",
+    "webhooks": "Webhooks",
+    "api_keys": "Claves de API",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "test": "Enviar prueba",
+    "create": "Crear"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "copy": "Copiar",
+    "copied": "¡Copiado!"
+  }
+}

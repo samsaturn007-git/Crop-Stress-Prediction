@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "dashboard": "Painel",
+    "analyze": "Nova análise",
+    "scout": "Campo",
+    "farms": "Fazendas e talhões",
+    "alerts": "Alertas",
+    "batches": "Lote",
+    "demo": "Exemplos",
+    "history": "Histórico",
+    "documentation": "Documentação",
+    "settings": "Configurações"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "trend_title": "Tendência de risco",
+    "disease_frequency": "Frequência de doenças",
+    "needs_attention": "Precisa de atenção",
+    "heatmap": "Mapa de calor dos talhões",
+    "yoy": "Ano a ano",
+    "insufficient_history": "Histórico insuficiente (≥1 ano de dados)",
+    "date_from": "De",
+    "date_to": "Até",
+    "refresh": "Atualizar"
+  },
+  "exports": {
+    "title": "Exportações e integrações",
+    "csv_analyses": "Análises (CSV)",
+    "csv_applications": "Aplicações (CSV)",
+    "geojson_fields": "Talhões (GeoJSON)",
+    "geojson_analyses": "Análises (GeoJSON)",
+    "download": "Baixar"
+  },
+  "integrations": {
+    "farmos": "FarmOS",
+    "zapier": "Zapier",
+    "webhooks": "Webhooks",
+    "api_keys": "Chaves de API",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "test": "Enviar teste",
+    "create": "Criar"
+  },
+  "common": {
+    "loading": "Carregando…",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "copy": "Copiar",
+    "copied": "Copiado!"
+  }
+}

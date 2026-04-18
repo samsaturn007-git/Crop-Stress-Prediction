@@ -17,6 +17,8 @@ class ImageAnalysisResult(BaseModel):
     visual_stress_score: float  # 0-100, higher = more stressed
     disease_flag: bool
     explanation: str
+    severity_percent: Optional[float] = None  # % leaf area affected (HSV proxy)
+    heatmap_base64: Optional[str] = None  # Grad-CAM overlay (data URL, transient)
 
 
 class WeatherCurrent(BaseModel):
@@ -67,6 +69,15 @@ class SoilData(BaseModel):
     texture_class: str
 
 
+class SatelliteData(BaseModel):
+    mean_ndvi: float
+    baseline_ndvi: float
+    zscore: Optional[float] = None
+    cloud_cover: Optional[float] = None
+    captured_at: str
+    stress_score: float  # 0-100, higher = more stressed
+
+
 class ContributingFactor(BaseModel):
     factor: str
     score: float
@@ -102,6 +113,11 @@ class AnalysisResult(BaseModel):
     recommendations: list[str]
     contributing_factors: list[ContributingFactor]
     warnings: list[str] = []
+    severity_percent: Optional[float] = None
+    heatmap_url: Optional[str] = None
+    field_id: Optional[str] = None
+    crop_cycle_id: Optional[str] = None
+    growth_stage_bbch: Optional[int] = None
 
 
 class HistorySummary(BaseModel):

@@ -1,0 +1,470 @@
+{
+  "_meta": {
+    "description": "Treatment knowledge base. Data points are illustrative and sourced from extension-service publications (Cornell, UC IPM, ICAR). Always verify regional pesticide registration before use.",
+    "disclaimer": "Recommendations are advisory. Consult local extension service and verify pesticide registration in your region.",
+    "version": "2026-04"
+  },
+  "aliases": {
+    "late_blight": "tomato_late_blight",
+    "tomato___late_blight": "tomato_late_blight",
+    "tomato late blight": "tomato_late_blight",
+    "potato___late_blight": "potato_late_blight",
+    "apple___apple_scab": "apple_scab",
+    "apple___cedar_apple_rust": "apple_cedar_rust",
+    "corn_(maize)___common_rust_": "corn_common_rust",
+    "tomato___early_blight": "tomato_early_blight",
+    "tomato___leaf_mold": "tomato_leaf_mold",
+    "tomato___septoria_leaf_spot": "tomato_septoria",
+    "tomato___bacterial_spot": "tomato_bacterial_spot",
+    "grape___black_rot": "grape_black_rot",
+    "grape___esca_(black_measles)": "grape_esca"
+  },
+  "diseases": {
+    "tomato_late_blight": {
+      "label": "Tomato — Late Blight (Phytophthora infestans)",
+      "cultural_practices": [
+        "Remove and destroy infected plants and tubers.",
+        "Increase plant spacing to improve airflow.",
+        "Avoid overhead irrigation; water early in the day.",
+        "Rotate with non-solanaceous crops for 2–3 years."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis (Serenade)", "rate": "4–6 L/ha"},
+        {"name": "Trichoderma harzianum", "rate": "5 kg/ha soil drench"}
+      ],
+      "treatments": [
+        {
+          "name": "Mancozeb 75% WP",
+          "active_ingredient": "mancozeb",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2 kg",
+          "water_per_ha": "500 L",
+          "rei_hours": 24,
+          "phi_days": 5,
+          "organic": false,
+          "cost_per_ha_usd": 15,
+          "notes": "Preventive contact fungicide; re-apply after rain."
+        },
+        {
+          "name": "Chlorothalonil 720 SC",
+          "active_ingredient": "chlorothalonil",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2.3 L",
+          "water_per_ha": "400 L",
+          "rei_hours": 12,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 22
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28,
+          "notes": "OMRI-listed; acceptable in organic programs."
+        },
+        {
+          "name": "Cymoxanil + Famoxadone (Tanos)",
+          "active_ingredient": "cymoxanil+famoxadone",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.56 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 12,
+          "phi_days": 3,
+          "organic": false,
+          "cost_per_ha_usd": 48,
+          "notes": "Rotate with contact fungicides; resistance management."
+        }
+      ],
+      "stage_exclusions": {
+        "flowering_bbch_60_69": ["cymoxanil+famoxadone"]
+      }
+    },
+    "potato_late_blight": {
+      "label": "Potato — Late Blight (Phytophthora infestans)",
+      "cultural_practices": [
+        "Plant certified seed potatoes.",
+        "Destroy cull piles and volunteer plants.",
+        "Hill soil around tubers to prevent spore wash-down."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis (Serenade ASO)", "rate": "4–6 L/ha"}
+      ],
+      "treatments": [
+        {
+          "name": "Mancozeb 75% WP",
+          "active_ingredient": "mancozeb",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2 kg",
+          "water_per_ha": "500 L",
+          "rei_hours": 24,
+          "phi_days": 14,
+          "organic": false,
+          "cost_per_ha_usd": 15
+        },
+        {
+          "name": "Fluazinam (Shirlan)",
+          "active_ingredient": "fluazinam",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "0.4 L",
+          "water_per_ha": "300 L",
+          "rei_hours": 12,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 35
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        }
+      ]
+    },
+    "apple_scab": {
+      "label": "Apple — Scab (Venturia inaequalis)",
+      "cultural_practices": [
+        "Rake and destroy fallen leaves in autumn.",
+        "Prune canopy to improve airflow and drying.",
+        "Select resistant cultivars (e.g., Liberty, Enterprise)."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis QST 713", "rate": "4–6 L/ha"}
+      ],
+      "treatments": [
+        {
+          "name": "Captan 80 WDG",
+          "active_ingredient": "captan",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "3.5 kg",
+          "water_per_ha": "1000 L",
+          "rei_hours": 96,
+          "phi_days": 0,
+          "organic": false,
+          "cost_per_ha_usd": 40
+        },
+        {
+          "name": "Myclobutanil (Rally 40WSP)",
+          "active_ingredient": "myclobutanil",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.28 kg",
+          "water_per_ha": "1000 L",
+          "rei_hours": 24,
+          "phi_days": 14,
+          "organic": false,
+          "cost_per_ha_usd": 55
+        },
+        {
+          "name": "Sulfur 80WP",
+          "active_ingredient": "sulfur",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "6 kg",
+          "water_per_ha": "1000 L",
+          "rei_hours": 24,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 18,
+          "notes": "Avoid within 2 weeks of oil sprays."
+        }
+      ]
+    },
+    "apple_cedar_rust": {
+      "label": "Apple — Cedar-Apple Rust (Gymnosporangium juniperi-virginianae)",
+      "cultural_practices": [
+        "Remove nearby Juniperus/cedar hosts if possible.",
+        "Plant resistant cultivars."
+      ],
+      "biological_controls": [],
+      "treatments": [
+        {
+          "name": "Myclobutanil (Rally 40WSP)",
+          "active_ingredient": "myclobutanil",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.28 kg",
+          "water_per_ha": "1000 L",
+          "rei_hours": 24,
+          "phi_days": 14,
+          "organic": false,
+          "cost_per_ha_usd": 55
+        },
+        {
+          "name": "Sulfur 80WP",
+          "active_ingredient": "sulfur",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "6 kg",
+          "water_per_ha": "1000 L",
+          "rei_hours": 24,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 18
+        }
+      ]
+    },
+    "corn_common_rust": {
+      "label": "Corn — Common Rust (Puccinia sorghi)",
+      "cultural_practices": [
+        "Plant resistant hybrids.",
+        "Avoid late-planted corn adjacent to early-planted fields."
+      ],
+      "biological_controls": [],
+      "treatments": [
+        {
+          "name": "Azoxystrobin (Quadris)",
+          "active_ingredient": "azoxystrobin",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.5 L",
+          "water_per_ha": "200 L",
+          "rei_hours": 4,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 38
+        },
+        {
+          "name": "Propiconazole (Tilt)",
+          "active_ingredient": "propiconazole",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.5 L",
+          "water_per_ha": "200 L",
+          "rei_hours": 24,
+          "phi_days": 30,
+          "organic": false,
+          "cost_per_ha_usd": 30
+        }
+      ]
+    },
+    "tomato_early_blight": {
+      "label": "Tomato — Early Blight (Alternaria solani)",
+      "cultural_practices": [
+        "Stake plants; remove lower foliage.",
+        "Mulch to prevent soil splash.",
+        "Rotate with non-solanaceous crops."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis (Serenade)", "rate": "4–6 L/ha"}
+      ],
+      "treatments": [
+        {
+          "name": "Chlorothalonil 720 SC",
+          "active_ingredient": "chlorothalonil",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2.3 L",
+          "water_per_ha": "400 L",
+          "rei_hours": 12,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 22
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        }
+      ]
+    },
+    "tomato_leaf_mold": {
+      "label": "Tomato — Leaf Mold (Passalora fulva)",
+      "cultural_practices": [
+        "Vent greenhouses; reduce humidity below 85%.",
+        "Remove infected leaves."
+      ],
+      "biological_controls": [],
+      "treatments": [
+        {
+          "name": "Chlorothalonil 720 SC",
+          "active_ingredient": "chlorothalonil",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2.3 L",
+          "water_per_ha": "400 L",
+          "rei_hours": 12,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 22
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        }
+      ]
+    },
+    "tomato_septoria": {
+      "label": "Tomato — Septoria Leaf Spot (Septoria lycopersici)",
+      "cultural_practices": [
+        "Stake plants and mulch soil.",
+        "Prune lower leaves; sanitize tools."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis (Serenade)", "rate": "4–6 L/ha"}
+      ],
+      "treatments": [
+        {
+          "name": "Chlorothalonil 720 SC",
+          "active_ingredient": "chlorothalonil",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2.3 L",
+          "water_per_ha": "400 L",
+          "rei_hours": 12,
+          "phi_days": 7,
+          "organic": false,
+          "cost_per_ha_usd": 22
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        }
+      ]
+    },
+    "tomato_bacterial_spot": {
+      "label": "Tomato — Bacterial Spot (Xanthomonas)",
+      "cultural_practices": [
+        "Use pathogen-free seed; hot-water treat.",
+        "Avoid working plants when foliage is wet."
+      ],
+      "biological_controls": [],
+      "treatments": [
+        {
+          "name": "Copper hydroxide + Mancozeb tank-mix",
+          "active_ingredient": "copper+mancozeb",
+          "type": "contact",
+          "dosage_per_ha": "1.7 kg + 2 kg",
+          "water_per_ha": "500 L",
+          "rei_hours": 48,
+          "phi_days": 5,
+          "organic": false,
+          "cost_per_ha_usd": 40
+        },
+        {
+          "name": "Copper hydroxide (Kocide 3000)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        }
+      ]
+    },
+    "grape_black_rot": {
+      "label": "Grape — Black Rot (Guignardia bidwellii)",
+      "cultural_practices": [
+        "Remove mummified fruit after harvest.",
+        "Prune and train for airflow."
+      ],
+      "biological_controls": [],
+      "treatments": [
+        {
+          "name": "Mancozeb 75% WP",
+          "active_ingredient": "mancozeb",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2 kg",
+          "water_per_ha": "500 L",
+          "rei_hours": 24,
+          "phi_days": 66,
+          "organic": false,
+          "cost_per_ha_usd": 15
+        },
+        {
+          "name": "Myclobutanil (Rally 40WSP)",
+          "active_ingredient": "myclobutanil",
+          "type": "systemic_fungicide",
+          "dosage_per_ha": "0.28 kg",
+          "water_per_ha": "800 L",
+          "rei_hours": 24,
+          "phi_days": 14,
+          "organic": false,
+          "cost_per_ha_usd": 55
+        }
+      ]
+    },
+    "grape_esca": {
+      "label": "Grape — Esca (Black Measles)",
+      "cultural_practices": [
+        "Remove and destroy symptomatic wood during pruning.",
+        "Seal large pruning wounds."
+      ],
+      "biological_controls": [
+        {"name": "Trichoderma spp. wound sealant", "rate": "per label"}
+      ],
+      "treatments": [
+        {
+          "name": "Sodium arsenite",
+          "active_ingredient": "sodium_arsenite",
+          "type": "trunk_treatment",
+          "dosage_per_ha": "Consult local extension",
+          "water_per_ha": "-",
+          "rei_hours": 0,
+          "phi_days": 0,
+          "organic": false,
+          "cost_per_ha_usd": null,
+          "notes": "Banned in many jurisdictions; check registration."
+        }
+      ]
+    },
+    "generic_fallback": {
+      "label": "Generic fungal/bacterial leaf disease",
+      "cultural_practices": [
+        "Remove infected plant material.",
+        "Improve airflow through pruning and spacing.",
+        "Avoid overhead irrigation."
+      ],
+      "biological_controls": [
+        {"name": "Bacillus subtilis", "rate": "per label"}
+      ],
+      "treatments": [
+        {
+          "name": "Copper hydroxide (broad spectrum)",
+          "active_ingredient": "copper_hydroxide",
+          "type": "contact",
+          "dosage_per_ha": "1.7 kg",
+          "water_per_ha": "400 L",
+          "rei_hours": 48,
+          "phi_days": 0,
+          "organic": true,
+          "cost_per_ha_usd": 28
+        },
+        {
+          "name": "Mancozeb 75% WP",
+          "active_ingredient": "mancozeb",
+          "type": "contact_fungicide",
+          "dosage_per_ha": "2 kg",
+          "water_per_ha": "500 L",
+          "rei_hours": 24,
+          "phi_days": 5,
+          "organic": false,
+          "cost_per_ha_usd": 15
+        }
+      ]
+    }
+  }
+}

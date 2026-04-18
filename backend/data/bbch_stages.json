@@ -1,0 +1,135 @@
+{
+  "_comment": "BBCH stage estimation via days-after-planting. Each crop maps to an ordered list of [days_since_planting, bbch_code, label] anchors. Linearly interpolate between anchors; clamp at ends.",
+  "_default": [
+    [0, 0, "Sowing"],
+    [7, 9, "Emergence"],
+    [21, 19, "Leaf development"],
+    [45, 39, "Stem elongation"],
+    [65, 59, "Inflorescence emergence"],
+    [80, 69, "Flowering complete"],
+    [100, 79, "Fruit development"],
+    [120, 89, "Ripening / senescence"]
+  ],
+  "tomato": [
+    [0, 0, "Sowing"],
+    [10, 9, "Germination"],
+    [25, 13, "Leaf development"],
+    [45, 50, "Side-shoot formation"],
+    [60, 60, "Start of flowering"],
+    [70, 65, "Full flowering"],
+    [85, 71, "Fruit set"],
+    [105, 81, "Ripening begins"],
+    [120, 89, "Harvest ready"]
+  ],
+  "potato": [
+    [0, 0, "Planting"],
+    [14, 9, "Emergence"],
+    [30, 19, "Leaf development"],
+    [50, 39, "Tuber initiation"],
+    [65, 59, "Start of flowering"],
+    [80, 69, "Flowering complete"],
+    [105, 89, "Tuber mature / senescence"]
+  ],
+  "maize": [
+    [0, 0, "Sowing"],
+    [7, 9, "Emergence"],
+    [30, 19, "V-leaf stage"],
+    [55, 39, "Tasseling nears"],
+    [70, 59, "Silking"],
+    [85, 69, "Pollination complete"],
+    [110, 83, "Milk / dough stage"],
+    [130, 89, "Maturity"]
+  ],
+  "wheat": [
+    [0, 0, "Sowing"],
+    [10, 9, "Emergence"],
+    [35, 21, "Tillering"],
+    [65, 39, "Stem elongation / booting"],
+    [85, 55, "Heading"],
+    [100, 69, "Flowering complete"],
+    [120, 83, "Dough development"],
+    [140, 89, "Ripening"]
+  ],
+  "rice": [
+    [0, 0, "Sowing"],
+    [10, 9, "Germination"],
+    [30, 21, "Tillering"],
+    [60, 39, "Panicle initiation"],
+    [85, 59, "Heading"],
+    [95, 69, "Flowering complete"],
+    [115, 83, "Grain filling"],
+    [135, 89, "Maturity"]
+  ],
+  "soybean": [
+    [0, 0, "Sowing"],
+    [7, 9, "Emergence"],
+    [25, 19, "Leaf development"],
+    [45, 50, "Branching / bud formation"],
+    [60, 60, "Beginning flowering"],
+    [75, 69, "Full flowering"],
+    [95, 79, "Pod development"],
+    [120, 89, "Maturity"]
+  ],
+  "cotton": [
+    [0, 0, "Sowing"],
+    [10, 9, "Emergence"],
+    [35, 19, "Leaf development"],
+    [55, 51, "Square formation"],
+    [75, 60, "Flowering"],
+    [100, 75, "Boll development"],
+    [140, 89, "Boll open / maturity"]
+  ],
+  "pepper": [
+    [0, 0, "Sowing"],
+    [10, 9, "Germination"],
+    [30, 19, "Leaf development"],
+    [55, 60, "Flowering starts"],
+    [70, 65, "Full flowering"],
+    [90, 79, "Fruit development"],
+    [110, 89, "Ripe"]
+  ],
+  "grape": [
+    [0, 0, "Dormant"],
+    [30, 9, "Bud break"],
+    [55, 19, "Leaf development"],
+    [75, 55, "Inflorescence"],
+    [95, 69, "Flowering complete"],
+    [120, 77, "Berry development"],
+    [150, 85, "Veraison"],
+    [180, 89, "Ripe"]
+  ],
+  "apple": [
+    [0, 0, "Dormant"],
+    [25, 9, "Bud break"],
+    [45, 19, "Leaf development"],
+    [65, 59, "Inflorescence visible"],
+    [80, 69, "Petal fall"],
+    [120, 75, "Fruit growth"],
+    [180, 89, "Harvest ready"]
+  ],
+  "cherry": [
+    [0, 0, "Dormant"],
+    [25, 9, "Bud break"],
+    [40, 59, "Bloom"],
+    [55, 69, "Petal fall"],
+    [90, 77, "Fruit growth"],
+    [120, 89, "Harvest"]
+  ],
+  "peach": [
+    [0, 0, "Dormant"],
+    [20, 9, "Bud break"],
+    [35, 59, "Bloom"],
+    [50, 69, "Petal fall"],
+    [85, 77, "Fruit growth"],
+    [120, 89, "Harvest"]
+  ],
+  "strawberry": [
+    [0, 0, "Planting"],
+    [14, 9, "Establishment"],
+    [40, 19, "Leaf development"],
+    [55, 59, "Flower emergence"],
+    [65, 69, "Full flowering"],
+    [80, 79, "Fruit development"],
+    [95, 89, "Ripe"]
+  ]
+}

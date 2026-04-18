@@ -267,3 +267,26 @@ class SoilService:
 
 # Singleton instance
 soil_service = SoilService()
+
+
+# Cache soil lookups for 30 days — soil rarely changes at the km scale.
+from services.cache import cached  # noqa: E402
+
+
+_original_soil_fetch = soil_service.fetch
+
+
+@cached(ttl=60 * 60 * 24 * 30, key_fn=lambda lat, lon: f"soil:{round(lat, 2)}:{round(lon, 2)}")
+async def _cached_soil_fetch(lat: float, lon: float):
+    result = await _original_soil_fetch(lat, lon)
+    return result.model_dump() if hasattr(result, "model_dump") else result
+
+
+async def _soil_fetch_with_cache(lat: float, lon: float) -> SoilData:
+    data = await _cached_soil_fetch(lat, lon)
+    if isinstance(data, SoilData):
+        return data
+    return SoilData.model_validate(data)
+
+
+soil_service.fetch = _soil_fetch_with_cache  # type: ignore[assignment]

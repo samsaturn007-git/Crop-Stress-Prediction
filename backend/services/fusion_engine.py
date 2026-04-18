@@ -12,6 +12,7 @@ from models.schemas import (
     ContributingFactor,
     FusionResult,
     ImageAnalysisResult,
+    SatelliteData,
     SoilData,
     WeatherData,
 )
@@ -20,10 +21,11 @@ from data.recommendations import get_recommendations
 logger = logging.getLogger(__name__)
 
 # Default component weights
-_W_VISUAL = 0.40
-_W_WEATHER_CURRENT = 0.25
-_W_FORECAST = 0.20
-_W_SOIL = 0.15
+_W_VISUAL = 0.35
+_W_WEATHER_CURRENT = 0.22
+_W_FORECAST = 0.18
+_W_SOIL = 0.10
+_W_SATELLITE = 0.15
 
 
 class FusionEngine:
@@ -35,23 +37,47 @@ class FusionEngine:
         weather: Optional[WeatherData],
         soil: Optional[SoilData],
         crop_name: str = "Unknown",
+        growth_stage_bbch: Optional[int] = None,
+        satellite: Optional[SatelliteData] = None,
     ) -> FusionResult:
         """
         Fuse available data sources into a single risk assessment.
 
         Missing components have their weight redistributed proportionally.
+        If ``growth_stage_bbch`` is supplied, the visual component is lifted when the
+        crop sits in its most vulnerable flowering/fruiting window (BBCH 60–79).
         """
         # ---- Determine available components and redistribute weights ----
         components: dict[str, tuple[float, float]] = {}  # name -> (severity, base_weight)
 
         if visual is not None:
-            components["Visual Analysis"] = (visual.visual_stress_score, _W_VISUAL)
+            # Blend severity into the visual component: high severity lifts the
+            # visual score even when classification confidence is moderate.
+            base_visual = visual.visual_stress_score
+            if visual.severity_percent is not None and visual.severity_percent > 0:
+                # Map severity% to a 0-100 pressure term; 30% severity ≈ full pressure.
+                sev_pressure = min(100.0, visual.severity_percent * 3.3)
+                blended = 0.65 * base_visual + 0.35 * sev_pressure
+            else:
+                blended = base_visual
+            # Stage-aware risk lift: flowering/fruiting phase is most vulnerable to
+            # fungal disease.
+            if (
+                growth_stage_bbch is not None
+                and 60 <= growth_stage_bbch <= 79
+                and visual.disease_flag
+                and visual.stress_category in {"Fungal Disease", "Blight", "Bacterial Disease"}
+            ):
+                blended = min(100.0, blended * 1.2)
+            components["Visual Analysis"] = (blended, _W_VISUAL)
         if weather is not None:
             components["Current Weather"] = (weather.severity_score, _W_WEATHER_CURRENT)
             forecast_severity = self._forecast_severity(weather)
             components["Weather Forecast"] = (forecast_severity, _W_FORECAST)
         if soil is not None:
             components["Soil Conditions"] = (soil.vulnerability_score, _W_SOIL)
+        if satellite is not None:
+            components["Satellite NDVI"] = (satellite.stress_score, _W_SATELLITE)
 
         if not components:
             return FusionResult(
@@ -93,12 +119,18 @@ class FusionEngine:
 
         # ---- Recommendations ----
         stress_cat = visual.stress_category if visual else "Mixed Stress"
-        recs = get_recommendations(stress_cat, weather_data=weather, soil_data=soil)
+        recs = get_recommendations(
+            stress_cat,
+            weather_data=weather,
+            soil_data=soil,
+            severity_percent=visual.severity_percent if visual else None,
+            disease_label=visual.top_prediction if visual else None,
+        )
 
         # ---- Contributing factors ----
         contributing: list[ContributingFactor] = []
         for name, severity, norm_w in weighted_factors:
-            desc = self._factor_description(name, severity, visual, weather, soil)
+            desc = self._factor_description(name, severity, visual, weather, soil, satellite)
             contributing.append(ContributingFactor(
                 factor=name,
                 score=round(severity, 1),
@@ -218,6 +250,7 @@ class FusionEngine:
         visual: Optional[ImageAnalysisResult],
         weather: Optional[WeatherData],
         soil: Optional[SoilData],
+        satellite: Optional[SatelliteData] = None,
     ) -> str:
         if factor_name == "Visual Analysis" and visual:
             if visual.disease_flag:
@@ -240,6 +273,18 @@ class FusionEngine:
                 f"Soil vulnerability {soil.vulnerability_score:.0f}/100, "
                 f"texture: {soil.texture_class}, "
                 f"pH: {soil.ph if soil.ph is not None else 'N/A'}."
+            )
+
+        if factor_name == "Satellite NDVI" and satellite:
+            delta_pct = None
+            if satellite.baseline_ndvi:
+                delta_pct = round(
+                    (satellite.baseline_ndvi - satellite.mean_ndvi) / satellite.baseline_ndvi * 100, 1
+                )
+            return (
+                f"NDVI {satellite.mean_ndvi:.2f} vs baseline {satellite.baseline_ndvi:.2f}"
+                + (f" ({delta_pct}% below)" if delta_pct and delta_pct > 0 else "")
+                + (f", cloud cover {satellite.cloud_cover:.0f}%" if satellite.cloud_cover is not None else "")
             )
 
         return f"Severity score: {severity:.0f}/100."

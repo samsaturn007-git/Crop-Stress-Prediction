@@ -38,30 +38,29 @@ export function RiskGauge({ score, band }: RiskGaugeProps) {
         <path
           d="M 10 100 A 70 70 0 0 1 170 100"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="12"
+          stroke="oklch(0.94 0.005 85)"
+          strokeWidth="14"
           strokeLinecap="round"
-          className="text-muted/30"
         />
         {/* Value arc */}
         <motion.path
           d="M 10 100 A 70 70 0 0 1 170 100"
           fill="none"
           stroke={riskColor}
-          strokeWidth="12"
+          strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+          transition={{ duration: 1.5, ease: [0.4, 0, 0.2, 1] }}
         />
       </svg>
-      <div className="absolute top-10 flex flex-col items-center">
-        <span className="text-4xl font-bold" style={{ color: riskColor }}>
+      <div className="absolute top-8 flex flex-col items-center">
+        <span className="text-display text-5xl" style={{ color: riskColor }}>
           {animatedScore}
         </span>
-        <span className="text-xs text-muted-foreground mt-1">Risk Score</span>
+        <span className="text-label-upper text-muted-foreground/50 mt-1">Stress Level</span>
       </div>
     </div>
   );

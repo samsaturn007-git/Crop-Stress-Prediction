@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Sidebar } from "@/components/layout/sidebar";
-import { TopBar } from "@/components/layout/top-bar";
+import { AppShell } from "@/components/layout/app-shell";
+import { AuthProvider } from "@/providers/auth-provider";
+import { I18nProvider } from "@/providers/i18n-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { PwaBootstrap } from "@/components/pwa/pwa-bootstrap";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,6 +21,16 @@ export const metadata: Metadata = {
   title: "CropGuard - Crop Analysis Dashboard",
   description:
     "Professional crop stress analysis dashboard using plant images, real-time weather, and soil intelligence for smarter farming decisions.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "CropGuard",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#003629",
 };
 
 export default function RootLayout({
@@ -31,17 +43,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="h-screen overflow-hidden">
-        <div className="flex h-screen">
-          <Sidebar />
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <TopBar />
-            <main className="flex-1 overflow-y-auto p-6 bg-background">
-              {children}
-            </main>
-          </div>
-        </div>
+      <body className="h-screen overflow-hidden bg-surface">
+        <AuthProvider>
+          <I18nProvider>
+            <AppShell>{children}</AppShell>
+          </I18nProvider>
+        </AuthProvider>
         <Toaster />
+        <PwaBootstrap />
       </body>
     </html>
   );

@@ -104,10 +104,55 @@ RECOMMENDATIONS: dict[str, list[str]] = {
 }
 
 
+def _load_thresholds() -> dict:
+    import json
+    from pathlib import Path
+    path = Path(__file__).parent / "severity_thresholds.json"
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return {"_default": {"monitor": 5, "spray": 15}}
+
+
+_THRESHOLDS = _load_thresholds()
+
+
+def _severity_action_message(severity_percent: float, disease_label: str | None) -> str | None:
+    key_match = None
+    if disease_label:
+        label_norm = disease_label.replace("_", " ").lower()
+        for key in _THRESHOLDS:
+            if key.startswith("_"):
+                continue
+            if key.lower() in label_norm:
+                key_match = key
+                break
+    cfg = _THRESHOLDS.get(key_match) if key_match else _THRESHOLDS.get("_default")
+    if not cfg:
+        return None
+    spray = cfg.get("spray", 15)
+    monitor = cfg.get("monitor", 5)
+    pct = round(severity_percent, 1)
+    if severity_percent >= spray:
+        return (
+            f"⚠️ Estimated {pct}% leaf area affected — above the {spray}% spray threshold"
+            f"{(' for ' + key_match) if key_match else ''}. Treat immediately."
+        )
+    if severity_percent >= monitor:
+        return (
+            f"Estimated {pct}% leaf area affected — between monitor ({monitor}%) and spray "
+            f"({spray}%) thresholds. Scout daily and prepare treatment."
+        )
+    return f"Estimated {pct}% leaf area affected — below the {monitor}% monitor threshold."
+
+
 def get_recommendations(
     stress_category: str,
     weather_data=None,
     soil_data=None,
+    severity_percent: float | None = None,
+    disease_label: str | None = None,
 ) -> list[str]:
     """
     Return contextual recommendations based on the stress category and
@@ -132,6 +177,12 @@ def get_recommendations(
     # Primary recommendations from the detected category
     primary = RECOMMENDATIONS.get(stress_category, RECOMMENDATIONS.get("Mixed Stress", []))
     recs.extend(primary)
+
+    # Severity-threshold message (prepended at the top so it's most visible)
+    if severity_percent is not None and severity_percent > 0:
+        msg = _severity_action_message(severity_percent, disease_label)
+        if msg:
+            recs.insert(0, msg)
 
     # Weather-driven additions
     if weather_data is not None:
