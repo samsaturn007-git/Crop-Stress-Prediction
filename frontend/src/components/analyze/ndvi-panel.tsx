@@ -56,12 +56,12 @@ export function NdviPanel({ fieldId }: Props) {
       <Card>
         <CardHeader>
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <GlobeHemisphereWest size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-moss" />
             Satellite NDVI
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">Loading NDVI time series…</p>
+          <p className="text-sm text-ink-3">Loading NDVI time series…</p>
         </CardContent>
       </Card>
     );
@@ -72,7 +72,7 @@ export function NdviPanel({ fieldId }: Props) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <GlobeHemisphereWest size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-moss" />
             Satellite NDVI
           </CardTitle>
           <Button variant="outline" size="sm" className="gap-2" disabled={refreshing} onClick={onRefresh}>
@@ -81,7 +81,7 @@ export function NdviPanel({ fieldId }: Props) {
           </Button>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink-3">
             No Sentinel-2 NDVI data yet for this field. Click fetch to request a satellite capture.
           </p>
         </CardContent>
@@ -109,16 +109,16 @@ export function NdviPanel({ fieldId }: Props) {
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="text-headline text-base flex items-center gap-2">
-            <GlobeHemisphereWest size={16} className="text-primary" />
+            <GlobeHemisphereWest size={16} className="text-moss" />
             Satellite NDVI
           </CardTitle>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-sm text-ink-3 mt-1">
             Latest: {currentStr}
             {deltaPct && Number(deltaPct) > 0 && (
               <span className="text-amber-600"> — {deltaPct}% below baseline</span>
             )}
             {latest?.cloud_cover != null && (
-              <span className="ml-2 text-xs text-muted-foreground/60">
+              <span className="ml-2 text-xs text-ink-3">
                 cloud {latest.cloud_cover.toFixed(0)}%
               </span>
             )}
@@ -145,12 +145,12 @@ export function NdviPanel({ fieldId }: Props) {
 
         {latest?.raster_url && (
           <div className="mt-4">
-            <p className="text-label-upper text-muted-foreground/50 mb-2">Latest raster</p>
+            <p className="text-label-upper text-ink-4 mb-2">Latest raster</p>
             <img src={latest.raster_url} alt="NDVI raster" className="max-w-full rounded-lg border" />
-            <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="inline-block h-2 w-8 rounded bg-red-500" /> stressed
-              <span className="inline-block h-2 w-8 rounded bg-yellow-500" /> marginal
-              <span className="inline-block h-2 w-8 rounded bg-green-600" /> healthy
+            <div className="mt-2 flex items-center gap-2 text-xs text-ink-3">
+              <span className="inline-block h-2 w-8 rounded bg-sev-sev" /> stressed
+              <span className="inline-block h-2 w-8 rounded bg-sev-mod" /> marginal
+              <span className="inline-block h-2 w-8 rounded bg-sev-low" /> healthy
             </div>
           </div>
         )}

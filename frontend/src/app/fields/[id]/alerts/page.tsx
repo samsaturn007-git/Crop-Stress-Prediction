@@ -130,13 +130,13 @@ export default function FieldAlertsPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="flex-1 overflow-auto p-6 md:p-8 space-y-6">
-      <Link href={`/fields/${id}`} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+      <Link href={`/fields/${id}`} className="inline-flex items-center gap-1.5 text-xs text-ink-3 hover:text-ink">
         <ArrowLeft size={14} /> Back to field
       </Link>
 
       <div>
-        <h1 className="font-heading text-2xl font-semibold">Field Alerts</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="font-display text-2xl font-semibold">Field Alerts</h1>
+        <p className="text-sm text-ink-3">
           Fire a notification when weather forecast crosses an epidemiological threshold.
         </p>
       </div>
@@ -165,10 +165,10 @@ export default function FieldAlertsPage({ params }: { params: Promise<{ id: stri
         </CardHeader>
         <CardContent className="grid gap-3 md:grid-cols-2">
           {RULE_PRESETS.map(preset => (
-            <div key={preset.type} className="flex items-start justify-between gap-3 p-3 rounded-lg border border-foreground/5">
+            <div key={preset.type} className="flex items-start justify-between gap-3 p-3 rounded-lg border border-rule-soft">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium">{preset.label}</p>
-                <p className="text-xs text-muted-foreground">{preset.description}</p>
+                <p className="text-xs text-ink-3">{preset.description}</p>
               </div>
               <Button
                 size="sm"
@@ -184,17 +184,17 @@ export default function FieldAlertsPage({ params }: { params: Promise<{ id: stri
       </Card>
 
       <div>
-        <h2 className="font-heading text-lg font-semibold mb-3">Active rules</h2>
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        <h2 className="font-display text-lg font-semibold mb-3">Active rules</h2>
+        {loading && <p className="text-sm text-ink-3">Loading…</p>}
         {!loading && rules.length === 0 && (
-          <p className="text-sm text-muted-foreground">No rules yet — add one above.</p>
+          <p className="text-sm text-ink-3">No rules yet — add one above.</p>
         )}
         <div className="space-y-2">
           {rules.map(rule => (
             <Card key={rule.id} className="p-4 flex flex-wrap items-center gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium capitalize">{rule.rule_type.replace(/_/g, " ")}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-3">
                   Channels: {rule.channels.join(", ")} · Thresholds: {JSON.stringify(rule.thresholds)}
                 </p>
               </div>

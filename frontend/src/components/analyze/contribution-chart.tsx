@@ -61,7 +61,7 @@ export function ContributionChart({ factors }: ContributionChartProps) {
 
         <div className="space-y-3">
           {factors.map((f, i) => (
-            <div key={i} className="flex items-start gap-3.5 rounded-xl p-3 bg-surface-container-low/40">
+            <div key={i} className="flex items-start gap-3.5 rounded-xl p-3 bg-paper-dim/40">
               <div
                 className="h-3 w-3 rounded-full mt-1.5 shrink-0"
                 style={{ backgroundColor: COLORS[i % COLORS.length] }}
@@ -69,11 +69,11 @@ export function ContributionChart({ factors }: ContributionChartProps) {
               <div>
                 <p className="text-sm font-medium">
                   {f.factor}{" "}
-                  <span className="text-muted-foreground/50 font-normal">
+                  <span className="text-ink-4 font-normal">
                     ({(f.weight * 100).toFixed(0)}% weight)
                   </span>
                 </p>
-                <p className="text-xs text-muted-foreground/60 mt-0.5">{f.description}</p>
+                <p className="text-xs text-ink-3 mt-0.5">{f.description}</p>
               </div>
             </div>
           ))}

@@ -118,7 +118,7 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full gradient-primary text-white shadow-[var(--shadow-ambient)] flex items-center justify-center hover:scale-105 transition-transform"
+        className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full bg-[linear-gradient(135deg,var(--moss),var(--moss-2))] text-white shadow-[var(--shadow-ambient)] flex items-center justify-center hover:scale-105 transition-transform"
         aria-label="Ask AI"
       >
         <ChatCircleText size={24} weight="duotone" />
@@ -130,16 +130,16 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
             className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
             onClick={() => setOpen(false)}
           />
-          <aside className="relative w-full max-w-md h-full bg-surface-container-lowest shadow-2xl flex flex-col animate-in slide-in-from-right">
+          <aside className="relative w-full max-w-md h-full bg-card shadow-2xl flex flex-col animate-in slide-in-from-right">
             <header className="flex items-center justify-between p-4 border-b border-border/40">
               <div className="flex items-center gap-2">
-                <ChatCircleText size={18} className="text-primary" weight="duotone" />
+                <ChatCircleText size={18} className="text-moss" weight="duotone" />
                 <span className="font-semibold">Ask AI about this analysis</span>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="h-8 w-8 rounded-xl hover:bg-surface-container flex items-center justify-center"
+                className="h-8 w-8 rounded-xl hover:bg-paper-dim flex items-center justify-center"
                 aria-label="Close"
               >
                 <X size={16} />
@@ -149,7 +149,7 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.length === 0 && (
                 <div className="space-y-3">
-                  <p className="text-sm text-muted-foreground/70">
+                  <p className="text-sm text-ink-3">
                     Ask a question grounded in this analysis. Try:
                   </p>
                   <div className="flex flex-col gap-2">
@@ -158,7 +158,7 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
                         key={p}
                         type="button"
                         onClick={() => sendMessage(p)}
-                        className="text-left text-sm rounded-xl px-3 py-2 bg-surface-container hover:bg-surface-container-high transition-colors"
+                        className="text-left text-sm rounded-xl px-3 py-2 bg-paper-dim hover:bg-paper-dim transition-colors"
                       >
                         {p}
                       </button>
@@ -172,8 +172,8 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
                   className={cn(
                     "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap",
                     m.role === "user"
-                      ? "ml-auto gradient-primary text-white"
-                      : "mr-auto bg-surface-container text-foreground",
+                      ? "ml-auto bg-[linear-gradient(135deg,var(--moss),var(--moss-2))] text-white"
+                      : "mr-auto bg-paper-dim text-ink",
                   )}
                 >
                   {m.content || (streaming && i === messages.length - 1 ? "…" : "")}
@@ -192,7 +192,7 @@ export function ChatDrawer({ analysisId }: ChatDrawerProps) {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about this field…"
-                className="flex-1 rounded-xl bg-surface-container px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/40"
+                className="flex-1 rounded-xl bg-paper-dim px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/40"
                 disabled={streaming}
               />
               <Button type="submit" size="sm" disabled={streaming || !input.trim()}>

@@ -7,22 +7,32 @@ export function LocaleSwitcher() {
   const { locale, setLocale } = useI18n();
   return (
     <div className="flex flex-wrap gap-2">
-      {SUPPORTED_LOCALES.map((l) => (
-        <button
-          key={l.code}
-          type="button"
-          onClick={() => setLocale(l.code)}
-          className={cn(
-            "flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium border transition-all duration-150",
-            locale === l.code
-              ? "border-primary bg-primary/10 text-primary"
-              : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground",
-          )}
-        >
-          <span className="text-base leading-none">{l.flag}</span>
-          <span>{l.label}</span>
-        </button>
-      ))}
+      {SUPPORTED_LOCALES.map((l) => {
+        const active = locale === l.code;
+        return (
+          <button
+            key={l.code}
+            type="button"
+            onClick={() => setLocale(l.code)}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] transition-all duration-150",
+            )}
+            style={{
+              border: active
+                ? "1px solid var(--ink)"
+                : "1px solid var(--rule)",
+              background: active ? "var(--moss-tint)" : "var(--card)",
+              color: active ? "var(--ink)" : "var(--ink-2)",
+              boxShadow: active
+                ? "0 0 0 1px var(--ink) inset"
+                : "none",
+            }}
+          >
+            <span className="text-base leading-none">{l.flag}</span>
+            <span className="font-medium">{l.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

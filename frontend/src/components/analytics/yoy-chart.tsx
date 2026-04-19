@@ -20,7 +20,7 @@ interface Props {
 export function YoYChart({ data, height = 260 }: Props) {
   if (data.insufficient_history) {
     return (
-      <div className="flex h-40 items-center justify-center text-sm text-muted-foreground px-4 text-center">
+      <div className="flex h-40 items-center justify-center text-sm text-ink-3 px-4 text-center">
         Insufficient history — year-over-year comparisons appear once you have ≥1 year of analyses for this field.
       </div>
     );

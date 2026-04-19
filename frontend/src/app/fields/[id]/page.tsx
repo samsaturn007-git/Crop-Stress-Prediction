@@ -109,7 +109,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <SpinnerGap size={20} className="animate-spin text-muted-foreground" />
+        <SpinnerGap size={20} className="animate-spin text-ink-3" />
       </div>
     );
   }
@@ -140,7 +140,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
           </Link>
           <div>
             <h1 className="text-headline text-2xl">{field.name}</h1>
-            <p className="text-xs text-muted-foreground/60 flex items-center gap-3 mt-0.5">
+            <p className="text-xs text-ink-3 flex items-center gap-3 mt-0.5">
               {field.crop_name && (
                 <span className="flex items-center gap-1 capitalize">
                   <Leaf size={11} /> {field.crop_name}
@@ -190,7 +190,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
               {field.boundary ? (
                 <FieldMap boundary={field.boundary} height={320} />
               ) : (
-                <div className="rounded-xl bg-surface-container-low p-10 text-center text-sm text-muted-foreground/70">
+                <div className="rounded-xl bg-paper-dim p-10 text-center text-sm text-ink-3">
                   No boundary drawn for this field.
                 </div>
               )}
@@ -200,13 +200,13 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
           <Card>
             <CardHeader className="pb-2">
               <Tabs defaultValue="analyses">
-                <TabsList className="bg-surface-container-lowest">
+                <TabsList className="bg-card">
                   <TabsTrigger value="analyses">Analyses ({analyses.length})</TabsTrigger>
                   <TabsTrigger value="cycles">Crop cycles ({cycles.length})</TabsTrigger>
                 </TabsList>
                 <TabsContent value="analyses" className="mt-5">
                   {analyses.length === 0 ? (
-                    <p className="text-sm text-muted-foreground/70 py-6 text-center">
+                    <p className="text-sm text-ink-3 py-6 text-center">
                       No analyses for this field yet.
                     </p>
                   ) : (
@@ -218,11 +218,11 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                           <Link
                             key={a.id}
                             href={`/history/${a.id}`}
-                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-surface-container-low transition-colors group"
+                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-paper-dim transition-colors group"
                           >
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium capitalize truncate">{a.crop_name}</p>
-                              <p className="text-[11px] text-muted-foreground/60">
+                              <p className="text-[11px] text-ink-3">
                                 {new Date(a.created_at).toLocaleDateString("en-US", {
                                   month: "short",
                                   day: "numeric",
@@ -232,7 +232,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                             </div>
                             <span className="flex items-center gap-1.5">
                               <span className={`h-2 w-2 rounded-full ${riskColor.bg}`} />
-                              <span className="text-xs font-medium text-muted-foreground">
+                              <span className="text-xs font-medium text-ink-3">
                                 {a.risk_band}
                               </span>
                             </span>
@@ -244,7 +244,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                             </span>
                             <ArrowUpRight
                               size={13}
-                              className="text-muted-foreground/30 group-hover:text-primary transition-colors"
+                              className="text-ink-4 group-hover:text-moss transition-colors"
                             />
                           </Link>
                         );
@@ -254,7 +254,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                 </TabsContent>
                 <TabsContent value="cycles" className="mt-5">
                   {cycles.length === 0 ? (
-                    <p className="text-sm text-muted-foreground/70 py-6 text-center">
+                    <p className="text-sm text-ink-3 py-6 text-center">
                       No cycles yet. Start one from the panel on the right.
                     </p>
                   ) : (
@@ -262,17 +262,17 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                       {cycles.map((c) => (
                         <div
                           key={c.id}
-                          className="flex items-center gap-3 rounded-xl bg-surface-container-low px-3 py-2.5"
+                          className="flex items-center gap-3 rounded-xl bg-paper-dim px-3 py-2.5"
                         >
-                          <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                            <Leaf size={15} className="text-primary" weight="fill" />
+                          <div className="h-9 w-9 rounded-lg bg-moss-tint flex items-center justify-center">
+                            <Leaf size={15} className="text-moss" weight="fill" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-sm capitalize truncate">
                               {c.crop_name}
                               {c.variety ? ` — ${c.variety}` : ""}
                             </p>
-                            <p className="text-[11px] text-muted-foreground/60 flex items-center gap-2">
+                            <p className="text-[11px] text-ink-3 flex items-center gap-2">
                               <CalendarBlank size={10} />
                               Planted {c.planted_at}
                               {c.expected_harvest_at ? ` → ${c.expected_harvest_at}` : ""}
@@ -281,8 +281,8 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                           <span
                             className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                               c.status === "active"
-                                ? "bg-primary/10 text-primary"
-                                : "bg-surface-container text-muted-foreground"
+                                ? "bg-moss-tint text-moss"
+                                : "bg-paper-dim text-ink-3"
                             }`}
                           >
                             {c.status}
@@ -291,7 +291,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                             <button
                               type="button"
                               onClick={() => handleEndCycle(c.id)}
-                              className="text-xs text-muted-foreground hover:text-destructive"
+                              className="text-xs text-ink-3 hover:text-destructive"
                             >
                               End
                             </button>
@@ -309,13 +309,13 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
         <Card className="h-fit">
           <CardHeader className="pb-2">
             <CardTitle className="text-headline text-base flex items-center gap-2">
-              <Plus size={16} className="text-primary" weight="bold" />
+              <Plus size={16} className="text-moss" weight="bold" />
               Start a cycle
             </CardTitle>
           </CardHeader>
           <CardContent>
             {activeCycle && (
-              <div className="mb-4 rounded-xl bg-amber-50/60 p-3 text-xs text-amber-800">
+              <div className="mb-4 rounded-xl bg-[color-mix(in_oklab,var(--heat-soft)_70%,var(--card))] p-3 text-xs text-[oklch(0.40_0.13_70)]">
                 An active cycle ({activeCycle.crop_name}) will be marked harvested when you start a new one.
               </div>
             )}
@@ -326,7 +326,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                   id="c_crop"
                   value={crop}
                   onChange={(e) => setCrop(e.target.value)}
-                  className="h-10 w-full rounded-xl bg-surface-container-low px-3 text-sm outline-none"
+                  className="h-10 w-full rounded-xl bg-paper-dim px-3 text-sm outline-none"
                   required
                 >
                   <option value="">Select crop…</option>
@@ -343,7 +343,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                   id="c_var"
                   value={variety}
                   onChange={(e) => setVariety(e.target.value)}
-                  className="h-10 rounded-xl bg-surface-container-low"
+                  className="h-10 rounded-xl bg-paper-dim"
                   placeholder="e.g. Roma"
                 />
               </div>
@@ -354,7 +354,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                   type="date"
                   value={planted}
                   onChange={(e) => setPlanted(e.target.value)}
-                  className="h-10 rounded-xl bg-surface-container-low"
+                  className="h-10 rounded-xl bg-paper-dim"
                   required
                 />
               </div>
@@ -365,7 +365,7 @@ export default function FieldDetailPage({ params }: { params: Promise<{ id: stri
                   type="date"
                   value={expected}
                   onChange={(e) => setExpected(e.target.value)}
-                  className="h-10 rounded-xl bg-surface-container-low"
+                  className="h-10 rounded-xl bg-paper-dim"
                 />
               </div>
               <Button

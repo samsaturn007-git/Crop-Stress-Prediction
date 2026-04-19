@@ -74,15 +74,15 @@ export default function TeamPage({ params }: { params: Promise<{ id: string }> }
 
   return (
     <div className="flex-1 overflow-auto p-6 md:p-8 space-y-6 max-w-3xl">
-      <Link href={`/farms/${id}`} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+      <Link href={`/farms/${id}`} className="inline-flex items-center gap-1.5 text-xs text-ink-3 hover:text-ink">
         <ArrowLeft size={14} /> Back to farm
       </Link>
 
       <div>
-        <h1 className="font-heading text-2xl font-semibold flex items-center gap-2">
+        <h1 className="font-display text-2xl font-semibold flex items-center gap-2">
           <UsersThree size={22} /> Team · {farmName}
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink-3">
           Invite agronomists and viewers to collaborate on this farm.
         </p>
       </div>
@@ -118,17 +118,17 @@ export default function TeamPage({ params }: { params: Promise<{ id: string }> }
       </Card>
 
       <div>
-        <h2 className="font-heading text-lg font-semibold mb-3">Members</h2>
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        <h2 className="font-display text-lg font-semibold mb-3">Members</h2>
+        {loading && <p className="text-sm text-ink-3">Loading…</p>}
         {!loading && members.length === 0 && (
-          <p className="text-sm text-muted-foreground">No members yet.</p>
+          <p className="text-sm text-ink-3">No members yet.</p>
         )}
         <div className="space-y-2">
           {members.map(m => (
             <Card key={`${m.user_id}-${m.invited_email}`} className="p-4 flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium">{m.invited_email || m.user_id.slice(0, 8)}</p>
-                <p className="text-xs text-muted-foreground capitalize">
+                <p className="text-xs text-ink-3 capitalize">
                   {m.role} · {m.accepted_at ? "Accepted" : "Pending"}
                 </p>
               </div>

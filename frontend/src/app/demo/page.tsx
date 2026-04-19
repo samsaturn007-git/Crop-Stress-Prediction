@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Lightning, Eye, Sparkle, ArrowUpRight } from "@phosphor-icons/react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowLeft, Lightning, Eye, Sparkle } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { ResultsDashboard } from "@/components/analyze/results-dashboard";
+import { Eyebrow, PageHead, Pill } from "@/components/ui/primitives";
 import { getDemoScenarios } from "@/lib/api";
 import { RISK_COLORS } from "@/lib/constants";
 import { getImageUrl } from "@/lib/api";
@@ -17,17 +17,20 @@ const SCENARIO_META: Record<
 > = {
   "demo-tomato-blight": {
     name: "Tomato Late Blight",
-    description: "Severe fungal disease in hot, humid conditions -- high risk scenario with critical intervention required.",
+    description:
+      "Severe fungal disease in hot, humid conditions — high-risk scenario with critical intervention required.",
     highlight: "Critical",
   },
   "demo-corn-rust": {
     name: "Corn Common Rust",
-    description: "Moderate fungal infection with warm weather -- intermediate risk requiring monitored treatment.",
+    description:
+      "Moderate fungal infection with warm weather — intermediate risk requiring monitored treatment.",
     highlight: "Moderate",
   },
   "demo-healthy-apple": {
     name: "Healthy Apple",
-    description: "Healthy crop in mild, favorable conditions -- baseline scenario showing optimal growth patterns.",
+    description:
+      "Healthy crop in mild, favorable conditions — baseline scenario showing optimal growth patterns.",
     highlight: "Optimal",
   },
 };
@@ -46,60 +49,72 @@ export default function DemoPage() {
 
   if (selected) {
     return (
-      <div className="space-y-8 max-w-7xl mx-auto">
-        <div className="flex items-center gap-4">
-          <Button variant="outline" onClick={() => setSelected(null)} className="gap-2 rounded-xl">
-            <ArrowLeft size={16} />
-            Back to Scenarios
-          </Button>
-          <div>
-            <h1 className="text-headline text-xl text-foreground">
-              {SCENARIO_META[selected.id]?.name || "Demo Analysis"}
-            </h1>
-            <p className="text-xs text-muted-foreground/50">Pre-analyzed demo scenario</p>
-          </div>
-        </div>
+      <div className="page animate-in" style={{ padding: 0 }}>
+        <PageHead
+          eyebrow="Demo · pre-analyzed scenario"
+          title={SCENARIO_META[selected.id]?.name || "Demo analysis"}
+          sub="Replays the full predictive pipeline — forecast, drivers, lead-time crossing, and mitigation — without a live model call."
+          actions={
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSelected(null)}
+            >
+              <ArrowLeft size={14} />
+              Back to scenarios
+            </Button>
+          }
+        />
         <ResultsDashboard result={selected} />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
-      <div>
-        <div className="flex items-center gap-2.5 mb-1.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/8">
-            <Sparkle size={18} className="text-primary" weight="fill" />
-          </div>
-          <h1 className="text-headline text-2xl text-foreground">Demo Scenarios</h1>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground/70 ml-[46px]">
-          Experience CropGuard&apos;s precision detection across different environmental stress factors and crop varieties.
-        </p>
-      </div>
+    <div className="page animate-in" style={{ padding: 0 }}>
+      <PageHead
+        eyebrow="Demo scenarios · end-to-end"
+        title="Three scripted scenarios"
+        sub="Experience CropGuard's precision detection across different environmental stress factors and crop varieties."
+      />
 
-      {/* Info banner - glass effect */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ease: [0.4, 0, 0.2, 1] }}
-        className="rounded-2xl gradient-accent p-5 flex items-center gap-4"
+      {/* Info banner */}
+      <div
+        className="rounded-2xl p-5 flex items-center gap-4"
+        style={{
+          background:
+            "linear-gradient(135deg, var(--moss-soft), var(--moss-tint))",
+          marginBottom: "var(--gap)",
+        }}
       >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-          <Lightning size={20} className="text-primary" weight="fill" />
+        <div
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+          style={{
+            background: "color-mix(in oklab, var(--moss) 18%, transparent)",
+          }}
+        >
+          <Lightning size={20} className="text-moss" weight="fill" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-foreground">Interactive Demos</p>
-          <p className="text-xs text-muted-foreground/60 mt-0.5">
-            Click any scenario to explore the full analysis dashboard with weather, soil, and AI predictions.
+          <p className="text-sm font-semibold text-ink flex items-center gap-2">
+            <Sparkle size={12} className="text-moss" weight="fill" />
+            Interactive demos
+          </p>
+          <p className="text-xs text-ink-3 mt-0.5">
+            Click any scenario to explore the full analysis dashboard with
+            weather, soil, and AI predictions.
           </p>
         </div>
-      </motion.div>
+      </div>
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-3xl bg-surface-container-lowest overflow-hidden shadow-[var(--shadow-ambient)]">
+            <div
+              key={i}
+              className="rounded-2xl overflow-hidden"
+              style={{ background: "var(--card)" }}
+            >
               <div className="h-56 animate-shimmer" />
               <div className="p-6 space-y-3">
                 <div className="h-5 animate-shimmer rounded-lg w-2/3" />
@@ -112,15 +127,15 @@ export default function DemoPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {scenarios.map((scenario, i) => {
-            const meta = SCENARIO_META[scenario.id] || {
-              name: scenario.crop_name,
-              description: "",
-              highlight: "",
-            };
+            const meta =
+              SCENARIO_META[scenario.id] || {
+                name: scenario.crop_name,
+                description: "",
+                highlight: "",
+              };
             const riskColor =
               RISK_COLORS[scenario.risk_band as keyof typeof RISK_COLORS] ||
               RISK_COLORS.Moderate;
-            const isFirst = i === 0;
 
             return (
               <motion.div
@@ -128,10 +143,13 @@ export default function DemoPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1, ease: [0.4, 0, 0.2, 1] }}
-                className={isFirst ? "md:col-span-1" : ""}
               >
                 <div
-                  className="card-hover rounded-3xl bg-surface-container-lowest overflow-hidden shadow-[var(--shadow-ambient)] cursor-pointer group"
+                  className="card-hover rounded-2xl overflow-hidden cursor-pointer group"
+                  style={{
+                    background: "var(--card)",
+                    border: "1px solid var(--rule-soft)",
+                  }}
                   onClick={() => setSelected(scenario)}
                 >
                   <div className="relative h-56">
@@ -144,34 +162,59 @@ export default function DemoPage() {
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    {/* Floating status chip */}
                     <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-black/30 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-white">
-                        <span className={`h-2 w-2 rounded-full ${riskColor.bg}`} />
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold text-white"
+                        style={{
+                          background: "rgba(0,0,0,0.32)",
+                          backdropFilter: "blur(8px)",
+                        }}
+                      >
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ background: riskColor.hex }}
+                        />
                         {meta.highlight}
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4">
-                      <p className="text-white font-bold text-lg tracking-tight">{meta.name}</p>
-                      <p className="text-white/50 text-xs capitalize mt-0.5">
-                        {scenario.crop_name}
+                      <p
+                        className="text-white text-lg tracking-tight"
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {meta.name}
                       </p>
+                      <Eyebrow style={{ color: "rgba(255,255,255,0.6)", marginTop: 2 }}>
+                        {scenario.crop_name}
+                      </Eyebrow>
                     </div>
                   </div>
                   <div className="p-5">
-                    <p className="text-sm text-muted-foreground/60 mb-5 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-ink-3 mb-5 line-clamp-2 leading-relaxed">
                       {meta.description}
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-display text-3xl tabular-nums" style={{ color: riskColor.hex }}>
+                        <span
+                          className="tabular-nums"
+                          style={{
+                            color: riskColor.hex,
+                            fontFamily: "var(--font-display)",
+                            fontWeight: 500,
+                            fontSize: 30,
+                            lineHeight: 1,
+                          }}
+                        >
                           {scenario.risk_score.toFixed(0)}
                         </span>
-                        <span className="text-xs text-muted-foreground/40">/100</span>
+                        <Pill mono>/100</Pill>
                       </div>
-                      <Button size="sm" className="gap-2 rounded-xl group-hover:shadow-[var(--shadow-elevated)] transition-all duration-300">
+                      <Button size="sm">
                         <Eye size={14} />
-                        View Analysis
+                        View analysis
                       </Button>
                     </div>
                   </div>

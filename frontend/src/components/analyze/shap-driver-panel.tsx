@@ -70,14 +70,14 @@ export function ShapDriverPanel({ drivers }: ShapDriverPanelProps) {
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Brain size={16} className="text-primary" weight="duotone" />
+            <Brain size={16} className="text-moss" weight="duotone" />
             <CardTitle className="text-headline text-base">
               Model Drivers (XAI)
             </CardTitle>
           </div>
           <button
             type="button"
-            className="md:hidden h-7 w-7 rounded-lg hover:bg-surface-container-low flex items-center justify-center"
+            className="md:hidden h-7 w-7 rounded-lg hover:bg-paper-dim flex items-center justify-center"
             aria-label={open ? "Collapse" : "Expand"}
           >
             <CaretDown
@@ -86,7 +86,7 @@ export function ShapDriverPanel({ drivers }: ShapDriverPanelProps) {
             />
           </button>
         </div>
-        <p className="text-xs text-muted-foreground/70 mt-1">
+        <p className="text-xs text-ink-3 mt-1">
           Integrated-gradients attribution for the dominant stress class — green
           pushes probability up, red pulls it down.
         </p>

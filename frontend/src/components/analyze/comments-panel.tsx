@@ -115,10 +115,10 @@ export function CommentsPanel({ analysisId, imagePath }: { analysisId: string; i
       <CardContent className="space-y-4">
         <div className="grid md:grid-cols-[1fr_1fr] gap-4">
           <div>
-            <p className="text-xs text-muted-foreground mb-2">Click the image to drop a pin.</p>
+            <p className="text-xs text-ink-3 mb-2">Click the image to drop a pin.</p>
             <div
               ref={imgRef}
-              className="relative rounded-xl overflow-hidden cursor-crosshair bg-surface-container-low"
+              className="relative rounded-xl overflow-hidden cursor-crosshair bg-paper-dim"
               onClick={handleImageClick}
             >
               <img src={getImageUrl(imagePath)} alt="analyzed" className="w-full h-auto block" />
@@ -128,7 +128,7 @@ export function CommentsPanel({ analysisId, imagePath }: { analysisId: string; i
                   className="absolute -translate-x-1/2 -translate-y-full"
                   style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
                 >
-                  <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-primary text-primary-foreground text-[10px]">
+                  <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-moss text-white text-[10px]">
                     <MapPin size={10} />
                     <span>{p.text}</span>
                     <button
@@ -157,25 +157,25 @@ export function CommentsPanel({ analysisId, imagePath }: { analysisId: string; i
         </div>
 
         <div className="space-y-2">
-          {loading && <p className="text-xs text-muted-foreground">Loading…</p>}
+          {loading && <p className="text-xs text-ink-3">Loading…</p>}
           {!loading && comments.length === 0 && (
-            <p className="text-xs text-muted-foreground">No comments yet.</p>
+            <p className="text-xs text-ink-3">No comments yet.</p>
           )}
           {comments.map(c => (
-            <div key={c.id} className="rounded-lg border border-foreground/10 p-3">
+            <div key={c.id} className="rounded-lg border border-rule p-3">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-3">
                   {c.user_id.slice(0, 6)}… · {new Date(c.created_at).toLocaleString()}
                 </p>
                 {userId === c.user_id && (
-                  <button onClick={() => remove(c.id)} className="text-muted-foreground hover:text-destructive">
+                  <button onClick={() => remove(c.id)} className="text-ink-3 hover:text-destructive">
                     <Trash size={12} />
                   </button>
                 )}
               </div>
               <p className="text-sm mt-1 whitespace-pre-wrap">{c.body}</p>
               {c.annotations && c.annotations.length > 0 && (
-                <p className="text-[10px] text-muted-foreground mt-1">
+                <p className="text-[10px] text-ink-3 mt-1">
                   {c.annotations.length} image pin(s)
                 </p>
               )}

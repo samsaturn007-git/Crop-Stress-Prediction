@@ -13,10 +13,10 @@ import {
 } from "@/lib/api";
 
 const SEVERITY_COLORS: Record<string, string> = {
-  severe: "#ef4444",
-  high: "#f97316",
-  moderate: "#eab308",
-  low: "#40916C",
+  severe: "var(--sev-sev)",
+  high: "var(--sev-high)",
+  moderate: "var(--sev-mod)",
+  low: "var(--sev-low)",
 };
 
 export function AlertBell() {
@@ -81,12 +81,12 @@ export function AlertBell() {
     <div ref={wrapRef} className="relative">
       <button
         onClick={handleOpen}
-        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-surface-container-low hover:text-foreground transition-all duration-200"
+        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-3 hover:bg-paper-dim hover:text-ink transition-all duration-200"
         aria-label="Alerts"
       >
         <Bell size={18} />
         {count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+          <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-heat text-[10px] font-bold text-white">
             {count > 9 ? "9+" : count}
           </span>
         )}
@@ -94,12 +94,12 @@ export function AlertBell() {
 
       {open && (
         <div className="absolute right-0 top-full mt-2 w-[360px] rounded-2xl glass-card shadow-[var(--shadow-float)] overflow-hidden z-50">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-foreground/5">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-rule-soft">
             <p className="text-sm font-medium">Alerts</p>
             {count > 0 && (
               <button
                 onClick={handleAckAll}
-                className="text-xs text-muted-foreground hover:text-foreground"
+                className="text-xs text-ink-3 hover:text-ink"
               >
                 Mark all read
               </button>
@@ -108,10 +108,10 @@ export function AlertBell() {
 
           <div className="max-h-[400px] overflow-y-auto">
             {loading && (
-              <p className="px-4 py-8 text-center text-xs text-muted-foreground">Loading…</p>
+              <p className="px-4 py-8 text-center text-xs text-ink-3">Loading…</p>
             )}
             {!loading && alerts.length === 0 && (
-              <p className="px-4 py-8 text-center text-xs text-muted-foreground">No alerts yet.</p>
+              <p className="px-4 py-8 text-center text-xs text-ink-3">No alerts yet.</p>
             )}
             {!loading && alerts.map(a => {
               const color = SEVERITY_COLORS[a.severity] || "#eab308";
@@ -119,23 +119,23 @@ export function AlertBell() {
               return (
                 <div
                   key={a.id}
-                  className={`flex gap-3 px-4 py-3 border-b border-foreground/5 hover:bg-surface-container-low cursor-pointer ${unread ? "bg-surface-container-low/50" : ""}`}
+                  className={`flex gap-3 px-4 py-3 border-b border-rule-soft hover:bg-paper-dim cursor-pointer ${unread ? "bg-paper-dim/50" : ""}`}
                   onClick={() => { setOpen(false); router.push(`/alerts`); }}
                 >
                   <div className="h-2 w-2 mt-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-foreground capitalize">
+                    <p className="text-xs font-medium text-ink capitalize">
                       {a.rule_type.replace(/_/g, " ")}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-2">{a.message}</p>
-                    <p className="text-[10px] text-muted-foreground/60 mt-1">
+                    <p className="text-xs text-ink-3 line-clamp-2">{a.message}</p>
+                    <p className="text-[10px] text-ink-3 mt-1">
                       {new Date(a.fired_at).toLocaleString()}
                     </p>
                   </div>
                   {unread && (
                     <button
                       onClick={(e) => { e.stopPropagation(); handleAck(a.id); }}
-                      className="h-6 w-6 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-container"
+                      className="h-6 w-6 flex items-center justify-center rounded-lg text-ink-3 hover:text-ink hover:bg-paper-dim"
                       aria-label="Mark read"
                     >
                       <CheckCircle size={14} />
@@ -146,10 +146,10 @@ export function AlertBell() {
             })}
           </div>
 
-          <div className="px-4 py-2 border-t border-foreground/5">
+          <div className="px-4 py-2 border-t border-rule-soft">
             <Link
               href="/alerts"
-              className="block text-center text-xs text-muted-foreground hover:text-foreground"
+              className="block text-center text-xs text-ink-3 hover:text-ink"
               onClick={() => setOpen(false)}
             >
               View all alerts

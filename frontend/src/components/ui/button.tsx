@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-xl bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg bg-clip-padding text-[13px] font-medium whitespace-nowrap transition-all duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-moss-2/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "gradient-primary text-primary-foreground shadow-[0_2px_8px_-2px_rgba(0,54,41,0.3)] hover:shadow-[0_4px_16px_-4px_rgba(0,54,41,0.4)] hover:brightness-110",
+        default: "bg-moss text-white hover:bg-moss-2",
         outline:
-          "bg-surface-container-lowest text-foreground shadow-[var(--shadow-ambient)] hover:bg-surface-container-low hover:shadow-[var(--shadow-elevated)]",
+          "border border-rule bg-card text-ink hover:bg-paper-dim hover:border-ink-4",
         secondary:
-          "bg-surface-container-highest text-secondary-foreground hover:bg-surface-container-high",
+          "bg-moss-tint text-ink hover:bg-moss-soft",
         ghost:
-          "hover:bg-surface-container-low hover:text-foreground",
+          "text-ink-2 hover:bg-moss-tint hover:text-ink",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/20",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-moss underline-offset-4 hover:underline",
       },
       size: {
         default:

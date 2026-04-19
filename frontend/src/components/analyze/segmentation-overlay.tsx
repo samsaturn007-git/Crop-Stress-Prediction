@@ -81,30 +81,30 @@ export function SegmentationOverlay({ analysisId, imagePath }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="text-headline text-base flex items-center gap-2">
-          <Leaf size={16} className="text-primary" />
+          <Leaf size={16} className="text-moss" />
           Pixel-precise Segmentation
         </CardTitle>
       </CardHeader>
       <CardContent>
         {data.status === "pending" && (
-          <p className="text-sm text-muted-foreground">Running SAM model… this may take 5–30 seconds.</p>
+          <p className="text-sm text-ink-3">Running SAM model… this may take 5–30 seconds.</p>
         )}
         {data.status === "failed" && (
-          <p className="text-sm text-muted-foreground">Segmentation failed — using HSV proxy instead.</p>
+          <p className="text-sm text-ink-3">Segmentation failed — using HSV proxy instead.</p>
         )}
         {data.status === "ready" && (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-4 text-center">
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Leaves</p>
+                <p className="text-label-upper text-ink-4">Leaves</p>
                 <p className="text-2xl font-semibold tabular-nums">{data.leaf_count ?? 0}</p>
               </div>
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Lesions</p>
+                <p className="text-label-upper text-ink-4">Lesions</p>
                 <p className="text-2xl font-semibold tabular-nums text-red-600">{data.lesion_count ?? 0}</p>
               </div>
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Precise severity</p>
+                <p className="text-label-upper text-ink-4">Precise severity</p>
                 <p className="text-2xl font-semibold tabular-nums">{data.severity_precise?.toFixed(1) ?? "—"}%</p>
               </div>
             </div>

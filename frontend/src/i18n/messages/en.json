@@ -2,7 +2,6 @@
   "nav": {
     "dashboard": "Dashboard",
     "analyze": "New Analysis",
-    "scout": "Scout",
     "farms": "Farms & Fields",
     "alerts": "Alerts",
     "batches": "Batch Upload",

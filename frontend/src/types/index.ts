@@ -112,6 +112,10 @@ export interface AnalysisResult {
   crop_cycle_id?: string | null;
   growth_stage_bbch?: number | null;
   stress_forecast?: StressForecast | null;
+  /** False when the backend failed to persist this analysis to the DB.
+   * Follow-up calls (forecast, treatments, segmentation) will 404 in that
+   * case, so callers should gate on this before requesting them. */
+  persisted?: boolean;
 }
 
 export interface HistorySummary {

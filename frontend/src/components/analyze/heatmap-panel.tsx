@@ -48,11 +48,11 @@ export function HeatmapPanel({ originalUrl, heatmapUrl, heatmapBase64 }: Heatmap
           <div className="grid grid-cols-2 gap-3">
             <div>
               <img src={origSrc} alt="Original" className="w-full rounded-xl" />
-              <p className="mt-1.5 text-xs text-muted-foreground/60 text-center">Original</p>
+              <p className="mt-1.5 text-xs text-ink-3 text-center">Original</p>
             </div>
             <div>
               <img src={heatSrc} alt="Grad-CAM heatmap" className="w-full rounded-xl" />
-              <p className="mt-1.5 text-xs text-muted-foreground/60 text-center">Heatmap</p>
+              <p className="mt-1.5 text-xs text-ink-3 text-center">Heatmap</p>
             </div>
           </div>
         ) : mode === "original" ? (
@@ -71,7 +71,7 @@ export function HeatmapPanel({ originalUrl, heatmapUrl, heatmapBase64 }: Heatmap
 
         {mode === "heatmap" && (
           <div className="mt-4 flex items-center gap-3">
-            <label className="text-xs text-muted-foreground/60 w-20">Opacity</label>
+            <label className="text-xs text-ink-3 w-20">Opacity</label>
             <input
               type="range"
               min={0}
@@ -80,13 +80,13 @@ export function HeatmapPanel({ originalUrl, heatmapUrl, heatmapBase64 }: Heatmap
               onChange={(e) => setOpacity(Number(e.target.value))}
               className="flex-1 accent-primary"
             />
-            <span className="text-xs tabular-nums text-muted-foreground/60 w-10 text-right">
+            <span className="text-xs tabular-nums text-ink-3 w-10 text-right">
               {opacity}%
             </span>
           </div>
         )}
 
-        <p className="mt-3 text-xs text-muted-foreground/60">
+        <p className="mt-3 text-xs text-ink-3">
           Red regions indicate areas most influential to the diagnosis.
         </p>
       </CardContent>

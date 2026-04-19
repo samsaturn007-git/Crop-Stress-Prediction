@@ -76,7 +76,7 @@ export default function FarmDetailPage({
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <SpinnerGap size={20} className="animate-spin text-muted-foreground" />
+        <SpinnerGap size={20} className="animate-spin text-ink-3" />
       </div>
     );
   }
@@ -106,7 +106,7 @@ export default function FarmDetailPage({
         </Link>
         <div className="flex-1">
           <h1 className="text-headline text-2xl">{farm.name}</h1>
-          <p className="text-xs text-muted-foreground/60">
+          <p className="text-xs text-ink-3">
             {fields.length} field{fields.length === 1 ? "" : "s"}
           </p>
         </div>
@@ -122,13 +122,13 @@ export default function FarmDetailPage({
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-headline text-base flex items-center gap-2">
-                <MapTrifold size={16} className="text-primary" weight="duotone" />
+                <MapTrifold size={16} className="text-moss" weight="duotone" />
                 Farm map
               </CardTitle>
             </CardHeader>
             <CardContent>
               {mapBoundaries.length === 0 ? (
-                <div className="rounded-xl bg-surface-container-low p-10 text-center text-sm text-muted-foreground/70">
+                <div className="rounded-xl bg-paper-dim p-10 text-center text-sm text-ink-3">
                   No fields have boundaries yet. Add a field and draw its boundary to see it here.
                 </div>
               ) : (
@@ -143,7 +143,7 @@ export default function FarmDetailPage({
             </CardHeader>
             <CardContent>
               {fields.length === 0 ? (
-                <p className="text-sm text-muted-foreground/70 py-6 text-center">
+                <p className="text-sm text-ink-3 py-6 text-center">
                   No fields yet. Create your first one with the form on the right.
                 </p>
               ) : (
@@ -152,14 +152,14 @@ export default function FarmDetailPage({
                     <Link
                       key={f.id}
                       href={`/fields/${f.id}`}
-                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-surface-container-low transition-colors"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-paper-dim transition-colors"
                     >
-                      <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                        <Leaf size={15} className="text-primary" weight="fill" />
+                      <div className="h-9 w-9 rounded-lg bg-moss-tint flex items-center justify-center shrink-0">
+                        <Leaf size={15} className="text-moss" weight="fill" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm truncate">{f.name}</p>
-                        <p className="text-xs text-muted-foreground/60">
+                        <p className="text-xs text-ink-3">
                           {f.crop_name || "No crop set"}
                           {f.area_hectares ? ` • ${f.area_hectares} ha` : ""}
                         </p>
@@ -175,7 +175,7 @@ export default function FarmDetailPage({
         <Card className="h-fit">
           <CardHeader className="pb-2">
             <CardTitle className="text-headline text-base flex items-center gap-2">
-              <Plus size={16} className="text-primary" weight="bold" />
+              <Plus size={16} className="text-moss" weight="bold" />
               Add field
             </CardTitle>
           </CardHeader>
@@ -188,7 +188,7 @@ export default function FarmDetailPage({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. North Plot"
-                  className="h-10 rounded-xl bg-surface-container-low"
+                  className="h-10 rounded-xl bg-paper-dim"
                   required
                 />
               </div>
@@ -198,7 +198,7 @@ export default function FarmDetailPage({
                   id="fcrop"
                   value={crop}
                   onChange={(e) => setCrop(e.target.value)}
-                  className="h-10 w-full rounded-xl bg-surface-container-low px-3 text-sm outline-none"
+                  className="h-10 w-full rounded-xl bg-paper-dim px-3 text-sm outline-none"
                 >
                   <option value="">—</option>
                   {CROPS.map((c) => (
@@ -215,7 +215,7 @@ export default function FarmDetailPage({
                   type="date"
                   value={planted}
                   onChange={(e) => setPlanted(e.target.value)}
-                  className="h-10 rounded-xl bg-surface-container-low"
+                  className="h-10 rounded-xl bg-paper-dim"
                 />
               </div>
               <div className="space-y-1.5">
@@ -226,7 +226,7 @@ export default function FarmDetailPage({
                   onBoundaryChange={setBoundary}
                   height={260}
                 />
-                <p className="text-[11px] text-muted-foreground/60">
+                <p className="text-[11px] text-ink-3">
                   Click to add vertices, double-click to finish. Leave blank to create a point-only field.
                 </p>
               </div>

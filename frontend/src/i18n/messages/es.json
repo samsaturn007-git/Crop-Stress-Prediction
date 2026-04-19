@@ -2,7 +2,6 @@
   "nav": {
     "dashboard": "Panel",
     "analyze": "Nuevo análisis",
-    "scout": "Explorar",
     "farms": "Fincas y parcelas",
     "alerts": "Alertas",
     "batches": "Carga por lotes",

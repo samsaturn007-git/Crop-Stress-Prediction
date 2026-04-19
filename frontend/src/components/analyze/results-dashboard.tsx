@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { DownloadSimple, Warning, Leaf, Lightning } from "@phosphor-icons/react";
+import { DownloadSimple, Warning, Lightning } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CardHead, Eyebrow, Pill, pillToneForBand } from "@/components/ui/primitives";
 import { RiskGauge } from "./risk-gauge";
 import { PredictionsChart } from "./predictions-chart";
 import { WeatherPanel } from "./weather-panel";
@@ -34,15 +34,32 @@ interface ResultsDashboardProps {
 }
 
 export function ResultsDashboard({ result }: ResultsDashboardProps) {
-  const riskColor = RISK_COLORS[result.risk_band as keyof typeof RISK_COLORS] || RISK_COLORS.Moderate;
+  const riskMeta =
+    RISK_COLORS[result.risk_band as keyof typeof RISK_COLORS] ||
+    RISK_COLORS.Moderate;
+  const bandTone = pillToneForBand(
+    result.risk_band as "Low" | "Moderate" | "High" | "Severe",
+  );
 
   return (
     <div className="space-y-6">
       {/* Warnings */}
       {result.warnings.length > 0 && (
-        <div className="rounded-2xl bg-amber-50/60 p-4 shadow-[var(--shadow-ambient)]">
+        <div
+          className="rounded-2xl p-4"
+          style={{
+            background:
+              "color-mix(in oklab, var(--heat-soft) 70%, var(--card))",
+            borderLeft: "3px solid var(--heat)",
+            border: "1px solid var(--rule-soft)",
+          }}
+        >
           {result.warnings.map((w, i) => (
-            <div key={i} className="flex items-start gap-2.5 text-sm text-amber-700">
+            <div
+              key={i}
+              className="flex items-start gap-2.5 text-sm"
+              style={{ color: "oklch(0.40 0.13 50)" }}
+            >
               <Warning size={16} className="mt-0.5 shrink-0" />
               <span>{w}</span>
             </div>
@@ -50,19 +67,22 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
         </div>
       )}
 
-      {/* Top row: Risk score + Image + Primary info - Asymmetric 1:1:1 */}
+      {/* Top row: Risk + Image + Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Card className="md:col-span-1">
           <CardContent className="pt-6 pb-6 flex flex-col items-center">
-            <p className="text-label-upper text-muted-foreground/60 mb-2">
-              Current State
-            </p>
+            <Eyebrow style={{ marginBottom: 10 }}>Current state</Eyebrow>
             <RiskGauge score={result.risk_score} band={result.risk_band} />
             <div className="mt-4 flex items-center gap-2">
-              <span className={`h-3 w-3 rounded-full ${riskColor.bg}`} />
-              <span className="text-sm font-semibold">{result.risk_band} Risk</span>
+              <Pill tone={bandTone} mono>
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ background: riskMeta.hex }}
+                />
+                {result.risk_band} risk
+              </Pill>
             </div>
-            <p className="mt-1 text-[11px] text-muted-foreground/60 text-center">
+            <p className="mt-2 text-[11px] text-ink-3 text-center">
               Multi-signal fusion of visual + weather + soil
             </p>
           </CardContent>
@@ -70,7 +90,10 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
 
         <Card className="md:col-span-1">
           <CardContent className="pt-6 pb-5">
-            <div className="rounded-2xl overflow-hidden mb-4">
+            <div
+              className="rounded-xl overflow-hidden mb-4"
+              style={{ border: "1px solid var(--rule-soft)" }}
+            >
               <img
                 src={getImageUrl(result.image_path)}
                 alt="Analyzed crop"
@@ -79,12 +102,17 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
             </div>
             <div className="space-y-2.5">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground/60">Crop</span>
-                <span className="font-medium capitalize">{result.crop_name}</span>
+                <span className="text-ink-3">Crop</span>
+                <span className="font-medium capitalize text-ink">
+                  {result.crop_name}
+                </span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground/60">Location</span>
-                <span className="font-medium tabular-nums">
+                <span className="text-ink-3">Location</span>
+                <span
+                  className="font-medium tabular-nums text-ink"
+                  style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}
+                >
                   {result.latitude.toFixed(2)}, {result.longitude.toFixed(2)}
                 </span>
               </div>
@@ -93,45 +121,51 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
         </Card>
 
         <Card className="md:col-span-1">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-headline text-base">Analysis Summary</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div>
-              <p className="text-label-upper text-muted-foreground/50">Primary Cause</p>
-              <p className="font-semibold text-sm mt-0.5">{result.primary_cause}</p>
-            </div>
-            {result.secondary_cause && (
+          <CardContent className="pt-6 pb-6">
+            <CardHead title="Analysis summary" />
+            <div className="space-y-3">
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Secondary Cause</p>
-                <p className="font-medium text-sm mt-0.5">{result.secondary_cause}</p>
-              </div>
-            )}
-            <div>
-              <p className="text-label-upper text-muted-foreground/50">AI Prediction</p>
-              <p className="font-medium text-sm mt-0.5">
-                {result.visual?.top_prediction.replace(/___/g, " - ").replace(/_/g, " ") || "N/A"}
-              </p>
-              {result.visual && (
-                <p className="text-xs text-muted-foreground/50 mt-0.5">
-                  {(result.visual.top_confidence * 100).toFixed(1)}% confidence
+                <Eyebrow>Primary cause</Eyebrow>
+                <p className="font-semibold text-sm mt-1 text-ink">
+                  {result.primary_cause}
                 </p>
+              </div>
+              {result.secondary_cause && (
+                <div>
+                  <Eyebrow>Secondary cause</Eyebrow>
+                  <p className="font-medium text-sm mt-1 text-ink">
+                    {result.secondary_cause}
+                  </p>
+                </div>
               )}
+              <div>
+                <Eyebrow>AI prediction</Eyebrow>
+                <p className="font-medium text-sm mt-1 text-ink">
+                  {result.visual?.top_prediction
+                    .replace(/___/g, " - ")
+                    .replace(/_/g, " ") || "N/A"}
+                </p>
+                {result.visual && (
+                  <Eyebrow style={{ marginTop: 2 }}>
+                    {(result.visual.top_confidence * 100).toFixed(1)}% confidence
+                  </Eyebrow>
+                )}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full mt-2 gap-2"
+                onClick={() => window.open(getReportUrl(result.id), "_blank")}
+              >
+                <DownloadSimple size={14} />
+                Download PDF report
+              </Button>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full mt-2 gap-2"
-              onClick={() => window.open(getReportUrl(result.id), "_blank")}
-            >
-              <DownloadSimple size={14} />
-              Download PDF Report
-            </Button>
           </CardContent>
         </Card>
       </div>
 
-      {/* Growth stage (when analysis is tagged to a cycle) */}
+      {/* Growth stage */}
       {typeof result.growth_stage_bbch === "number" && (
         <StageBadge
           bbch={result.growth_stage_bbch}
@@ -140,15 +174,23 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
       )}
 
       {/* AI Explanation */}
-      <div className="rounded-2xl bg-surface-container-lowest p-5 shadow-[var(--shadow-ambient)]">
+      <div
+        className="rounded-2xl p-5"
+        style={{
+          background: "var(--moss-tint)",
+          border: "1px solid var(--rule-soft)",
+        }}
+      >
         <div className="flex items-center gap-2 mb-3">
-          <Lightning size={14} className="text-primary" weight="fill" />
-          <span className="text-label-upper text-primary/60">AI Intelligence</span>
+          <Lightning size={14} className="text-moss" weight="fill" />
+          <Eyebrow style={{ color: "var(--moss)" }}>AI intelligence</Eyebrow>
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground/80">{result.explanation}</p>
+        <p className="text-sm leading-relaxed text-ink-2">
+          {result.explanation}
+        </p>
       </div>
 
-      {/* Phase 3: Abiotic stress forecast (lead-time banner + 48h chart + XAI drivers) */}
+      {/* Phase 3: Abiotic stress forecast */}
       {result.stress_forecast && (
         <div className="space-y-5">
           <LeadTimeAlert forecast={result.stress_forecast} />
@@ -163,32 +205,54 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
         </div>
       )}
 
-      {/* Wave 4: Disease progression forecast */}
-      {result.visual?.disease_flag && <ProgressionForecast analysisId={result.id} />}
+      {/* Wave 4: Disease progression */}
+      {result.persisted !== false && result.visual?.disease_flag && (
+        <ProgressionForecast analysisId={result.id} />
+      )}
 
-      {/* Wave 4: SAM segmentation overlay */}
-      <SegmentationOverlay analysisId={result.id} imagePath={result.image_path} />
+      {/* Wave 4: SAM segmentation */}
+      {result.persisted !== false && (
+        <SegmentationOverlay
+          analysisId={result.id}
+          imagePath={result.image_path}
+        />
+      )}
 
-      {/* Wave 4: NDVI satellite panel (when analysis is field-linked) */}
+      {/* Wave 4: NDVI */}
       {result.field_id && <NdviPanel fieldId={result.field_id} />}
 
-      {/* Detailed tabs - styled for tonal layering */}
+      {/* Detailed tabs */}
       <Tabs defaultValue="visual" className="w-full">
-        <TabsList className="w-full grid grid-cols-6 bg-surface-container-lowest rounded-xl p-1 shadow-[var(--shadow-ambient)]">
-          <TabsTrigger value="visual" className="rounded-lg data-active:gradient-primary data-active:text-white">Visual</TabsTrigger>
-          <TabsTrigger value="weather" className="rounded-lg data-active:gradient-primary data-active:text-white">Weather</TabsTrigger>
-          <TabsTrigger value="soil" className="rounded-lg data-active:gradient-primary data-active:text-white">Soil</TabsTrigger>
-          <TabsTrigger value="factors" className="rounded-lg data-active:gradient-primary data-active:text-white">Factors</TabsTrigger>
-          <TabsTrigger value="actions" className="rounded-lg data-active:gradient-primary data-active:text-white">Actions</TabsTrigger>
-          <TabsTrigger value="treatments" className="rounded-lg data-active:gradient-primary data-active:text-white">Treatments</TabsTrigger>
+        <TabsList
+          className="w-full grid grid-cols-6 rounded-xl p-1"
+          style={{
+            background: "var(--paper-dim)",
+            border: "1px solid var(--rule-soft)",
+          }}
+        >
+          {["visual", "weather", "soil", "factors", "actions", "treatments"].map(
+            (v) => (
+              <TabsTrigger
+                key={v}
+                value={v}
+                className="rounded-lg capitalize data-active:bg-card data-active:text-ink data-active:shadow-sm"
+              >
+                {v}
+              </TabsTrigger>
+            ),
+          )}
         </TabsList>
 
         <TabsContent value="visual" className="mt-5">
           {result.visual ? (
             <div className="space-y-5">
-              {(result.severity_percent ?? result.visual.severity_percent) != null && (
+              {(result.severity_percent ?? result.visual.severity_percent) !=
+                null && (
                 <SeverityIndicator
-                  percent={(result.severity_percent ?? result.visual.severity_percent) as number}
+                  percent={
+                    (result.severity_percent ??
+                      result.visual.severity_percent) as number
+                  }
                   cropName={result.crop_name}
                 />
               )}
@@ -203,7 +267,7 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
             </div>
           ) : (
             <Card>
-              <CardContent className="py-14 text-center text-muted-foreground/50">
+              <CardContent className="py-14 text-center text-ink-3">
                 Image analysis was not available for this analysis.
               </CardContent>
             </Card>
@@ -218,7 +282,7 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
             </div>
           ) : (
             <Card>
-              <CardContent className="py-14 text-center text-muted-foreground/50">
+              <CardContent className="py-14 text-center text-ink-3">
                 Weather data was not available for this location.
               </CardContent>
             </Card>
@@ -230,7 +294,7 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
             <SoilPanel soil={result.soil} />
           ) : (
             <Card>
-              <CardContent className="py-14 text-center text-muted-foreground/50">
+              <CardContent className="py-14 text-center text-ink-3">
                 Soil data was not available for this location.
               </CardContent>
             </Card>
@@ -246,7 +310,14 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
         </TabsContent>
 
         <TabsContent value="treatments" className="mt-5">
-          <TreatmentPlanPanel analysisId={result.id} />
+          {result.persisted === false ? (
+            <p className="text-sm text-ink-3">
+              Treatment plan is only available for saved analyses. Sign in and
+              re-run to enable this panel.
+            </p>
+          ) : (
+            <TreatmentPlanPanel analysisId={result.id} />
+          )}
         </TabsContent>
       </Tabs>
 

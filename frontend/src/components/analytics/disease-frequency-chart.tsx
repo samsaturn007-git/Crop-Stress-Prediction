@@ -32,7 +32,7 @@ export function DiseaseFrequencyChart({ diseases, height = 260 }: Props) {
   const data = diseases.map(([label, count]) => ({ label, count }));
   if (data.length === 0) {
     return (
-      <div className="flex h-[260px] items-center justify-center text-sm text-muted-foreground">
+      <div className="flex h-[260px] items-center justify-center text-sm text-ink-3">
         No data yet
       </div>
     );

@@ -102,14 +102,14 @@ export default function FieldApplicationsPage({ params }: { params: Promise<{ id
 
   return (
     <div className="flex-1 overflow-auto p-6 md:p-8 space-y-6">
-      <Link href={`/fields/${id}`} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+      <Link href={`/fields/${id}`} className="inline-flex items-center gap-1.5 text-xs text-ink-3 hover:text-ink">
         <ArrowLeft size={14} /> Back to field
       </Link>
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="font-heading text-2xl font-semibold">Spray records</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="font-display text-2xl font-semibold">Spray records</h1>
+          <p className="text-sm text-ink-3">
             All treatments logged against this field. Export for regulatory compliance.
           </p>
         </div>
@@ -169,9 +169,9 @@ export default function FieldApplicationsPage({ params }: { params: Promise<{ id
         </div>
       </div>
 
-      {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+      {loading && <p className="text-sm text-ink-3">Loading…</p>}
       {!loading && apps.length === 0 && (
-        <Card className="p-10 text-center text-sm text-muted-foreground">
+        <Card className="p-10 text-center text-sm text-ink-3">
           No applications logged yet.
         </Card>
       )}
@@ -180,9 +180,9 @@ export default function FieldApplicationsPage({ params }: { params: Promise<{ id
           <Card key={a.id} className="p-4">
             <div className="flex items-baseline justify-between gap-2">
               <p className="text-sm font-medium">{a.treatment_name}</p>
-              <p className="text-xs text-muted-foreground tabular-nums">{new Date(a.applied_at).toLocaleDateString()}</p>
+              <p className="text-xs text-ink-3 tabular-nums">{new Date(a.applied_at).toLocaleDateString()}</p>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-ink-3 mt-1">
               {[
                 a.active_ingredient,
                 a.dosage_applied && `${a.dosage_applied}`,
@@ -191,7 +191,7 @@ export default function FieldApplicationsPage({ params }: { params: Promise<{ id
                 a.operator,
               ].filter(Boolean).join(" · ")}
             </p>
-            {a.notes && <p className="text-xs text-muted-foreground mt-1 italic">{a.notes}</p>}
+            {a.notes && <p className="text-xs text-ink-3 mt-1 italic">{a.notes}</p>}
           </Card>
         ))}
       </div>

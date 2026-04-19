@@ -21,7 +21,7 @@ const PRESETS: { id: DatePreset; label: string }[] = [
 
 export function DateRangePicker({ value, onChange, className }: Props) {
   return (
-    <div className={cn("inline-flex rounded-xl bg-surface-container-low p-1 gap-0.5", className)}>
+    <div className={cn("inline-flex rounded-xl bg-paper-dim p-1 gap-0.5", className)}>
       {PRESETS.map((p) => (
         <button
           key={p.id}
@@ -30,8 +30,8 @@ export function DateRangePicker({ value, onChange, className }: Props) {
           className={cn(
             "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-150",
             value === p.id
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground",
+              ? "bg-moss text-white shadow-sm"
+              : "text-ink-3 hover:text-ink",
           )}
         >
           {p.label}

@@ -78,7 +78,7 @@ export default function SignupPage() {
               placeholder="you@farm.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-10 pl-9 rounded-xl bg-surface-container-low"
+              className="h-10 pl-9 rounded-xl"
               required
             />
           </div>
@@ -97,7 +97,7 @@ export default function SignupPage() {
               placeholder="At least 6 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-10 pl-9 rounded-xl bg-surface-container-low"
+              className="h-10 pl-9 rounded-xl"
               minLength={6}
               required
             />
@@ -114,11 +114,14 @@ export default function SignupPage() {
       </form>
 
       <div className="flex items-center gap-3 my-5">
-        <div className="flex-1 h-px bg-border/50" />
-        <span className="text-[11px] text-muted-foreground/60 uppercase tracking-wider">
+        <div className="flex-1 h-px bg-rule" />
+        <span
+          className="text-[10.5px] uppercase tracking-[0.08em] text-ink-3"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
           or continue with
         </span>
-        <div className="flex-1 h-px bg-border/50" />
+        <div className="flex-1 h-px bg-rule" />
       </div>
 
       <Button

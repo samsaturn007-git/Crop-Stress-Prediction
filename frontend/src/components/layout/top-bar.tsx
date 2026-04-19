@@ -10,11 +10,14 @@ import {
   BookOpen,
   ArrowRight,
   X,
+  Plus,
 } from "@phosphor-icons/react";
 import { getHistory, getImageUrl } from "@/lib/api";
 import { RISK_COLORS } from "@/lib/constants";
 import type { HistorySummary } from "@/types";
 import { AlertBell } from "./alert-bell";
+import { LiveDot, Pill } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/button";
 
 const PAGE_RESULTS = [
   { href: "/", label: "Dashboard", icon: SquaresFour, description: "Overview & stats" },
@@ -98,11 +101,11 @@ export function TopBar() {
   };
 
   return (
-    <header className="flex h-[60px] shrink-0 items-center gap-4 glass pl-16 pr-6 md:px-8 z-10">
+    <header className="flex h-[60px] shrink-0 items-center gap-4 border-b border-rule bg-paper pl-16 pr-6 md:px-10 z-10">
       {/* Search */}
       <div ref={wrapperRef} className="relative w-full max-w-md">
-        <div className="flex items-center gap-2.5 rounded-xl bg-surface-container-low px-3.5 py-2 text-sm text-muted-foreground hover:bg-surface-container transition-all duration-200">
-          <MagnifyingGlass size={15} className="shrink-0 text-muted-foreground/70" />
+        <div className="flex items-center gap-2.5 rounded-lg border border-rule bg-card px-3 py-1.5 text-sm text-ink-3 transition-colors focus-within:border-moss-2">
+          <MagnifyingGlass size={14} className="shrink-0 text-ink-3" />
           <input
             ref={inputRef}
             type="text"
@@ -110,17 +113,17 @@ export function TopBar() {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => { setOpen(true); loadHistory(); }}
             placeholder="Search fields, reports..."
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 outline-none"
+            className="flex-1 bg-transparent text-[13px] text-ink placeholder:text-ink-4 outline-none"
           />
           {query ? (
             <button
               onMouseDown={(e) => { e.preventDefault(); setQuery(""); inputRef.current?.focus(); }}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-ink-3 hover:text-ink transition-colors"
             >
               <X size={13} />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex text-[10px] font-medium bg-surface-container-lowest rounded-md px-1.5 py-0.5 text-muted-foreground/60">
+            <kbd className="hidden sm:inline-flex rounded border border-rule bg-paper px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-3">
               /
             </kbd>
           )}
@@ -132,7 +135,7 @@ export function TopBar() {
             {/* Pages */}
             {filteredPages.length > 0 && (
               <div className="p-1.5">
-                <p className="px-3 pt-2 pb-1.5 text-label-upper text-muted-foreground/60">
+                <p className="px-3 pt-2 pb-1.5 text-label-upper text-ink-3">
                   Pages
                 </p>
                 {filteredPages.map((page) => {
@@ -142,16 +145,16 @@ export function TopBar() {
                       key={page.href}
                       role="button"
                       onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); navigate(page.href); }}
-                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-surface-container-low transition-all duration-150 cursor-pointer"
+                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-paper-dim transition-all duration-150 cursor-pointer"
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-container-low">
-                        <Icon size={16} className="text-muted-foreground" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-paper-dim">
+                        <Icon size={16} className="text-ink-3" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-foreground">{page.label}</p>
-                        <p className="text-[11px] text-muted-foreground/70 truncate">{page.description}</p>
+                        <p className="text-sm font-medium text-ink">{page.label}</p>
+                        <p className="text-[11px] text-ink-3 truncate">{page.description}</p>
                       </div>
-                      <ArrowRight size={12} className="text-muted-foreground/30" />
+                      <ArrowRight size={12} className="text-ink-4" />
                     </div>
                   );
                 })}
@@ -162,7 +165,7 @@ export function TopBar() {
             {filteredAnalyses.length > 0 && (
               <div className="p-1.5">
                 <div className="mx-3 section-divide mb-1" />
-                <p className="px-3 pt-2 pb-1.5 text-label-upper text-muted-foreground/60">
+                <p className="px-3 pt-2 pb-1.5 text-label-upper text-ink-3">
                   Analyses{q && ` matching "${query}"`}
                 </p>
                 {filteredAnalyses.slice(0, 5).map((a) => {
@@ -172,9 +175,9 @@ export function TopBar() {
                       key={a.id}
                       role="button"
                       onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); navigate(`/history/${a.id}`); }}
-                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-surface-container-low transition-all duration-150 cursor-pointer"
+                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-paper-dim transition-all duration-150 cursor-pointer"
                     >
-                      <div className="h-9 w-9 rounded-xl overflow-hidden bg-surface-container shrink-0">
+                      <div className="h-9 w-9 rounded-xl overflow-hidden bg-paper-dim shrink-0">
                         <img
                           src={getImageUrl(a.image_path)}
                           alt={a.crop_name}
@@ -183,8 +186,8 @@ export function TopBar() {
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-foreground capitalize">{a.crop_name}</p>
-                        <p className="text-[11px] text-muted-foreground/70 truncate">
+                        <p className="text-sm font-medium text-ink capitalize">{a.crop_name}</p>
+                        <p className="text-[11px] text-ink-3 truncate">
                           {a.top_prediction
                             ? a.top_prediction.replace(/___/g, " - ").replace(/_/g, " ")
                             : new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
@@ -202,7 +205,7 @@ export function TopBar() {
             {/* No results */}
             {q && filteredPages.length === 0 && filteredAnalyses.length === 0 && (
               <div className="px-3 py-8 text-center">
-                <p className="text-sm text-muted-foreground/60">No results for &quot;{query}&quot;</p>
+                <p className="text-sm text-ink-3">No results for &quot;{query}&quot;</p>
               </div>
             )}
           </div>
@@ -211,6 +214,22 @@ export function TopBar() {
 
       {/* Spacer */}
       <div className="flex-1" />
+
+      {/* Live model status + actions */}
+      <Pill mono className="hidden sm:inline-flex">
+        <LiveDot />
+        <span>Model · online</span>
+      </Pill>
+
+      <Button
+        variant="outline"
+        size="sm"
+        className="hidden md:inline-flex"
+        onClick={() => router.push("/analyze")}
+      >
+        <Plus size={14} />
+        New analysis
+      </Button>
 
       {/* Notifications */}
       <AlertBell />

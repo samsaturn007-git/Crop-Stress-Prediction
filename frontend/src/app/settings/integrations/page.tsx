@@ -177,7 +177,7 @@ export default function IntegrationsPage() {
 
       {/* One-shot secret banner */}
       {newSecret && (
-        <Card className="border-primary/50 bg-primary/5">
+        <Card className="border-moss/50 bg-moss/5">
           <CardContent className="pt-5 pb-5 space-y-2">
             <p className="text-sm font-semibold">Save this webhook secret — it will not be shown again.</p>
             <div className="flex items-center gap-2">
@@ -191,7 +191,7 @@ export default function IntegrationsPage() {
                 Dismiss
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-ink-3">
               We sign each delivery with HMAC-SHA256 using this secret. Verify via the
               <code className="mx-1 px-1 rounded bg-background text-[11px]">X-CropGuard-Signature</code>
               header.
@@ -201,7 +201,7 @@ export default function IntegrationsPage() {
       )}
 
       {newKey && (
-        <Card className="border-primary/50 bg-primary/5">
+        <Card className="border-moss/50 bg-moss/5">
           <CardContent className="pt-5 pb-5 space-y-2">
             <p className="text-sm font-semibold">
               API key <em>{newKey.name}</em> created. Copy it now.
@@ -217,7 +217,7 @@ export default function IntegrationsPage() {
                 Dismiss
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-ink-3">
               Send with header <code className="px-1 rounded bg-background text-[11px]">X-API-Key: cgk_...</code>
             </p>
           </CardContent>
@@ -228,7 +228,7 @@ export default function IntegrationsPage() {
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <WebhookIcon size={18} className="text-primary" weight="duotone" />
+            <WebhookIcon size={18} className="text-moss" weight="duotone" />
             <CardTitle className="text-headline text-base">
               {t("integrations.webhooks", "Webhooks")}
             </CardTitle>
@@ -257,8 +257,8 @@ export default function IntegrationsPage() {
                 onClick={() => toggleEvent(ev.id)}
                 className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
                   webhookEvents.includes(ev.id)
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border text-muted-foreground hover:border-primary/40"
+                    ? "border-moss bg-moss-tint text-moss"
+                    : "border-border text-ink-3 hover:border-moss"
                 }`}
               >
                 {ev.label}
@@ -269,14 +269,14 @@ export default function IntegrationsPage() {
           {loading ? (
             <div className="h-20 animate-shimmer rounded-xl" />
           ) : webhooks.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No webhooks configured yet.</p>
+            <p className="text-xs text-ink-3">No webhooks configured yet.</p>
           ) : (
             <div className="divide-y divide-border">
               {webhooks.map((w) => (
                 <div key={w.id} className="py-3 flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-mono truncate">{w.url}</p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-[11px] text-ink-3 mt-0.5">
                       {w.event_types.join(", ")}
                       {w.last_delivery_at && ` · last ${new Date(w.last_delivery_at).toLocaleString()}`}
                     </p>
@@ -303,7 +303,7 @@ export default function IntegrationsPage() {
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <Plug size={18} className="text-primary" weight="duotone" />
+            <Plug size={18} className="text-moss" weight="duotone" />
             <CardTitle className="text-headline text-base">
               {t("integrations.farmos", "FarmOS")}
             </CardTitle>
@@ -317,7 +317,7 @@ export default function IntegrationsPage() {
                   <CheckCircle size={16} weight="fill" className="text-green-600" />
                   Connected
                 </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-ink-3 mt-0.5">
                   {String((farmos.config as { base_url?: string }).base_url || "")}
                 </p>
               </div>
@@ -363,7 +363,7 @@ export default function IntegrationsPage() {
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <KeyIcon size={18} className="text-primary" weight="duotone" />
+            <KeyIcon size={18} className="text-moss" weight="duotone" />
             <CardTitle className="text-headline text-base">
               {t("integrations.api_keys", "API keys")}
             </CardTitle>
@@ -388,14 +388,14 @@ export default function IntegrationsPage() {
           {loading ? (
             <div className="h-20 animate-shimmer rounded-xl" />
           ) : apiKeys.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No API keys yet.</p>
+            <p className="text-xs text-ink-3">No API keys yet.</p>
           ) : (
             <div className="divide-y divide-border">
               {apiKeys.map((k) => (
                 <div key={k.id} className="py-3 flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold truncate">{k.name}</p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-[11px] text-ink-3 mt-0.5">
                       Created {new Date(k.created_at).toLocaleDateString()}
                       {k.last_used_at && ` · last used ${new Date(k.last_used_at).toLocaleDateString()}`}
                       {k.revoked && <span className="text-destructive ml-2">revoked</span>}

@@ -40,13 +40,13 @@ export function InstallPrompt() {
   };
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[95%] rounded-2xl bg-surface-container shadow-lg p-4 flex items-center gap-3">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[95%] rounded-2xl bg-paper-dim shadow-lg p-4 flex items-center gap-3">
       <div className="flex-1">
         <p className="text-sm font-medium">Install CropGuard</p>
-        <p className="text-xs text-muted-foreground">Add to home screen for offline use.</p>
+        <p className="text-xs text-ink-3">Add to home screen for offline use.</p>
       </div>
       <Button size="sm" onClick={install}><Download /> Install</Button>
-      <button className="text-muted-foreground" onClick={dismiss}><X size={14} /></button>
+      <button className="text-ink-3" onClick={dismiss}><X size={14} /></button>
     </div>
   );
 }

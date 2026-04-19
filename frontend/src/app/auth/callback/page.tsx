@@ -16,8 +16,8 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-container-low">
-      <div className="flex items-center gap-3 text-muted-foreground">
+    <div className="min-h-screen flex items-center justify-center bg-paper-dim">
+      <div className="flex items-center gap-3 text-ink-3">
         <SpinnerGap size={20} className="animate-spin" />
         <span className="text-sm">Completing sign-in…</span>
       </div>

@@ -1,9 +1,12 @@
 import asyncio
+import logging
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile, HTTPException
+
+logger = logging.getLogger(__name__)
 
 from auth import AuthUser, get_current_user, get_optional_user
 from config import settings
@@ -178,7 +181,9 @@ async def analyze_full(
     async def run_ml():
         if not ml_service.is_loaded:
             ml_service.load()
-        return await loop.run_in_executor(None, ml_service.classify, local_path)
+        return await loop.run_in_executor(
+            None, ml_service.classify, local_path, crop_name
+        )
 
     storage_filename = f"{analysis_id}.{ext}"
     user_id = user.id if user else None
@@ -326,9 +331,18 @@ async def analyze_full(
             crop_cycle_id=crop_cycle_id,
             growth_stage_bbch=growth_stage_bbch,
         )
+        analysis.persisted = True
     except Exception as exc:
+        logger.error(
+            "History save failed for analysis %s (user_id=%s): %s",
+            analysis.id,
+            user_id,
+            exc,
+            exc_info=True,
+        )
         warnings.append(f"History save failed: {exc}")
         analysis.warnings = warnings
+        analysis.persisted = False
 
     if user_id:
         try:

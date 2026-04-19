@@ -9,17 +9,17 @@ interface Props {
 }
 
 function riskColor(score: number | null): string {
-  if (score === null) return "bg-surface-container text-muted-foreground";
-  if (score < 25) return "bg-green-500/20 text-green-700 dark:text-green-300";
-  if (score < 50) return "bg-yellow-500/20 text-yellow-700 dark:text-yellow-300";
-  if (score < 75) return "bg-orange-500/20 text-orange-700 dark:text-orange-300";
-  return "bg-red-500/20 text-red-700 dark:text-red-300";
+  if (score === null) return "bg-paper-dim text-ink-3";
+  if (score < 25) return "bg-sev-low/20 text-sev-low";
+  if (score < 50) return "bg-sev-mod/20 text-[oklch(0.40_0.12_85)] dark:text-sev-mod";
+  if (score < 75) return "bg-sev-high/20 text-[oklch(0.42_0.14_45)] dark:text-sev-high";
+  return "bg-sev-sev/20 text-[oklch(0.40_0.18_25)] dark:text-sev-sev";
 }
 
 export function FieldHeatmap({ fields }: Props) {
   if (fields.length === 0) {
     return (
-      <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
+      <div className="flex h-40 items-center justify-center text-sm text-ink-3">
         No fields yet — set one up under Farms & Fields.
       </div>
     );
@@ -31,7 +31,7 @@ export function FieldHeatmap({ fields }: Props) {
           key={f.id}
           href={`/fields/${f.id}/analytics`}
           className={cn(
-            "group rounded-2xl p-4 transition-all duration-200 ring-1 ring-border/50 hover:ring-primary/40 hover:shadow-md",
+            "group rounded-2xl p-4 transition-all duration-200 ring-1 ring-rule-soft hover:ring-moss/50 hover:shadow-md",
             riskColor(f.current_risk),
           )}
         >

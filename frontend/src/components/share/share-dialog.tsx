@@ -75,13 +75,17 @@ export function ShareDialog({ analysisId }: { analysisId: string }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" size="sm"><Share /> Share</Button>} />
+      <DialogTrigger render={<Button variant="outline" size="sm"><Share size={14} /> Share</Button>} />
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Share analysis</DialogTitle>
+          <p className="text-xs text-ink-3">
+            Generate a public read-only link. Optionally set an expiration in
+            hours.
+          </p>
         </DialogHeader>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div className="flex gap-2 items-end">
             <div className="flex-1 space-y-1">
               <Label>Expires in (hours, optional)</Label>
@@ -92,13 +96,13 @@ export function ShareDialog({ analysisId }: { analysisId: string }) {
             </Button>
           </div>
 
-          {loading && <p className="text-xs text-muted-foreground">Loading…</p>}
+          {loading && <p className="text-xs text-ink-3">Loading…</p>}
           {!loading && links.length === 0 && (
-            <p className="text-xs text-muted-foreground">No share links yet.</p>
+            <p className="text-xs text-ink-3">No share links yet.</p>
           )}
           <div className="space-y-2 max-h-[240px] overflow-y-auto">
             {links.map(link => (
-              <div key={link.id} className={`rounded-lg border border-foreground/10 p-2.5 space-y-1 ${link.revoked ? "opacity-50" : ""}`}>
+              <div key={link.id} className={`rounded-lg border border-rule p-2.5 space-y-1 ${link.revoked ? "opacity-50" : ""}`}>
                 <div className="flex items-center gap-2">
                   <Input readOnly value={buildPublicUrl(link.token)} className="text-xs" />
                   <Button variant="ghost" size="icon-sm" onClick={() => copy(link.token)}>
@@ -110,7 +114,7 @@ export function ShareDialog({ analysisId }: { analysisId: string }) {
                     </Button>
                   )}
                 </div>
-                <p className="text-[10px] text-muted-foreground flex gap-3">
+                <p className="text-[10px] text-ink-3 flex gap-3">
                   <span className="flex items-center gap-1"><Eye size={10} /> {link.view_count}</span>
                   {link.expires_at && <span>Expires {new Date(link.expires_at).toLocaleString()}</span>}
                   {link.revoked && <span className="text-destructive">Revoked</span>}

@@ -22,7 +22,10 @@ async def get_report(
         raise HTTPException(status_code=404, detail="Analysis not found")
 
     try:
-        pdf_buffer = await report_service.generate(analysis)
+        # ReportLab is synchronous; run the CPU-bound PDF render in a worker
+        # thread so we don't block the event loop.
+        import asyncio
+        pdf_buffer = await asyncio.to_thread(report_service.generate, analysis)
         return StreamingResponse(
             pdf_buffer,
             media_type="application/pdf",

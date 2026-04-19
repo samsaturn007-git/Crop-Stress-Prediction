@@ -34,16 +34,16 @@ export function PredictionsChart({ visual }: PredictionsChartProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-6 pb-5 text-center">
-            <p className="text-label-upper text-muted-foreground/50">Health Score</p>
-            <p className="text-display text-4xl text-primary mt-2">
+            <p className="text-label-upper text-ink-4">Health Score</p>
+            <p className="text-display text-4xl text-moss mt-2">
               {visual.health_score.toFixed(0)}
             </p>
-            <p className="text-xs text-muted-foreground/40 mt-1">out of 100</p>
+            <p className="text-xs text-ink-4 mt-1">out of 100</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6 pb-5 text-center">
-            <p className="text-label-upper text-muted-foreground/50">Stress Category</p>
+            <p className="text-label-upper text-ink-4">Stress Category</p>
             <div className="mt-3">
               <span
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
@@ -60,7 +60,7 @@ export function PredictionsChart({ visual }: PredictionsChartProps) {
         </Card>
         <Card>
           <CardContent className="pt-6 pb-5 text-center">
-            <p className="text-label-upper text-muted-foreground/50">Disease Detected</p>
+            <p className="text-label-upper text-ink-4">Disease Detected</p>
             <p className="text-headline text-lg mt-2">
               {visual.disease_flag ? "Yes" : "No"}
             </p>
@@ -108,7 +108,7 @@ export function PredictionsChart({ visual }: PredictionsChartProps) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground/60 leading-relaxed">{visual.explanation}</p>
+          <p className="mt-5 text-sm text-ink-3 leading-relaxed">{visual.explanation}</p>
         </CardContent>
       </Card>
     </div>

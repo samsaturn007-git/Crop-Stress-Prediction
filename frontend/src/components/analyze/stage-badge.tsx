@@ -39,18 +39,18 @@ export function StageBadge({ bbch, cropName, daysSincePlanting }: StageBadgeProp
   const daysText =
     typeof daysSincePlanting === "number" ? ` (${daysSincePlanting} days after planting)` : "";
   return (
-    <div className="rounded-2xl bg-surface-container-lowest p-4 shadow-[var(--shadow-ambient)] flex items-start gap-3">
-      <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-        <Plant size={18} className="text-primary" weight="duotone" />
+    <div className="rounded-2xl bg-card p-4 shadow-[var(--shadow-ambient)] flex items-start gap-3">
+      <div className="h-10 w-10 rounded-xl bg-moss-tint flex items-center justify-center shrink-0">
+        <Plant size={18} className="text-moss" weight="duotone" />
       </div>
       <div className="flex-1">
-        <p className="text-label-upper text-muted-foreground/60">Growth stage</p>
+        <p className="text-label-upper text-ink-3">Growth stage</p>
         <p className="font-semibold text-sm mt-0.5">
           BBCH {bbch} — {label}
-          {daysText && <span className="text-muted-foreground/60 font-medium">{daysText}</span>}
+          {daysText && <span className="text-ink-3 font-medium">{daysText}</span>}
         </p>
         {cropName && (
-          <p className="text-xs text-muted-foreground/60 capitalize mt-0.5">{cropName}</p>
+          <p className="text-xs text-ink-3 capitalize mt-0.5">{cropName}</p>
         )}
         {note && (
           <p className="mt-1.5 text-xs text-amber-700">{note}</p>

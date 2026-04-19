@@ -60,7 +60,7 @@ export function RiskGauge({ score, band }: RiskGaugeProps) {
         <span className="text-display text-5xl" style={{ color: riskColor }}>
           {animatedScore}
         </span>
-        <span className="text-label-upper text-muted-foreground/50 mt-1">Stress Level</span>
+        <span className="text-label-upper text-ink-4 mt-1">Stress Level</span>
       </div>
     </div>
   );

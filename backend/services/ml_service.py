@@ -66,7 +66,32 @@ class MobileNetProvider:
     # Inference
     # ------------------------------------------------------------------
 
-    def classify(self, image_path: Path) -> ImageAnalysisResult:
+    @staticmethod
+    def _crop_key(crop_name: str) -> str:
+        """Normalise crop_name to a lowercase token for label matching."""
+        return crop_name.lower().strip()
+
+    @staticmethod
+    def _label_matches_crop(label: str, crop_key: str) -> bool:
+        """Return True if the PlantVillage label belongs to the declared crop."""
+        label_lower = label.lower()
+        # Direct prefix match covers most cases (e.g. "tomato" in "Tomato___...")
+        if label_lower.startswith(crop_key):
+            return True
+        # Handle common aliases used in PlantVillage labels
+        aliases: dict[str, list[str]] = {
+            "pepper": ["pepper,_bell", "bell pepper"],
+            "bell pepper": ["pepper,_bell"],
+            "maize": ["corn_(maize)"],
+            "corn": ["corn_(maize)"],
+            "cherry": ["cherry_(including_sour)"],
+        }
+        for alias in aliases.get(crop_key, []):
+            if label_lower.startswith(alias):
+                return True
+        return False
+
+    def classify(self, image_path: Path, crop_name: str | None = None) -> ImageAnalysisResult:
         """
         Run inference on a single image and return structured results.
 
@@ -74,6 +99,10 @@ class MobileNetProvider:
         ----------
         image_path : Path
             Absolute path to the image file on disk.
+        crop_name : str | None
+            User-declared crop type. When provided, predictions are re-ranked
+            so that labels matching this crop are preferred over visually
+            similar labels from other crops (e.g. tomato vs bell pepper).
 
         Returns
         -------
@@ -84,13 +113,15 @@ class MobileNetProvider:
             raise RuntimeError("ML model is not loaded. Call load() first.")
 
         try:
-            raw_results = self._pipeline(str(image_path), top_k=5)
+            raw_results = self._pipeline(str(image_path), top_k=38)
         except Exception as exc:
             logger.error("Inference failed for %s: %s", image_path, exc)
             raise RuntimeError(f"Image classification failed: {exc}") from exc
 
-        # Build top-5 predictions
-        predictions: list[Prediction] = []
+        crop_key = self._crop_key(crop_name) if crop_name else ""
+
+        # Build full prediction list
+        all_predictions: list[Prediction] = []
         for item in raw_results:
             label = item["label"]
             confidence = float(item["score"])
@@ -99,11 +130,27 @@ class MobileNetProvider:
                 "severity_base": 0.5,
                 "display_name": label.replace("_", " "),
             })
-            predictions.append(Prediction(
+            all_predictions.append(Prediction(
                 label=label,
                 confidence=round(confidence, 4),
                 stress_category=mapping["stress_category"],
             ))
+
+        # When crop_name is given, pick the highest-confidence label that matches
+        # the declared crop as the effective top prediction, then fill remaining
+        # top-5 slots from the overall ranking (excluding that winner).
+        if crop_key:
+            crop_match = next(
+                (p for p in all_predictions if self._label_matches_crop(p.label, crop_key)),
+                None,
+            )
+            if crop_match:
+                others = [p for p in all_predictions if p.label != crop_match.label][:4]
+                predictions = [crop_match] + others
+            else:
+                predictions = all_predictions[:5]
+        else:
+            predictions = all_predictions[:5]
 
         top = predictions[0]
         top_mapping = LABEL_MAP.get(top.label, {

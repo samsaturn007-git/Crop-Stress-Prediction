@@ -116,12 +116,12 @@ export default function ExportsPage() {
             <Card key={e.kind} className="card-hover">
               <CardContent className="pt-5 pb-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                    <Icon size={20} className="text-primary" weight="duotone" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-moss-tint">
+                    <Icon size={20} className="text-moss" weight="duotone" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold">{e.label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{e.desc}</p>
+                    <p className="text-xs text-ink-3 mt-0.5">{e.desc}</p>
                   </div>
                 </div>
                 <Button
@@ -143,7 +143,7 @@ export default function ExportsPage() {
         })}
       </div>
 
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-ink-3">
         CSVs are UTF-8 encoded with RFC 4180 escaping. GeoJSON follows the OGC spec and opens
         directly in QGIS, Mapbox Studio, and kepler.gl.
       </p>

@@ -8,7 +8,7 @@ export const FieldMap = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="w-full rounded-2xl bg-surface-container-low animate-shimmer"
+        className="w-full rounded-2xl bg-paper-dim animate-shimmer"
         style={{ height: 380 }}
       />
     ),

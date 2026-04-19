@@ -20,11 +20,11 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ id: str
   return (
     <div className="flex-1 flex items-center justify-center p-8">
       <Card className="p-6 max-w-md w-full text-center space-y-3">
-        {status === "pending" && <p className="text-sm text-muted-foreground">Accepting invitation…</p>}
+        {status === "pending" && <p className="text-sm text-ink-3">Accepting invitation…</p>}
         {status === "ok" && (
           <>
-            <h1 className="font-heading text-lg">Welcome to the team</h1>
-            <p className="text-sm text-muted-foreground">You now have access to this farm.</p>
+            <h1 className="font-display text-lg">Welcome to the team</h1>
+            <p className="text-sm text-ink-3">You now have access to this farm.</p>
             <Link href={`/farms/${id}`}>
               <Button>Open farm</Button>
             </Link>
@@ -32,7 +32,7 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ id: str
         )}
         {status === "err" && (
           <>
-            <h1 className="font-heading text-lg">Couldn’t accept invite</h1>
+            <h1 className="font-display text-lg">Couldn’t accept invite</h1>
             <p className="text-sm text-destructive">{message}</p>
             <Link href="/farms">
               <Button variant="outline">Go to farms</Button>

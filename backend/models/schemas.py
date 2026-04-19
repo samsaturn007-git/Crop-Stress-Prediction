@@ -137,6 +137,7 @@ class AnalysisResult(BaseModel):
     crop_cycle_id: Optional[str] = None
     growth_stage_bbch: Optional[int] = None
     stress_forecast: Optional[StressForecast] = None
+    persisted: bool = True
 
 
 class HistorySummary(BaseModel):

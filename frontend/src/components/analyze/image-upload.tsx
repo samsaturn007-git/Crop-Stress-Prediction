@@ -110,24 +110,24 @@ export function ImageUpload({ file, onFileChange, onExif }: ImageUploadProps) {
       className={cn(
         "flex flex-col items-center justify-center rounded-2xl p-8 cursor-pointer transition-all duration-200",
         dragOver
-          ? "bg-primary/5 shadow-[0_0_0_2px_oklch(0.40_0.12_155)]"
-          : "bg-surface-container-low hover:bg-surface-container shadow-[var(--shadow-ambient)]",
+          ? "bg-moss/5 shadow-[0_0_0_2px_oklch(0.40_0.12_155)]"
+          : "bg-paper-dim hover:bg-paper-dim shadow-[var(--shadow-ambient)]",
       )}
     >
       <div className={cn(
         "flex h-14 w-14 items-center justify-center rounded-2xl mb-3 transition-all duration-200",
-        dragOver ? "bg-primary/15 scale-110" : "bg-primary/8",
+        dragOver ? "bg-moss-tint scale-110" : "bg-moss-tint",
       )}>
         {dragOver ? (
-          <ImageIcon size={26} className="text-primary" weight="duotone" />
+          <ImageIcon size={26} className="text-moss" weight="duotone" />
         ) : (
-          <UploadSimple size={26} className="text-primary" weight="duotone" />
+          <UploadSimple size={26} className="text-moss" weight="duotone" />
         )}
       </div>
-      <p className="text-sm font-semibold text-foreground">
+      <p className="text-sm font-semibold text-ink">
         {dragOver ? "Drop image here" : "Drag & drop or browse"}
       </p>
-      <p className="mt-1 text-xs text-muted-foreground/50">
+      <p className="mt-1 text-xs text-ink-4">
         JPG, PNG up to 10MB
       </p>
       <input

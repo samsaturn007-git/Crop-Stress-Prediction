@@ -2,170 +2,193 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  Plant,
   SquaresFour,
   MagnifyingGlass,
   Play,
   ClockCounterClockwise,
   BookOpen,
-  CaretLeft,
-  CaretRight,
   List,
   X,
   SignOut,
   Leaf,
-  Camera,
   Bell,
   StackSimple,
   Gear,
+  MapTrifold,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
-import { MapTrifold } from "@phosphor-icons/react";
+import { alertsUnreadCount } from "@/lib/api";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Dashboard", icon: SquaresFour, description: "Overview & stats" },
-  { href: "/analyze", label: "New Analysis", icon: MagnifyingGlass, description: "Upload & analyze" },
-  { href: "/scout", label: "Scout", icon: Camera, description: "Offline field capture" },
-  { href: "/farms", label: "Farms & Fields", icon: MapTrifold, description: "Manage your fields" },
-  { href: "/alerts", label: "Alerts", icon: Bell, description: "Weather-triggered risk" },
-  { href: "/batches", label: "Batch Upload", icon: StackSimple, description: "Drone missions & bulk" },
-  { href: "/demo", label: "Demo Scenarios", icon: Play, description: "Pre-built examples" },
-  { href: "/history", label: "History", icon: ClockCounterClockwise, description: "Past analyses" },
-  { href: "/settings", label: "Settings", icon: Gear, description: "Exports, integrations, language" },
-  { href: "/about", label: "Documentation", icon: BookOpen, description: "How it works" },
+type NavItem = {
+  href: string;
+  label: string;
+  icon: React.ElementType;
+  badge?: string;
+};
+
+const NAV_PRIMARY: NavItem[] = [
+  { href: "/", label: "Dashboard", icon: SquaresFour },
+  { href: "/analyze", label: "Analyze", icon: MagnifyingGlass },
+  { href: "/farms", label: "Fields", icon: MapTrifold },
+  { href: "/alerts", label: "Alerts", icon: Bell },
+];
+
+const NAV_SECONDARY: NavItem[] = [
+  { href: "/batches", label: "Batches", icon: StackSimple },
+  { href: "/demo", label: "Demo", icon: Play },
+  { href: "/history", label: "History", icon: ClockCounterClockwise },
+];
+
+const NAV_SYSTEM: NavItem[] = [
+  { href: "/settings", label: "Settings", icon: Gear },
+  { href: "/about", label: "Docs", icon: BookOpen },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
   const { user, signOut } = useAuth();
   const initials = (user?.email || "?").charAt(0).toUpperCase();
+
+  // Poll the unread alert count while signed in. Silent-fail on network/auth
+  // errors — the badge just stays at 0.
+  useEffect(() => {
+    if (!user) {
+      setUnread(0);
+      return;
+    }
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const { count } = await alertsUnreadCount();
+        if (!cancelled) setUnread(count);
+      } catch {
+        /* ignore */
+      }
+    };
+    void refresh();
+    const id = setInterval(refresh, 60_000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [user, pathname]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col">
-      {/* Logo + Collapse Toggle */}
-      <div className={cn(
-        "flex items-center",
-        collapsed ? "flex-col gap-3 px-3 py-5" : "h-[68px] gap-3 px-5"
-      )}>
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-[0_2px_8px_-2px_rgba(0,54,41,0.3)]">
-          <Plant size={20} weight="bold" />
-        </div>
-        {!collapsed && (
-          <div className="flex flex-col flex-1 min-w-0">
-            <span className="text-base font-bold tracking-tight text-sidebar-foreground">
-              CropGuard
-            </span>
-            <span className="text-label-upper text-sidebar-muted">
-              Crop Intelligence
-            </span>
-          </div>
+  const renderItem = (item: NavItem) => {
+    const Icon = item.icon;
+    const active = isActive(item.href);
+    // Dynamic badge for /alerts: real unread count (hidden when 0).
+    const badge =
+      item.href === "/alerts"
+        ? unread > 0
+          ? unread > 99
+            ? "99+"
+            : String(unread)
+          : undefined
+        : item.badge;
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={() => setMobileOpen(false)}
+        className={cn(
+          "group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-colors",
+          active
+            ? "bg-card text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04),0_0_0_1px_var(--rule)]"
+            : "text-ink-2 hover:bg-moss-tint hover:text-ink",
         )}
-        <button
-          onClick={() => setCollapsed(!collapsed)}
-          className={cn(
-            "hidden md:flex shrink-0 items-center justify-center rounded-xl transition-all duration-200",
-            collapsed
-              ? "h-9 w-9 bg-surface-container-low text-sidebar-foreground hover:bg-primary/10 hover:text-primary"
-              : "h-8 w-8 text-sidebar-muted hover:bg-surface-container-low hover:text-sidebar-foreground"
-          )}
+      >
+        <Icon
+          size={17}
+          weight={active ? "duotone" : "regular"}
+          className="shrink-0"
+        />
+        <span>{item.label}</span>
+        {badge && (
+          <span className="ml-auto inline-grid h-[18px] min-w-[18px] place-items-center rounded-full bg-heat px-1.5 text-[10px] font-semibold text-white">
+            {badge}
+          </span>
+        )}
+      </Link>
+    );
+  };
+
+  const section = (title: string, items: NavItem[]) => (
+    <div className="flex flex-col gap-0.5">
+      <p className="px-2.5 pt-3.5 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-4">
+        {title}
+      </p>
+      {items.map(renderItem)}
+    </div>
+  );
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col gap-1 px-3.5 py-[22px]">
+      {/* Brand */}
+      <div className="flex items-center gap-2.5 px-2.5 pb-4">
+        <div
+          className="grid h-7 w-7 place-items-center rounded-lg text-white"
+          style={{
+            background: "var(--moss)",
+            fontFamily: "var(--font-display)",
+            fontWeight: 600,
+            fontSize: 14,
+          }}
+          aria-hidden
         >
-          {collapsed ? <CaretRight size={16} weight="bold" /> : <CaretLeft size={16} />}
-        </button>
+          ◐
+        </div>
+        <div
+          className="text-[16px] font-semibold tracking-[-0.01em]"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          CropGuard
+        </div>
       </div>
 
-      {/* Organic divider */}
-      <div className="mx-5 section-divide" />
+      {/* Navigation groups */}
+      {section("Workspace", NAV_PRIMARY)}
+      {section("Tools", NAV_SECONDARY)}
 
-      {/* Navigation */}
-      <nav className="flex-1 space-y-0.5 px-3 py-5">
-        <p className={cn(
-          "px-3 pb-3 text-label-upper text-sidebar-muted",
-          collapsed && "sr-only"
-        )}>
-          Menu
-        </p>
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={cn(
-                "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
-                active
-                  ? "bg-primary/8 text-primary"
-                  : "text-sidebar-muted hover:bg-surface-container-low hover:text-sidebar-foreground",
-                collapsed && "justify-center px-2",
-              )}
-              title={collapsed ? item.label : undefined}
-            >
-              {active && (
-                <motion.div
-                  layoutId="sidebar-active"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 h-7 w-[3px] rounded-r-full gradient-primary"
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              )}
-              <Icon
-                size={20}
-                weight={active ? "duotone" : "regular"}
-                className="shrink-0"
-              />
-              {!collapsed && (
-                <span className={cn(active && "font-semibold")}>{item.label}</span>
-              )}
-            </Link>
-          );
-        })}
-      </nav>
+      <div className="flex-1" />
 
-      {/* User Profile Section */}
-      <div className="mx-3 mb-3">
-        {collapsed ? (
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-surface-container-low p-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
-              <Leaf size={16} className="text-primary" weight="fill" />
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-2xl bg-surface-container-low p-3.5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary font-semibold text-sm">
-                {user ? initials : <Leaf size={18} className="text-primary" weight="fill" />}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-sidebar-foreground truncate">
-                  {user?.email || "Guest"}
-                </p>
-                <p className="text-label-upper text-sidebar-muted mt-0.5">
-                  {user ? "Signed in" : "Not signed in"}
-                </p>
-              </div>
-              {user ? (
-                <button
-                  type="button"
-                  onClick={() => signOut()}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-muted hover:text-sidebar-foreground hover:bg-surface-container transition-all duration-200"
-                  title="Sign out"
-                >
-                  <SignOut size={16} />
-                </button>
-              ) : null}
-            </div>
-          </div>
+      {section("System", NAV_SYSTEM)}
+
+      {/* User card */}
+      <div className="mt-2 flex items-center gap-2.5 rounded-[10px] border border-rule bg-card p-2.5">
+        <div
+          className="grid h-8 w-8 place-items-center rounded-full bg-moss-tint text-[13px] font-semibold text-ink"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          {user ? initials : <Leaf size={14} className="text-moss" weight="fill" />}
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="truncate text-[12.5px] font-semibold text-ink">
+            {user?.email || "Guest"}
+          </p>
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+            {user ? "Signed in" : "Not signed in"}
+          </p>
+        </div>
+        {user && (
+          <button
+            type="button"
+            onClick={() => signOut()}
+            className="grid h-7 w-7 place-items-center rounded-md text-ink-3 transition-colors hover:bg-paper-dim hover:text-ink"
+            title="Sign out"
+          >
+            <SignOut size={14} />
+          </button>
         )}
       </div>
     </div>
@@ -173,9 +196,9 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile toggle button */}
+      {/* Mobile toggle */}
       <button
-        className="fixed top-4 left-4 z-50 md:hidden flex h-10 w-10 items-center justify-center rounded-xl glass shadow-[var(--shadow-elevated)]"
+        className="fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-lg border border-rule bg-card shadow-[var(--shadow-elevated)] md:hidden"
         onClick={() => setMobileOpen(!mobileOpen)}
       >
         {mobileOpen ? <X size={20} /> : <List size={20} />}
@@ -202,7 +225,7 @@ export function Sidebar() {
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed top-0 left-0 z-40 h-full w-[280px] bg-sidebar md:hidden shadow-[var(--shadow-float)]"
+            className="fixed top-0 left-0 z-40 h-full w-[260px] border-r border-rule bg-paper-dim md:hidden"
           >
             {sidebarContent}
           </motion.aside>
@@ -212,8 +235,9 @@ export function Sidebar() {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col bg-sidebar transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
-          collapsed ? "w-[72px]" : "w-[260px]",
+          "hidden md:flex md:flex-col md:w-[232px] md:shrink-0",
+          "border-r border-rule bg-paper-dim",
+          "sticky top-0 h-screen",
         )}
       >
         {sidebarContent}

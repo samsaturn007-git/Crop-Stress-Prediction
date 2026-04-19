@@ -16,10 +16,23 @@ import {
   ArrowUpRight,
   X,
 } from "@phosphor-icons/react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getHistory, getImageUrl, listFarms, listFields, type Farm, type Field } from "@/lib/api";
+import {
+  Eyebrow,
+  PageHead,
+  Pill,
+  Segment,
+  pillToneForBand,
+} from "@/components/ui/primitives";
+import {
+  getHistory,
+  getImageUrl,
+  listFarms,
+  listFields,
+  type Farm,
+  type Field,
+} from "@/lib/api";
 import { RISK_COLORS } from "@/lib/constants";
 import { useAuth } from "@/providers/auth-provider";
 import type { HistorySummary } from "@/types";
@@ -44,7 +57,9 @@ function HistoryInner() {
   const loadHistory = useCallback(async () => {
     setLoading(true);
     try {
-      const data = await getHistory(fieldFilter ? { field_id: fieldFilter } : undefined);
+      const data = await getHistory(
+        fieldFilter ? { field_id: fieldFilter } : undefined,
+      );
       setAnalyses(data.analyses);
     } catch {
       // ignore
@@ -99,7 +114,7 @@ function HistoryInner() {
       result = result.filter(
         (a) =>
           a.crop_name.toLowerCase().includes(q) ||
-          (a.top_prediction && a.top_prediction.toLowerCase().includes(q))
+          (a.top_prediction && a.top_prediction.toLowerCase().includes(q)),
       );
     }
 
@@ -117,36 +132,48 @@ function HistoryInner() {
   }, [analyses, search, filterBand, sortBy]);
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <h1 className="text-headline text-2xl text-foreground">Analysis History</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground/70">
-            Complete repository of historical crop diagnostic reports, satellite stress assessments, and automated field inspections.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="gap-2">
-            <Export size={14} />
-            Export Archive
-          </Button>
-          <Link href="/analyze">
-            <Button size="sm" className="gap-2">
-              <Plus size={14} weight="bold" />
-              New Analysis
+    <div className="page animate-in" style={{ padding: 0 }}>
+      <PageHead
+        eyebrow="Audit trail · history"
+        title="Analysis history"
+        sub="Complete repository of historical crop diagnostic reports, satellite stress assessments, and automated field inspections."
+        actions={
+          <>
+            <Button variant="outline" size="sm">
+              <Export size={14} />
+              Export archive
             </Button>
-          </Link>
-        </div>
-      </div>
+            <Link href="/analyze">
+              <Button size="sm">
+                <Plus size={14} weight="bold" />
+                New analysis
+              </Button>
+            </Link>
+          </>
+        }
+      />
 
       {/* Field filter */}
       {(user && fields.length > 0) || activeField ? (
-        <div className="flex items-center gap-2">
+        <div
+          className="row"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            marginBottom: "var(--gap)",
+          }}
+        >
           <select
             value={fieldFilter}
             onChange={(e) => setFieldFilter(e.target.value)}
-            className="rounded-xl bg-surface-container-lowest px-3 py-2.5 text-xs font-medium text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-[var(--shadow-ambient)] cursor-pointer"
+            className="rounded-lg px-3 py-2 text-xs cursor-pointer"
+            style={{
+              fontFamily: "var(--font-mono)",
+              background: "var(--card)",
+              border: "1px solid var(--rule)",
+              color: "var(--ink-2)",
+            }}
           >
             <option value="">All fields</option>
             {fields.map((f) => (
@@ -159,96 +186,137 @@ function HistoryInner() {
             <button
               type="button"
               onClick={() => setFieldFilter("")}
-              className="flex items-center gap-1 text-xs text-primary font-semibold hover:underline"
+              className="hairline-btn"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+              }}
             >
               <X size={11} />
-              Clear field filter
+              Clear filter
             </button>
           )}
         </div>
       ) : null}
 
-      {/* Search, Filter, Sort Bar */}
+      {/* Search + filter + sort */}
       {analyses.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ease: [0.4, 0, 0.2, 1] }}
-          className="flex flex-col sm:flex-row gap-3"
+        <div
+          className="row wrap"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 12,
+            marginBottom: "var(--gap)",
+          }}
         >
-          {/* Search */}
-          <div className="relative flex-1">
-            <MagnifyingGlass size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/50" />
+          <div className="relative flex-1 min-w-[240px]">
+            <MagnifyingGlass
+              size={14}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-4"
+            />
             <input
               type="text"
-              placeholder="Search by crop name or prediction..."
+              placeholder="Search by crop or prediction…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl bg-surface-container-lowest pl-10 pr-4 py-2.5 text-sm placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-[var(--shadow-ambient)] transition-all duration-200"
+              className="w-full pl-9 pr-4 py-2 rounded-lg text-sm focus:outline-none transition-colors"
+              style={{
+                background: "var(--card)",
+                border: "1px solid var(--rule)",
+                color: "var(--ink)",
+              }}
             />
           </div>
 
-          {/* Filter */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-0.5 rounded-xl bg-surface-container-lowest p-1 shadow-[var(--shadow-ambient)]">
-              {["all", "Low", "Moderate", "High", "Severe"].map((band) => (
+          <div className="row wrap" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {["all", "Low", "Moderate", "High", "Severe"].map((band) => {
+              const active = filterBand === band;
+              const tone =
+                band === "all"
+                  ? "moss"
+                  : pillToneForBand(band as "Low" | "Moderate" | "High" | "Severe");
+              return (
                 <button
                   key={band}
+                  type="button"
                   onClick={() => setFilterBand(band)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
-                    filterBand === band
-                      ? "gradient-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground/60 hover:text-foreground hover:bg-surface-container-low"
-                  }`}
+                  className={`pill ${active ? tone : ""}`}
+                  style={{ cursor: "pointer" }}
                 >
                   {band === "all" ? "All" : band}
                 </button>
-              ))}
-            </div>
-
-            {/* Sort */}
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortBy)}
-              className="rounded-xl bg-surface-container-lowest px-3 py-2.5 text-xs font-medium text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-[var(--shadow-ambient)] cursor-pointer"
-            >
-              <option value="date">Latest Inspection</option>
-              <option value="risk">Risk Score</option>
-              <option value="crop">Crop Name</option>
-            </select>
-
-            {/* View toggle */}
-            <div className="flex items-center rounded-xl bg-surface-container-lowest p-1 shadow-[var(--shadow-ambient)]">
-              <button
-                onClick={() => setViewMode("table")}
-                className={`p-1.5 rounded-lg transition-all duration-200 ${viewMode === "table" ? "gradient-primary text-primary-foreground" : "text-muted-foreground/50 hover:text-foreground"}`}
-              >
-                <Rows size={16} />
-              </button>
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`p-1.5 rounded-lg transition-all duration-200 ${viewMode === "grid" ? "gradient-primary text-primary-foreground" : "text-muted-foreground/50 hover:text-foreground"}`}
-              >
-                <GridFour size={16} />
-              </button>
-            </div>
+              );
+            })}
           </div>
-        </motion.div>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortBy)}
+            className="rounded-lg px-3 py-2 text-xs cursor-pointer"
+            style={{
+              fontFamily: "var(--font-mono)",
+              background: "var(--card)",
+              border: "1px solid var(--rule)",
+              color: "var(--ink-2)",
+            }}
+          >
+            <option value="date">Latest</option>
+            <option value="risk">Risk score</option>
+            <option value="crop">Crop name</option>
+          </select>
+
+          <Segment<ViewMode>
+            value={viewMode}
+            onChange={setViewMode}
+            options={[
+              {
+                value: "grid",
+                label: (
+                  <span className="inline-flex items-center gap-1">
+                    <GridFour size={12} /> Grid
+                  </span>
+                ),
+              },
+              {
+                value: "table",
+                label: (
+                  <span className="inline-flex items-center gap-1">
+                    <Rows size={12} /> Table
+                  </span>
+                ),
+              },
+            ]}
+          />
+        </div>
       )}
 
       {/* Results count */}
       {analyses.length > 0 && (
-        <div className="flex items-center justify-between">
-          <p className="text-xs text-muted-foreground/50">
+        <div
+          className="row between"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 12,
+          }}
+        >
+          <Eyebrow>
             Showing {filteredAnalyses.length} of {analyses.length} analyses
-          </p>
+          </Eyebrow>
         </div>
       )}
 
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="rounded-2xl bg-surface-container-lowest overflow-hidden shadow-[var(--shadow-ambient)]">
+            <div
+              key={i}
+              className="rounded-2xl overflow-hidden"
+              style={{ background: "var(--card)" }}
+            >
               <div className="h-44 animate-shimmer" />
               <div className="p-5 space-y-3">
                 <div className="h-4 animate-shimmer rounded-lg w-2/3" />
@@ -259,34 +327,62 @@ function HistoryInner() {
         </div>
       ) : analyses.length === 0 ? (
         <div className="text-center py-24">
-          <div className="h-24 w-24 rounded-3xl gradient-accent flex items-center justify-center mx-auto mb-6 shadow-[var(--shadow-ambient)]">
-            <ClockCounterClockwise size={40} className="text-primary" weight="duotone" />
+          <div
+            className="h-24 w-24 rounded-3xl flex items-center justify-center mx-auto mb-6"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--moss-soft), var(--moss-tint))",
+              boxShadow: "var(--shadow-ambient)",
+            }}
+          >
+            <ClockCounterClockwise
+              size={40}
+              className="text-moss"
+              weight="duotone"
+            />
           </div>
-          <h3 className="text-headline text-xl text-foreground">No Analyses Yet</h3>
-          <p className="mt-2 text-sm text-muted-foreground/60 max-w-xs mx-auto">
-            Your analysis history will appear here after you run your first analysis.
+          <h3
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 500,
+              fontSize: 24,
+            }}
+          >
+            No analyses yet
+          </h3>
+          <p className="mt-2 text-sm text-ink-3 max-w-xs mx-auto">
+            Your analysis history will appear here after you run your first
+            analysis.
           </p>
-          <Link href="/analyze" className="mt-7 inline-block">
-            <Button size="lg" className="gap-2 rounded-xl">
+          <Link href="/analyze" className="mt-6 inline-block">
+            <Button size="lg">
               <Lightning size={16} weight="bold" />
-              Start Your First Analysis
+              Start your first analysis
             </Button>
           </Link>
         </div>
       ) : filteredAnalyses.length === 0 ? (
         <div className="text-center py-20">
-          <MagnifyingGlass size={32} className="mx-auto text-muted-foreground/30 mb-3" />
-          <p className="text-sm font-medium text-muted-foreground/60">No analyses match your filters</p>
-          <button onClick={() => { setSearch(""); setFilterBand("all"); }} className="mt-2 text-xs text-primary font-semibold hover:underline">
+          <MagnifyingGlass size={32} className="mx-auto text-ink-4 mb-3" />
+          <p className="text-sm font-medium text-ink-3">
+            No analyses match your filters
+          </p>
+          <button
+            onClick={() => {
+              setSearch("");
+              setFilterBand("all");
+            }}
+            className="mt-2 hairline-btn"
+          >
             Clear filters
           </button>
         </div>
       ) : viewMode === "grid" ? (
-        /* Grid View - "Stress Feed" Cards */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredAnalyses.map((a, i) => {
-            const riskColor = RISK_COLORS[a.risk_band as keyof typeof RISK_COLORS] || RISK_COLORS.Moderate;
-            const isHighRisk = a.risk_band === "High" || a.risk_band === "Severe";
+            const riskMeta =
+              RISK_COLORS[a.risk_band as keyof typeof RISK_COLORS] ||
+              RISK_COLORS.Moderate;
             return (
               <motion.div
                 key={a.id}
@@ -295,40 +391,86 @@ function HistoryInner() {
                 transition={{ delay: i * 0.03, ease: [0.4, 0, 0.2, 1] }}
               >
                 <Link href={`/history/${a.id}`}>
-                  <div className={`card-hover rounded-2xl bg-surface-container-lowest overflow-hidden shadow-[var(--shadow-ambient)] cursor-pointer group relative ${isHighRisk ? "heatmap-warm" : "heatmap-cool"}`}>
+                  <div
+                    className="card-hover rounded-2xl overflow-hidden cursor-pointer group"
+                    style={{
+                      background: "var(--card)",
+                      border: "1px solid var(--rule-soft)",
+                    }}
+                  >
                     <div className="relative h-44">
                       <img
                         src={getImageUrl(a.image_path)}
                         alt={a.crop_name}
                         className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-105"
-                        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = "none";
+                        }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                      {/* Status chip - no high-contrast pills */}
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-black/30 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-white">
-                          <span className={`h-2 w-2 rounded-full ${riskColor.bg}`} />
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold text-white"
+                          style={{
+                            background: "rgba(0,0,0,0.32)",
+                            backdropFilter: "blur(8px)",
+                          }}
+                        >
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ background: riskMeta.hex }}
+                          />
                           {a.risk_band}
                         </span>
                       </div>
                       <div className="absolute bottom-3 left-4 right-4">
-                        <p className="text-label-upper text-white/50 mb-0.5">
-                          {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        <p className="text-[10px] text-white/60 uppercase tracking-wider mb-0.5"
+                           style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}
+                        >
+                          {new Date(a.created_at).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
                         </p>
-                        <p className="text-white font-semibold capitalize text-base tracking-tight">{a.crop_name}</p>
+                        <p
+                          className="text-white capitalize text-base"
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontWeight: 500,
+                          }}
+                        >
+                          {a.crop_name}
+                        </p>
                       </div>
                     </div>
                     <div className="p-4 flex items-end justify-between">
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-muted-foreground/50 truncate">
-                          {a.top_prediction ? a.top_prediction.replace(/___/g, " - ").replace(/_/g, " ") : "No prediction"}
+                        <p className="text-xs text-ink-3 truncate">
+                          {a.top_prediction
+                            ? a.top_prediction
+                                .replace(/___/g, " - ")
+                                .replace(/_/g, " ")
+                            : "No prediction"}
                         </p>
-                        <p className="text-xs text-muted-foreground/40 mt-0.5 flex items-center gap-1">
-                          View Details
-                          <ArrowUpRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <p className="text-xs text-ink-4 mt-0.5 flex items-center gap-1">
+                          View details
+                          <ArrowUpRight
+                            size={10}
+                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                          />
                         </p>
                       </div>
-                      <span className="text-display text-2xl tabular-nums" style={{ color: riskColor.hex }}>
+                      <span
+                        className="tabular-nums"
+                        style={{
+                          color: riskMeta.hex,
+                          fontFamily: "var(--font-display)",
+                          fontWeight: 500,
+                          fontSize: 26,
+                          lineHeight: 1,
+                        }}
+                      >
                         {a.risk_score.toFixed(0)}
                       </span>
                     </div>
@@ -339,76 +481,124 @@ function HistoryInner() {
           })}
         </div>
       ) : (
-        /* Table View */
-        <Card>
+        <Card className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="text-label-upper text-muted-foreground/50">
-                  <th className="text-left font-semibold px-5 py-3.5">Crop</th>
-                  <th className="text-left font-semibold px-5 py-3.5 hidden sm:table-cell">Location</th>
-                  <th className="text-left font-semibold px-5 py-3.5 hidden md:table-cell">Prediction</th>
-                  <th className="text-left font-semibold px-5 py-3.5">Date</th>
-                  <th className="text-left font-semibold px-5 py-3.5">Status</th>
-                  <th className="text-right font-semibold px-5 py-3.5">Score</th>
-                  <th className="px-5 py-3.5 w-10"></th>
+                <tr style={{ background: "var(--paper-dim)" }}>
+                  {[
+                    "Crop",
+                    "Location",
+                    "Prediction",
+                    "Date",
+                    "Status",
+                    "Score",
+                    "",
+                  ].map((h, i) => (
+                    <th
+                      key={i}
+                      className={`text-left px-5 py-3 ${
+                        i === 1 ? "hidden sm:table-cell" : ""
+                      } ${i === 2 ? "hidden md:table-cell" : ""}`}
+                    >
+                      <Eyebrow>{h}</Eyebrow>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {filteredAnalyses.map((a, i) => {
-                  const riskColor =
-                    RISK_COLORS[a.risk_band as keyof typeof RISK_COLORS] || RISK_COLORS.Moderate;
+                  const riskMeta =
+                    RISK_COLORS[a.risk_band as keyof typeof RISK_COLORS] ||
+                    RISK_COLORS.Moderate;
                   return (
-                    <motion.tr
+                    <tr
                       key={a.id}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: i * 0.03 }}
-                      className="hover:bg-surface-container-low/50 transition-colors duration-200 group"
+                      className="group transition-colors"
+                      style={{
+                        borderBottom:
+                          i < filteredAnalyses.length - 1
+                            ? "1px solid var(--rule-soft)"
+                            : undefined,
+                      }}
+                      onMouseEnter={(e) =>
+                        (e.currentTarget.style.background = "var(--moss-tint)")
+                      }
+                      onMouseLeave={(e) =>
+                        (e.currentTarget.style.background = "transparent")
+                      }
                     >
-                      <td className="px-5 py-3.5">
-                        <Link href={`/history/${a.id}`} className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-xl overflow-hidden bg-surface-container shrink-0">
+                      <td className="px-5 py-3">
+                        <Link
+                          href={`/history/${a.id}`}
+                          className="flex items-center gap-3"
+                        >
+                          <div
+                            className="h-10 w-10 rounded-lg overflow-hidden shrink-0"
+                            style={{ background: "var(--paper-dim)" }}
+                          >
                             <img
                               src={getImageUrl(a.image_path)}
                               alt={a.crop_name}
                               className="w-full h-full object-cover"
                               onError={(e) => {
-                                (e.target as HTMLImageElement).style.display = "none";
+                                (e.target as HTMLImageElement).style.display =
+                                  "none";
                               }}
                             />
                           </div>
-                          <span className="font-semibold capitalize text-sm tracking-tight">{a.crop_name}</span>
+                          <span className="font-semibold capitalize text-sm tracking-tight text-ink">
+                            {a.crop_name}
+                          </span>
                         </Link>
                       </td>
-                      <td className="px-5 py-3.5 text-sm text-muted-foreground/60 hidden sm:table-cell">
+                      <td className="px-5 py-3 text-sm text-ink-3 hidden sm:table-cell tabular-nums">
                         {a.latitude.toFixed(2)}, {a.longitude.toFixed(2)}
                       </td>
-                      <td className="px-5 py-3.5 text-sm text-muted-foreground/60 hidden md:table-cell truncate max-w-[200px]">
+                      <td className="px-5 py-3 text-sm text-ink-3 hidden md:table-cell truncate max-w-[200px]">
                         {a.top_prediction
-                          ? a.top_prediction.replace(/___/g, " - ").replace(/_/g, " ")
-                          : "--"}
+                          ? a.top_prediction
+                              .replace(/___/g, " - ")
+                              .replace(/_/g, " ")
+                          : "—"}
                       </td>
-                      <td className="px-5 py-3.5 text-sm text-muted-foreground/60">
-                        {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                      <td
+                        className="px-5 py-3 text-sm text-ink-3"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        {new Date(a.created_at).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
                       </td>
-                      <td className="px-5 py-3.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium">
-                          <span className={`h-2 w-2 rounded-full ${riskColor.bg}`} />
+                      <td className="px-5 py-3">
+                        <Pill tone={pillToneForBand(a.risk_band as "Low" | "Moderate" | "High" | "Severe")} mono>
                           {a.risk_band}
-                        </span>
+                        </Pill>
                       </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <span className="text-display text-lg tabular-nums" style={{ color: riskColor.hex }}>
+                      <td className="px-5 py-3 text-right">
+                        <span
+                          className="tabular-nums"
+                          style={{
+                            color: riskMeta.hex,
+                            fontFamily: "var(--font-display)",
+                            fontSize: 18,
+                            fontWeight: 500,
+                          }}
+                        >
                           {a.risk_score.toFixed(0)}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5">
+                      <td className="px-5 py-3">
                         <Link href={`/history/${a.id}`}>
-                          <ArrowRight size={14} className="text-muted-foreground/20 group-hover:text-primary transition-all duration-200" />
+                          <ArrowRight
+                            size={14}
+                            className="text-ink-4 group-hover:text-moss transition-colors"
+                          />
                         </Link>
                       </td>
-                    </motion.tr>
+                    </tr>
                   );
                 })}
               </tbody>

@@ -38,13 +38,13 @@ export function StressForecastChart({ forecast }: StressForecastChartProps) {
           <CardTitle className="text-headline text-base">
             Predicted Stress (next {horizon}h)
           </CardTitle>
-          <span className="text-[11px] text-muted-foreground/60 uppercase tracking-wider">
+          <span className="text-[11px] text-ink-3 uppercase tracking-wider">
             BiLSTM · {forecast.model_version}
           </span>
         </div>
-        <p className="text-xs text-muted-foreground/70 mt-1">
+        <p className="text-xs text-ink-3 mt-1">
           Ramp from current observation to forecast horizon. Model confidence:{" "}
-          <span className="font-medium text-foreground/80">
+          <span className="font-medium text-ink-2">
             {(forecast.confidence * 100).toFixed(0)}%
           </span>
         </p>

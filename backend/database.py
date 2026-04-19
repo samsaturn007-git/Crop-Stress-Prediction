@@ -8,9 +8,13 @@ from config import settings
 
 
 def _headers() -> dict[str, str]:
+    # Prefer service_role so the backend can write to RLS-protected tables.
+    # The backend enforces its own authorization via JWT verification, so it
+    # doesn't need RLS on server-side calls. Fall back to anon key for dev.
+    key = settings.supabase_service_role_key or settings.supabase_anon_key
     return {
-        "apikey": settings.supabase_anon_key,
-        "Authorization": f"Bearer {settings.supabase_anon_key}",
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
         "Prefer": "return=representation",
     }

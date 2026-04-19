@@ -57,9 +57,32 @@ class AlertService:
             "enabled": True,
         }
         client = get_client()
-        resp = await client.post(_rest_url("alert_rules"), json=payload)
-        resp.raise_for_status()
-        return resp.json()[0]
+        resp = await client.post(
+            _rest_url("alert_rules"),
+            json=payload,
+            headers={"Prefer": "return=representation"},
+        )
+        if resp.status_code >= 400:
+            logger.error(
+                "alert_rules insert failed: user=%s field=%s status=%s body=%s",
+                user_id, field_id, resp.status_code, resp.text,
+            )
+            # Surface the underlying Supabase error to the API layer so the
+            # UI shows something useful instead of a generic "Failed to create".
+            raise ValueError(f"Supabase rejected rule: {resp.text}")
+        rows = resp.json()
+        if not rows:
+            # 2xx with empty body means RLS silently filtered the insert or
+            # Prefer wasn't honored; either way, no row was created.
+            logger.error(
+                "alert_rules insert returned no rows: user=%s field=%s body=%s",
+                user_id, field_id, resp.text,
+            )
+            raise ValueError(
+                "Rule was not created — the backend may be missing write permission "
+                "on alert_rules (check SUPABASE_SERVICE_ROLE_KEY and RLS policies)."
+            )
+        return rows[0]
 
     async def update_rule(self, user_id: str, rule_id: str, patch: dict) -> Optional[dict]:
         allowed = {"enabled", "thresholds", "channels", "rule_type"}

@@ -49,7 +49,7 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
   }, [id]);
 
   if (!batch) {
-    return <p className="text-sm text-muted-foreground">Loading batch…</p>;
+    return <p className="text-sm text-ink-3">Loading batch…</p>;
   }
 
   const pct = batch.total_images > 0 ? Math.round((batch.processed_count / batch.total_images) * 100) : 0;
@@ -62,14 +62,14 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <Link href="/batches" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/batches" className="inline-flex items-center gap-2 text-sm text-ink-3 hover:text-ink">
         <ArrowLeft size={14} /> Back to batches
       </Link>
 
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-headline text-2xl">{batch.name}</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink-3">
             Created {new Date(batch.created_at).toLocaleString()} — {batch.total_images} images
           </p>
         </div>
@@ -83,10 +83,10 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
             <span>{pct}%</span>
           </div>
           <div className="h-3 rounded-full bg-muted overflow-hidden">
-            <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-moss" style={{ width: `${pct}%` }} />
           </div>
           {batch.failed_count > 0 && (
-            <p className="mt-3 text-sm text-amber-600">{batch.failed_count} images failed processing</p>
+            <p className="mt-3 text-sm text-[oklch(0.45_0.13_70)]">{batch.failed_count} images failed processing</p>
           )}
         </CardContent>
       </Card>
@@ -141,15 +141,15 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
             </CardHeader>
             <CardContent className="grid md:grid-cols-3 gap-4">
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Mean severity</p>
+                <p className="text-label-upper text-ink-4">Mean severity</p>
                 <p className="text-2xl font-semibold tabular-nums">{summary.mean_severity.toFixed(1)}%</p>
               </div>
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Std severity</p>
+                <p className="text-label-upper text-ink-4">Std severity</p>
                 <p className="text-2xl font-semibold tabular-nums">±{summary.std_severity.toFixed(1)}%</p>
               </div>
               <div>
-                <p className="text-label-upper text-muted-foreground/50">Total</p>
+                <p className="text-label-upper text-ink-4">Total</p>
                 <p className="text-2xl font-semibold tabular-nums">{summary.total}</p>
               </div>
             </CardContent>
@@ -164,11 +164,11 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                   {summary.worst_images.map((w) => (
                     <Link key={w.id} href={`/history/${w.id}`}>
-                      <div className="rounded-lg overflow-hidden border hover:border-primary transition">
+                      <div className="rounded-lg overflow-hidden border hover:border-moss transition">
                         <img src={w.image_path} alt="" className="w-full h-28 object-cover" />
                         <div className="px-2 py-1.5 text-xs">
                           <p className="font-semibold">{w.risk_score.toFixed(0)} risk</p>
-                          <p className="text-muted-foreground truncate">{w.top_prediction || "—"}</p>
+                          <p className="text-ink-3 truncate">{w.top_prediction || "—"}</p>
                         </div>
                       </div>
                     </Link>

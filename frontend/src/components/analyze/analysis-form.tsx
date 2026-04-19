@@ -214,9 +214,9 @@ export function AnalysisForm({
   return (
     <Card className="sticky top-6">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2.5 text-headline">
-          <MagnifyingGlass size={20} className="text-primary" weight="duotone" />
-          Input Parameters
+        <CardTitle className="flex items-center gap-2.5">
+          <MagnifyingGlass size={20} className="text-moss" weight="duotone" />
+          Input parameters
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -227,14 +227,14 @@ export function AnalysisForm({
 
           {user && fields.length > 0 && (
             <div className="space-y-2">
-              <Label className="flex items-center gap-1.5 text-sm font-medium">
-                <Leaf size={13} className="text-primary" />
+              <Label className="flex items-center gap-1.5 text-sm font-medium text-ink">
+                <Leaf size={13} className="text-moss" weight="fill" />
                 Assign to field
               </Label>
               <select
                 value={fieldId}
                 onChange={(e) => setFieldId(e.target.value)}
-                className="h-10 w-full rounded-xl bg-surface-container-low px-3 text-sm outline-none"
+                className="h-10 w-full rounded-lg px-3 text-sm outline-none bg-card border border-rule text-ink"
               >
                 <option value="">Quick analysis (no field)</option>
                 {Object.entries(fieldGroups).map(([farmName, list]) => (
@@ -253,7 +253,7 @@ export function AnalysisForm({
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label className="text-sm font-medium">Geospatial Marker</Label>
+              <Label className="text-sm font-medium text-ink">Geospatial marker</Label>
               <div className="flex gap-1">
                 <Button
                   type="button"
@@ -299,7 +299,7 @@ export function AnalysisForm({
                   step="any"
                   min={-90}
                   max={90}
-                  className="bg-surface-container-low rounded-xl"
+                  className="rounded-lg"
                 />
               </div>
               <div>
@@ -311,12 +311,12 @@ export function AnalysisForm({
                   step="any"
                   min={-180}
                   max={180}
-                  className="bg-surface-container-low rounded-xl"
+                  className="rounded-lg"
                 />
               </div>
             </div>
             {(placeLabel || autoFilled) && (
-              <p className="text-xs text-muted-foreground/60 flex items-center gap-1">
+              <p className="text-xs text-ink-3 flex items-center gap-1">
                 <MapPin size={11} />
                 {placeLabel ? (
                   <span>{placeLabel}</span>
@@ -329,19 +329,19 @@ export function AnalysisForm({
 
           <Button
             type="submit"
-            className="w-full font-semibold rounded-xl"
+            className="w-full font-semibold"
             size="lg"
             disabled={!canSubmit}
           >
             {isAnalyzing ? (
               <>
                 <SpinnerGap size={16} className="mr-2 animate-spin" />
-                Processing...
+                Processing…
               </>
             ) : (
               <>
                 <Lightning size={16} className="mr-2" weight="bold" />
-                Generate Analysis Report
+                Generate analysis report
               </>
             )}
           </Button>

@@ -7,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Eyebrow, Pill, type PillProps } from "@/components/ui/primitives";
 
 interface SeverityIndicatorProps {
   percent: number;
@@ -29,28 +30,56 @@ function isPurpleOrRedCultivar(cropName?: string): boolean {
   return PURPLE_RED_CULTIVARS.some((x) => c.includes(x));
 }
 
-function severityBadge(pct: number) {
-  if (pct < 5) return { color: "bg-emerald-500", label: "Mild", ring: "ring-emerald-500/30", fg: "text-emerald-600" };
-  if (pct < 20) return { color: "bg-yellow-500", label: "Moderate", ring: "ring-yellow-500/30", fg: "text-yellow-700" };
-  if (pct < 50) return { color: "bg-orange-500", label: "Severe", ring: "ring-orange-500/30", fg: "text-orange-700" };
-  return { color: "bg-red-600", label: "Critical", ring: "ring-red-500/30", fg: "text-red-700" };
+interface SeverityMeta {
+  label: string;
+  tone: PillProps["tone"];
+  fill: string;
+  fg: string;
+}
+
+function severityMeta(pct: number): SeverityMeta {
+  if (pct < 5)
+    return {
+      label: "Mild",
+      tone: "low",
+      fill: "var(--sev-low)",
+      fg: "oklch(0.40 0.10 150)",
+    };
+  if (pct < 20)
+    return {
+      label: "Moderate",
+      tone: "mod",
+      fill: "var(--sev-mod)",
+      fg: "oklch(0.40 0.12 85)",
+    };
+  if (pct < 50)
+    return {
+      label: "Severe",
+      tone: "high",
+      fill: "var(--sev-high)",
+      fg: "oklch(0.42 0.14 45)",
+    };
+  return {
+    label: "Critical",
+    tone: "sev",
+    fill: "var(--sev-sev)",
+    fg: "oklch(0.40 0.18 25)",
+  };
 }
 
 export function SeverityIndicator({ percent, cropName }: SeverityIndicatorProps) {
   const rounded = Math.max(0, Math.min(100, percent));
-  const { color, label, ring, fg } = severityBadge(rounded);
+  const { label, tone, fill, fg } = severityMeta(rounded);
   const unreliable = isPurpleOrRedCultivar(cropName);
   return (
-    <div
-      className={`rounded-2xl bg-surface-container-lowest p-5 shadow-[var(--shadow-ambient)] ring-1 ${ring}`}
-    >
+    <div className="fi-card">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <p className="text-label-upper text-muted-foreground/60 flex items-center gap-1.5">
+          <Eyebrow className="flex items-center gap-1.5">
             Severity (estimated)
             <TooltipProvider delay={120}>
               <Tooltip>
-                <TooltipTrigger className="text-muted-foreground/60 hover:text-foreground">
+                <TooltipTrigger className="text-ink-3 hover:text-ink">
                   <Info size={12} weight="duotone" />
                 </TooltipTrigger>
                 <TooltipContent>
@@ -58,33 +87,58 @@ export function SeverityIndicator({ percent, cropName }: SeverityIndicatorProps)
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-          </p>
-          <p className="mt-1 font-semibold text-lg">
-            <span className={fg}>{rounded.toFixed(1)}%</span>
-            <span className="text-muted-foreground/60 text-sm font-medium ml-2">leaf area affected</span>
+          </Eyebrow>
+          <p className="mt-1 text-lg">
+            <span
+              className="tabular-nums"
+              style={{
+                color: fg,
+                fontFamily: "var(--font-display)",
+                fontWeight: 500,
+                fontSize: 22,
+              }}
+            >
+              {rounded.toFixed(1)}%
+            </span>
+            <span className="text-ink-3 text-sm font-medium ml-2">
+              leaf area affected
+            </span>
           </p>
         </div>
-        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full text-white ${color}`}>
+        <Pill tone={tone} mono>
           {label}
-        </span>
+        </Pill>
       </div>
-      <div className="h-2.5 w-full rounded-full bg-surface-container overflow-hidden">
+      <div
+        className="h-2.5 w-full rounded-full overflow-hidden"
+        style={{ background: "var(--paper-dim)" }}
+      >
         <div
-          className={`h-full ${color} transition-all duration-500`}
-          style={{ width: `${rounded}%` }}
+          className="h-full transition-all duration-500"
+          style={{ width: `${rounded}%`, background: fill }}
         />
       </div>
       {unreliable ? (
-        <div className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50/60 p-3 text-xs text-amber-800">
+        <div
+          className="mt-3 flex items-start gap-2 rounded-xl p-3 text-xs"
+          style={{
+            background:
+              "color-mix(in oklab, var(--heat-soft) 70%, var(--card))",
+            color: "oklch(0.40 0.13 50)",
+            borderLeft: "3px solid var(--heat)",
+          }}
+        >
           <Warning size={14} weight="duotone" className="mt-0.5 shrink-0" />
           <span>
-            This cultivar has purple/red foliage — the color-based severity estimate is
-            unreliable. Rely on the Grad-CAM heatmap and the model&apos;s prediction instead.
+            This cultivar has purple/red foliage — the color-based severity
+            estimate is unreliable. Rely on the Grad-CAM heatmap and the model&apos;s
+            prediction instead.
           </span>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-muted-foreground/50">
-          HSV color-based proxy — not ground truth. For precise regions see the heatmap.
+        <p className="mt-2 text-xs text-ink-4">
+          HSV color-based proxy — not ground truth. For precise regions see the
+          heatmap.
         </p>
       )}
     </div>

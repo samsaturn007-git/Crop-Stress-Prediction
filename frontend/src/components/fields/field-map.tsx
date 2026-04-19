@@ -210,7 +210,7 @@ export function FieldMap({
             <button
               type="button"
               onClick={startDraw}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground shadow-sm hover:brightness-110"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-moss text-white shadow-sm hover:brightness-110"
             >
               Draw field
             </button>
@@ -219,14 +219,14 @@ export function FieldMap({
               <button
                 type="button"
                 onClick={finishDraw}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground shadow-sm hover:brightness-110"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-moss text-white shadow-sm hover:brightness-110"
               >
                 Finish ({pointsRef.current.length})
               </button>
               <button
                 type="button"
                 onClick={clearDraw}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-foreground shadow-sm hover:bg-white"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-ink shadow-sm hover:bg-white"
               >
                 Cancel
               </button>
@@ -236,7 +236,7 @@ export function FieldMap({
             <button
               type="button"
               onClick={clearDraw}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-foreground shadow-sm hover:bg-white"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-ink shadow-sm hover:bg-white"
             >
               Clear
             </button>
@@ -244,7 +244,7 @@ export function FieldMap({
         </div>
       )}
       {editable && drawing && (
-        <div className="absolute bottom-3 left-3 z-[1000] rounded-lg bg-white/95 px-3 py-1.5 text-[11px] text-foreground shadow-sm">
+        <div className="absolute bottom-3 left-3 z-[1000] rounded-lg bg-white/95 px-3 py-1.5 text-[11px] text-ink shadow-sm">
           Click to add vertices. Double-click to finish.
         </div>
       )}

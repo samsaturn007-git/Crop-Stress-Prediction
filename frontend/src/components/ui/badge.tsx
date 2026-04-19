@@ -15,10 +15,26 @@ const badgeVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
         outline:
-          "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+          "border-rule-soft text-ink-2 [a]:hover:bg-paper-dim",
         ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "hover:bg-moss-tint hover:text-ink",
+        link: "text-moss underline-offset-4 hover:underline",
+        moss:
+          "bg-moss-tint text-moss",
+        heat:
+          "bg-heat-soft text-[oklch(0.40_0.13_50)]",
+        water:
+          "bg-water-soft text-[oklch(0.35_0.10_235)]",
+        drought:
+          "bg-drought-soft text-[oklch(0.35_0.12_35)]",
+        low:
+          "bg-[oklch(0.95_0.05_150)] text-[oklch(0.30_0.10_150)]",
+        mod:
+          "bg-[oklch(0.95_0.05_85)] text-[oklch(0.35_0.10_70)]",
+        high:
+          "bg-[oklch(0.93_0.06_45)] text-[oklch(0.40_0.13_35)]",
+        sev:
+          "bg-[oklch(0.90_0.08_25)] text-[oklch(0.38_0.16_25)]",
       },
     },
     defaultVariants: {

@@ -83,7 +83,7 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
         </Link>
         <h1 className="text-display text-2xl">
           {field?.name || t("common.loading", "Loading…")} ·{" "}
-          <span className="text-muted-foreground">{t("analytics.title", "Analytics")}</span>
+          <span className="text-ink-3">{t("analytics.title", "Analytics")}</span>
         </h1>
       </div>
 
@@ -92,7 +92,7 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <CardTitle className="text-headline text-base">Timeline</CardTitle>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-xs text-ink-3 mt-0.5">
                 Analyses with severity overlay · treatment applications shown as markers
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
           {loading || !timeline ? (
             <div className="h-[320px] animate-shimmer rounded-xl" />
           ) : timelineData.length === 0 ? (
-            <div className="text-center py-10 text-sm text-muted-foreground">
+            <div className="text-center py-10 text-sm text-ink-3">
               No analyses recorded for this field yet.
             </div>
           ) : (
@@ -182,11 +182,11 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <CardTitle className="text-headline text-base">{t("analytics.yoy", "Year over year")}</CardTitle>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-xs text-ink-3 mt-0.5">
                 Compare the last 12 weeks with the same window a year ago
               </p>
             </div>
-            <div className="inline-flex rounded-xl bg-surface-container-low p-1 gap-0.5">
+            <div className="inline-flex rounded-xl bg-paper-dim p-1 gap-0.5">
               {(["severity", "risk"] as const).map((m) => (
                 <button
                   key={m}
@@ -194,8 +194,8 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
                   onClick={() => setMetric(m)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-150 ${
                     metric === m
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-moss text-white shadow-sm"
+                      : "text-ink-3 hover:text-ink"
                   }`}
                 >
                   {m === "severity" ? "Severity" : "Risk"}
@@ -224,9 +224,9 @@ export default function FieldAnalyticsPage({ params }: { params: Promise<{ id: s
                 <div key={a.id} className="flex items-center justify-between py-2.5 text-sm">
                   <div>
                     <p className="font-semibold">{a.treatment_name}</p>
-                    <p className="text-xs text-muted-foreground">{a.applied_at.slice(0, 10)}</p>
+                    <p className="text-xs text-ink-3">{a.applied_at.slice(0, 10)}</p>
                   </div>
-                  <span className="text-xs text-muted-foreground">{a.dosage_applied || "—"}</span>
+                  <span className="text-xs text-ink-3">{a.dosage_applied || "—"}</span>
                 </div>
               ))}
             </div>

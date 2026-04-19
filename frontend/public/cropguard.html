@@ -1,0 +1,4868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>CropGuard AI — Field Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CropGuard AI — "Field Instrument" design system
+   ========================================================= */
+
+:root {
+  /* Paper + ink */
+  --paper:        oklch(0.975 0.008 85);
+  --paper-dim:    oklch(0.955 0.010 85);
+  --paper-warm:   oklch(0.965 0.014 75);
+  --card:         oklch(1.000 0.000 0);
+  --ink:          oklch(0.18 0.020 85);
+  --ink-2:        oklch(0.32 0.018 85);
+  --ink-3:        oklch(0.52 0.012 85);
+  --ink-4:        oklch(0.68 0.008 85);
+  --rule:         oklch(0.90 0.010 85);
+  --rule-soft:    oklch(0.93 0.008 85);
+
+  /* Moss primary */
+  --moss:         oklch(0.42 0.09 150);
+  --moss-2:       oklch(0.52 0.10 150);
+  --moss-soft:    oklch(0.93 0.04 150);
+  --moss-tint:    oklch(0.96 0.020 150);
+
+  /* Stress type accents — matched chroma ~0.11 */
+  --heat:         oklch(0.64 0.15 55);   /* amber / terracotta */
+  --heat-soft:    oklch(0.94 0.06 60);
+  --water:        oklch(0.55 0.10 235);  /* slate blue */
+  --water-soft:   oklch(0.94 0.04 235);
+  --drought:      oklch(0.58 0.12 35);   /* rust */
+  --drought-soft: oklch(0.93 0.05 35);
+
+  /* Severity bands */
+  --sev-low:      oklch(0.70 0.11 150);
+  --sev-mod:      oklch(0.78 0.14 85);
+  --sev-high:     oklch(0.68 0.16 45);
+  --sev-sev:      oklch(0.55 0.20 25);
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+
+  /* Density */
+  --pad-card:     22px;
+  --pad-card-sm:  16px;
+  --gap:          20px;
+  --radius:       12px;
+  --radius-lg:    20px;
+  --radius-xl:    28px;
+}
+
+/* Density tweak variants */
+[data-density="compact"] {
+  --pad-card: 14px;
+  --pad-card-sm: 10px;
+  --gap: 12px;
+}
+[data-density="spacious"] {
+  --pad-card: 28px;
+  --pad-card-sm: 22px;
+  --gap: 28px;
+}
+
+/* Color theme tweaks */
+[data-theme="clay"] {
+  --moss:      oklch(0.44 0.11 45);
+  --moss-2:    oklch(0.55 0.13 45);
+  --moss-soft: oklch(0.93 0.05 45);
+  --moss-tint: oklch(0.96 0.025 45);
+  --paper:     oklch(0.975 0.010 75);
+  --paper-dim: oklch(0.955 0.013 75);
+  --paper-warm:oklch(0.965 0.018 65);
+}
+[data-theme="ink"] {
+  --moss:      oklch(0.38 0.10 210);
+  --moss-2:    oklch(0.48 0.11 210);
+  --moss-soft: oklch(0.93 0.04 210);
+  --moss-tint: oklch(0.96 0.020 210);
+  --paper:     oklch(0.975 0.005 250);
+  --paper-dim: oklch(0.955 0.007 250);
+  --paper-warm:oklch(0.965 0.010 250);
+}
+[data-theme="olive"] {
+  --moss:      oklch(0.44 0.07 115);
+  --moss-2:    oklch(0.55 0.08 115);
+  --moss-soft: oklch(0.93 0.04 115);
+  --moss-tint: oklch(0.96 0.018 115);
+}
+
+/* ============ Dark mode ============
+   Inverts paper + ink tokens while keeping the moss/heat/water/drought
+   hues readable. Applied via data-mode="dark" on the app root. */
+[data-mode="dark"] {
+  --paper:      oklch(0.19 0.012 85);
+  --paper-dim:  oklch(0.16 0.012 85);
+  --paper-warm: oklch(0.22 0.018 75);
+  --card:       oklch(0.23 0.012 85);
+  --ink:        oklch(0.96 0.006 85);
+  --ink-2:      oklch(0.84 0.008 85);
+  --ink-3:      oklch(0.66 0.010 85);
+  --ink-4:      oklch(0.48 0.010 85);
+  --rule:       oklch(0.32 0.010 85);
+  --rule-soft:  oklch(0.28 0.010 85);
+
+  /* moss lifts a bit for contrast on dark */
+  --moss:       oklch(0.62 0.12 150);
+  --moss-2:     oklch(0.72 0.13 150);
+  --moss-soft:  oklch(0.28 0.08 150);
+  --moss-tint:  oklch(0.24 0.05 150);
+}
+[data-mode="dark"][data-theme="clay"] {
+  --moss:       oklch(0.64 0.13 45);
+  --moss-2:     oklch(0.74 0.14 45);
+  --moss-soft:  oklch(0.28 0.08 45);
+  --moss-tint:  oklch(0.24 0.05 45);
+}
+[data-mode="dark"][data-theme="ink"] {
+  --moss:       oklch(0.62 0.12 210);
+  --moss-2:     oklch(0.72 0.13 210);
+  --moss-soft:  oklch(0.28 0.08 210);
+  --moss-tint:  oklch(0.24 0.05 210);
+}
+[data-mode="dark"][data-theme="olive"] {
+  --moss:       oklch(0.66 0.10 115);
+  --moss-2:     oklch(0.76 0.11 115);
+  --moss-soft:  oklch(0.30 0.06 115);
+  --moss-tint:  oklch(0.26 0.04 115);
+}
+
+/* Report stage subtle pattern needs a dark variant */
+[data-mode="dark"] .op-stage {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, oklch(1 0 0 / 0.018) 14px 15px),
+    oklch(0.14 0.008 85);
+}
+
+/* Image placeholders */
+[data-mode="dark"] .img-ph {
+  background:
+    repeating-linear-gradient(45deg, var(--paper-dim) 0 8px, var(--paper) 8px 16px);
+}
+
+/* Soft theme transition when flipping mode — target specific properties,
+   avoid wildcards so page-enter animations aren't affected. */
+html, body, .app {
+  transition: background-color .28s var(--ease-out), color .22s var(--ease-out);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { min-height: 100vh; }
+
+/* ============ Type ============ */
+
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.display-xl { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+h1, h2, h3, h4 { margin: 0; }
+
+/* ============ Layout ============ */
+
+.app {
+  display: grid;
+  min-height: 100vh;
+  /* Re-apply tokens so data-mode overrides on .app propagate to text/bg */
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Sidebar layout */
+.app[data-layout="sidebar"] {
+  grid-template-columns: 232px 1fr;
+}
+.app[data-layout="sidebar"] .sidebar { display: flex; }
+.app[data-layout="sidebar"] .topnav { display: none; }
+
+/* Top nav layout */
+.app[data-layout="topnav"] {
+  grid-template-rows: 64px 1fr;
+}
+.app[data-layout="topnav"] .sidebar { display: none; }
+.app[data-layout="topnav"] .topnav { display: flex; }
+
+/* Split — sidebar + secondary panel */
+.app[data-layout="split"] {
+  grid-template-columns: 72px 1fr;
+}
+.app[data-layout="split"] .sidebar { display: flex; width: 72px; padding: 20px 0; }
+.app[data-layout="split"] .sidebar .side-label,
+.app[data-layout="split"] .sidebar .side-section-label { display: none; }
+.app[data-layout="split"] .sidebar .side-item { justify-content: center; padding: 10px; }
+.app[data-layout="split"] .topnav { display: none; }
+
+.main-col { min-width: 0; display: flex; flex-direction: column; }
+
+.page { padding: 32px 40px 64px; max-width: 1400px; width: 100%; margin: 0 auto; }
+[data-density="compact"] .page { padding: 20px 28px 48px; }
+
+/* ============ Sidebar ============ */
+
+.sidebar {
+  background: var(--paper-dim);
+  border-right: 1px solid var(--rule);
+  flex-direction: column;
+  padding: 22px 14px;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.side-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 10px 18px;
+}
+.side-brand .logo {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--moss);
+  display: grid; place-items: center;
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.side-brand .brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.side-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  padding: 14px 10px 6px;
+}
+.side-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13.5px;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+  text-decoration: none;
+}
+.side-item:hover { background: var(--moss-tint); color: var(--ink); }
+.side-item.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px var(--rule);
+}
+.side-item .dot-badge {
+  margin-left: auto;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px;
+  background: var(--heat);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  display: grid; place-items: center;
+}
+.side-spacer { flex: 1; }
+.side-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+.side-user .avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--moss), var(--moss-2));
+  color: white;
+  display: grid; place-items: center;
+  font-weight: 600; font-size: 12px;
+}
+.side-user .meta { flex: 1; min-width: 0; }
+.side-user .meta .n { font-weight: 600; font-size: 13px; }
+.side-user .meta .e { font-size: 11px; color: var(--ink-3); }
+
+/* ============ Top Nav ============ */
+
+.topnav {
+  background: var(--paper-dim);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 40px;
+  align-items: center;
+  gap: 28px;
+  position: sticky; top: 0; z-index: 10;
+}
+.topnav .side-brand { padding: 0; }
+.topnav nav { display: flex; gap: 4px; }
+.topnav nav .side-item { padding: 8px 12px; }
+.topnav .topnav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* ============ Card ============ */
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule-soft);
+  padding: var(--pad-card);
+  box-shadow: 0 1px 2px rgba(30,30,20,0.03);
+  transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.card.flat { box-shadow: none; }
+.card.tinted { background: var(--moss-tint); border-color: transparent; }
+.card.warm { background: var(--paper-warm); border-color: transparent; }
+.card.hover:hover { box-shadow: 0 8px 24px -8px rgba(30,50,30,0.10); transform: translateY(-1px); }
+
+.card-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px;
+}
+.card-head h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.card-head .sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+/* ============ Button ============ */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  border: 1px solid transparent;
+  font-family: inherit;
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--moss); color: white; }
+.btn-primary:hover { background: var(--moss-2); }
+.btn-ghost { color: var(--ink-2); }
+.btn-ghost:hover { background: var(--moss-tint); color: var(--ink); }
+.btn-outline { border-color: var(--rule); color: var(--ink); background: var(--card); }
+.btn-outline:hover { border-color: var(--ink-4); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.btn-lg { padding: 12px 18px; font-size: 14px; border-radius: 12px; }
+
+/* ============ Pill / Tag ============ */
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  background: var(--paper-dim);
+  color: var(--ink-2);
+  border: 1px solid var(--rule-soft);
+}
+.pill.mono { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.02em; }
+.pill.low   { background: oklch(0.95 0.05 150); color: oklch(0.30 0.10 150); border-color: transparent; }
+.pill.mod   { background: oklch(0.95 0.05 85);  color: oklch(0.35 0.10 70);  border-color: transparent; }
+.pill.high  { background: oklch(0.93 0.06 45);  color: oklch(0.40 0.13 35);  border-color: transparent; }
+.pill.sev   { background: oklch(0.90 0.08 25);  color: oklch(0.38 0.16 25);  border-color: transparent; }
+.pill.heat  { background: var(--heat-soft);    color: oklch(0.38 0.13 50);  border-color: transparent; }
+.pill.water { background: var(--water-soft);   color: oklch(0.35 0.10 235); border-color: transparent; }
+.pill.drought { background: var(--drought-soft); color: oklch(0.35 0.12 35); border-color: transparent; }
+
+/* ============ Live dot ============ */
+
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 0 0 var(--moss);
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.42 0.09 150 / 0.6); }
+  70% { box-shadow: 0 0 0 8px oklch(0.42 0.09 150 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.42 0.09 150 / 0); }
+}
+
+/* ============ Risk dial (animated) ============ */
+
+.dial-wrap {
+  position: relative;
+  display: grid; place-items: center;
+}
+.dial-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.dial-num { font-family: var(--font-display); font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.dial-unit { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ============ Forecast strip ============ */
+
+.forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(48, 1fr);
+  gap: 2px;
+  align-items: end;
+  height: 180px;
+  padding: 18px 0 8px;
+}
+.forecast-bar {
+  border-radius: 3px 3px 1px 1px;
+  transition: filter 0.15s var(--ease);
+  cursor: pointer;
+  position: relative;
+  min-height: 4px;
+}
+.forecast-bar:hover { filter: brightness(1.08); }
+.forecast-bar.active { outline: 1px solid var(--ink); outline-offset: 1px; }
+
+/* ============ Driver bar ============ */
+
+.driver-row { display: grid; grid-template-columns: 150px 1fr 52px; gap: 14px; align-items: center; padding: 6px 0; }
+.driver-label { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+.driver-track {
+  position: relative;
+  height: 8px;
+  background: var(--paper-dim);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.driver-fill {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transition: width 0.4s var(--ease), transform 0.4s var(--ease);
+  border-radius: 999px;
+}
+.driver-fill.pos { background: var(--heat); }
+.driver-fill.neg { background: var(--water); transform-origin: right center; }
+.driver-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); text-align: right; }
+
+/* ============ KPI ============ */
+
+.kpi { padding: var(--pad-card); }
+.kpi .eyebrow { margin-bottom: 10px; }
+.kpi .value { font-family: var(--font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
+.kpi .value small { font-size: 16px; color: var(--ink-3); font-family: var(--font-mono); margin-left: 4px; letter-spacing: 0; }
+.kpi .meta { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); }
+.kpi .spark { margin-top: 10px; height: 32px; width: 100%; }
+
+/* ============ Inputs ============ */
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  transition: border 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.input:focus { outline: none; border-color: var(--moss); box-shadow: 0 0 0 3px var(--moss-soft); }
+
+.segment {
+  display: inline-flex;
+  background: var(--paper-dim);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.segment button {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s var(--ease);
+}
+.segment button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* ============ Grid helpers ============ */
+
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-12 { grid-template-columns: repeat(12, 1fr); }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.row.between { justify-content: space-between; }
+.row.wrap { flex-wrap: wrap; }
+
+.col { display: flex; flex-direction: column; gap: var(--gap); }
+
+/* ============ Divider ============ */
+
+hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 12px 0; }
+.divider-soft { height: 1px; background: linear-gradient(90deg, transparent, var(--rule), transparent); margin: 8px 0; }
+
+/* ============ Page header ============ */
+
+.page-head { margin-bottom: 28px; }
+.page-head h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.page-head .sub { color: var(--ink-3); margin-top: 8px; max-width: 560px; }
+.page-head .row { margin-top: 18px; }
+
+/* ============ Image placeholder ============ */
+
+.img-ph {
+  position: relative;
+  background:
+    repeating-linear-gradient(45deg, var(--paper-dim) 0 8px, var(--paper) 8px 16px);
+  border-radius: var(--radius);
+  display: grid; place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: center;
+  padding: 20px;
+  border: 1px solid var(--rule-soft);
+}
+
+/* ============ Field map ============ */
+
+.field-map {
+  background: var(--moss-tint);
+  border-radius: var(--radius);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.88 0.06 150 / 0.4), transparent 40%),
+    radial-gradient(circle at 70% 60%, oklch(0.82 0.08 140 / 0.5), transparent 45%),
+    linear-gradient(180deg, var(--moss-tint), oklch(0.94 0.03 150));
+}
+.field-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, oklch(0 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0 0 0 / 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 12) calc(100% / 7);
+}
+
+/* ============ Report viewer — A4 portrait scientific paper ============ */
+
+.report-viewer {
+  position: fixed;
+  top: 20px; right: 20px; bottom: 20px; left: 20px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  z-index: 60;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -20px rgba(20,30,15,0.32);
+}
+.report-viewer-op { opacity: 0; transform: translateY(10px); transition: opacity .28s var(--ease-out), transform .28s var(--ease-out); }
+.report-viewer-op { opacity: 1; transform: translateY(0); }
+
+.report-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.op-stage {
+  flex: 1; overflow: auto;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, oklch(0 0 0 / 0.014) 14px 15px),
+    oklch(0.94 0.008 85);
+  padding: 24px 16px 32px;
+  display: flex; justify-content: center;
+}
+
+/* A4 portrait at ~96 DPI: 794 × 1123 px. We size slightly larger for screen legibility. */
+.op-page {
+  width: 820px;
+  min-height: 1160px;
+  background: var(--card);
+  padding: 56px 64px 48px;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 20px 50px -20px rgba(0,0,0,0.14);
+  display: flex; flex-direction: column;
+  font-family: var(--font-serif, 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif);
+  color: var(--ink);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.op-page > * {
+  opacity: 0;
+  animation: op-fade-in .5s var(--ease-out) forwards;
+}
+.op-page.ready > *:nth-child(1) { animation-delay: 0ms; }
+.op-page.ready > *:nth-child(2) { animation-delay: 60ms; }
+.op-page.ready > *:nth-child(3) { animation-delay: 120ms; }
+.op-page.ready > *:nth-child(4) { animation-delay: 180ms; }
+.op-page.ready > *:nth-child(5) { animation-delay: 240ms; }
+.op-page.ready > *:nth-child(6) { animation-delay: 300ms; }
+.op-page.ready > *:nth-child(7) { animation-delay: 360ms; }
+.op-page.ready > *:nth-child(8) { animation-delay: 420ms; }
+.op-page.ready > *:nth-child(9) { animation-delay: 480ms; }
+@keyframes op-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ——— Scientific masthead ——— */
+.sp-masthead {
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 24px;
+}
+.sp-mast-left { flex: 1; min-width: 0; }
+.sp-journal {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sp-journal strong { color: var(--ink); font-weight: 600; letter-spacing: 2.2px; }
+.sp-issue {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-4);
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+.sp-doi {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-3);
+  letter-spacing: 0.4px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ——— Title block ——— */
+.sp-title-block {
+  padding: 22px 0 14px;
+}
+.sp-article-type {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--moss);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.sp-title {
+  font-family: var(--font-serif, 'Source Serif 4', 'Source Serif Pro', Georgia, serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.sp-authors {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.sp-author { font-weight: 500; }
+.sp-author sup { font-size: 8.5px; font-weight: 600; color: var(--moss); margin-left: 1px; }
+.sp-affil {
+  font-size: 9.5px; font-style: italic; color: var(--ink-3);
+  margin-top: 4px; line-height: 1.5;
+}
+.sp-affil-num {
+  font-style: normal; font-weight: 600; color: var(--moss);
+  margin-right: 3px;
+}
+.sp-correspond {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-4);
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+}
+
+/* ——— Abstract & keywords ——— */
+.sp-abstract {
+  margin: 6px 0 14px;
+  padding: 14px 16px;
+  background: oklch(0.97 0.005 85);
+  border-left: 3px solid var(--ink);
+  border-radius: 0 2px 2px 0;
+}
+[data-mode="dark"] .sp-abstract { background: oklch(0.15 0.005 85); }
+.sp-abstract-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.sp-abstract-body {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: justify;
+  hyphens: auto;
+}
+.sp-abstract-body strong { font-weight: 700; }
+.sp-abstract-lead {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sp-keywords {
+  font-size: 9.5px;
+  color: var(--ink-2);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule-soft);
+}
+.sp-keywords-label {
+  font-family: var(--font-mono); font-size: 8.5px;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  font-weight: 700; color: var(--ink);
+  margin-right: 6px;
+}
+
+/* ——— Two-column scientific body ——— */
+.sp-body {
+  column-count: 2;
+  column-gap: 22px;
+  column-rule: 1px solid var(--rule-soft);
+  margin-top: 6px;
+}
+.sp-body > * { break-inside: avoid-column; }
+
+.sp-section {
+  margin-bottom: 10px;
+}
+.sp-section-num {
+  font-family: var(--font-serif, serif);
+  font-weight: 700;
+  color: var(--moss);
+  margin-right: 6px;
+}
+.sp-section-title {
+  font-family: var(--font-serif, serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0 0 4px;
+  text-transform: none;
+}
+.sp-subsection-title {
+  font-family: var(--font-serif, serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ink);
+  margin: 6px 0 2px;
+}
+.sp-p {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: justify;
+  hyphens: auto;
+  margin: 0 0 6px;
+  text-indent: 12px;
+}
+.sp-p.first, .sp-section > .sp-p:first-of-type { text-indent: 0; }
+.sp-p strong { font-weight: 700; }
+.sp-cite {
+  font-size: 8.5px;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--moss);
+  font-weight: 600;
+  font-family: var(--font-serif, serif);
+}
+.sp-eq {
+  display: block;
+  font-family: 'STIX Two Math', 'Cambria Math', serif;
+  font-style: italic;
+  text-align: center;
+  margin: 6px 0;
+  font-size: 11px;
+  color: var(--ink);
+}
+.sp-eq-num {
+  font-family: var(--font-serif, serif);
+  font-style: normal;
+  color: var(--ink-3);
+  float: right;
+  font-size: 10px;
+}
+
+/* ——— Figure ——— */
+.sp-figure {
+  break-inside: avoid;
+  margin: 6px 0 10px;
+  padding: 10px 8px 8px;
+  background: var(--paper-dim);
+  border: 1px solid var(--rule-soft);
+}
+.sp-figure-wide { column-span: all; }
+.sp-figure svg { display: block; width: 100%; }
+.sp-caption {
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-soft);
+  text-align: left;
+}
+.sp-caption-label {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+/* ——— Tables (scientific) ——— */
+.sp-table-wrap {
+  break-inside: avoid;
+  margin: 6px 0 10px;
+}
+.sp-table-wide { column-span: all; }
+.sp-table-label {
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.sp-table-label strong { font-weight: 700; }
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 4px;
+  padding-bottom: 0;
+}
+.sp-table caption strong { font-weight: 700; }
+.sp-table thead tr { border-top: 1.2px solid var(--ink); border-bottom: 0.8px solid var(--ink); }
+.sp-table tbody tr:last-child { border-bottom: 1.2px solid var(--ink); }
+.sp-table th {
+  font-weight: 700;
+  text-align: left;
+  padding: 5px 6px;
+  font-size: 8.5px;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+.sp-table th.num, .sp-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sp-table td {
+  padding: 4px 6px;
+  color: var(--ink);
+  border: 0;
+  vertical-align: baseline;
+  font-size: 9px;
+}
+.sp-table tbody tr + tr td { border-top: 0.5px solid var(--rule-soft); }
+.sp-table-footnote {
+  font-size: 8px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  font-style: italic;
+  line-height: 1.4;
+}
+.sp-sig-pos { color: oklch(0.55 0.17 35); font-weight: 600; }
+.sp-sig-neg { color: var(--moss); font-weight: 600; }
+
+/* inline risk pill for tables */
+.sp-risk-cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.sp-risk-bar { width: 32px; height: 2px; background: var(--rule-soft); border-radius: 1px; overflow: hidden; }
+.sp-risk-bar > div { height: 100%; }
+
+/* ——— References ——— */
+.sp-refs {
+  column-span: all;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.sp-refs-title {
+  font-family: var(--font-serif, serif);
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.sp-refs-list {
+  column-count: 2;
+  column-gap: 22px;
+  font-size: 8.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  padding-left: 18px;
+  margin: 0;
+}
+.sp-refs-list li {
+  margin-bottom: 3px;
+  break-inside: avoid;
+  padding-left: 2px;
+}
+.sp-refs-list li::marker {
+  color: var(--ink-4);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+.sp-ref-title { color: var(--ink); }
+.sp-ref-journal { font-style: italic; }
+.sp-ref-doi { font-family: var(--font-mono); font-size: 8px; color: var(--ink-4); }
+
+/* ——— Colophon / footer ——— */
+.sp-colophon {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 18px;
+  font-size: 8.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  align-items: end;
+}
+.sp-colophon-block { }
+.sp-colophon-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.sp-colophon-val { color: var(--ink-2); font-size: 9px; }
+.sp-sig-sci {
+  min-width: 150px;
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.sp-sig-sci-line {
+  width: 100%; height: 20px; border-bottom: 1px solid var(--ink-3); margin-bottom: 3px;
+}
+.sp-sig-sci-name {
+  font-family: var(--font-serif, serif);
+  font-size: 9.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.sp-sig-sci-role {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--ink-4);
+  letter-spacing: 0.4px;
+}
+
+.sp-page-num {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--ink-4);
+  letter-spacing: 0.6px;
+  margin-top: 8px;
+}
+
+/* Chart animations kept */
+.op-path-main { animation: draw-on 1.2s .2s var(--ease-out) both; }
+@keyframes draw-on { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.op-area { opacity: 0; animation: fade-slow .6s .9s var(--ease-out) forwards; }
+@keyframes fade-slow { to { opacity: 0.65; } }
+.op-dot { opacity: 0; animation: pop .35s var(--ease-out) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); transform-origin: center; } to { opacity: 1; transform: scale(1); } }
+
+/* status dots reused */
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.status-dot.open { background: var(--sev-high); box-shadow: 0 0 0 2px oklch(0.68 0.16 45 / 0.18); }
+.status-dot.ack  { background: var(--sev-mod); }
+.status-dot.done { background: var(--moss); }
+.status-dot.none { background: var(--ink-4); }
+
+/* ============ Settings page ============ */
+.settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 860px;
+}
+.settings-section {
+  background: var(--card);
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.settings-section-head {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.settings-section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.settings-section-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.settings-row:last-child { border-bottom: 0; }
+.settings-row-title { font-weight: 500; color: var(--ink); font-size: 14px; }
+.settings-row-sub   { color: var(--ink-3); font-size: 12.5px; margin-top: 2px; max-width: 480px; line-height: 1.5; }
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--moss-tint);
+  color: var(--moss);
+}
+.status-pill.off {
+  background: var(--paper-dim);
+  color: var(--ink-4);
+}
+
+/* Dark mode toggle */
+.dm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-2);
+}
+.dm-track {
+  position: relative;
+  width: 58px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--paper-dim);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  transition: background-color .3s var(--ease-out), border-color .3s var(--ease-out);
+}
+.dm-toggle.on .dm-track {
+  background: var(--moss-soft);
+  border-color: var(--moss);
+}
+.dm-icon {
+  position: relative;
+  z-index: 2;
+  width: 14px; height: 14px;
+  display: grid; place-items: center;
+  color: var(--ink-4);
+  transition: color .22s var(--ease-out), opacity .22s var(--ease-out);
+}
+.dm-toggle:not(.on) .dm-sun { color: oklch(0.55 0.12 70); }
+.dm-toggle.on .dm-moon { color: var(--moss); }
+.dm-toggle:not(.on) .dm-moon { opacity: 0.5; }
+.dm-toggle.on .dm-sun { opacity: 0.5; }
+.dm-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15), 0 0 0 1px var(--rule);
+  transition: transform .28s cubic-bezier(0.4, 1.4, 0.5, 1), background-color .22s var(--ease-out);
+  z-index: 1;
+}
+.dm-toggle.on .dm-thumb {
+  transform: translateX(28px);
+  background: var(--card);
+}
+.dm-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  min-width: 32px;
+}
+
+/* Accent swatch picker */
+.settings-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settings-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  transition: all .18s var(--ease-out);
+}
+.settings-swatch:hover { border-color: var(--ink-4); }
+.settings-swatch.on {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink) inset;
+}
+.settings-swatch-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+/* each swatch renders its own hue via scoped data-theme context */
+.settings-swatch[data-theme="moss"]  .settings-swatch-dot { background: oklch(0.44 0.10 150); }
+.settings-swatch[data-theme="clay"]  .settings-swatch-dot { background: oklch(0.44 0.11 45); }
+.settings-swatch[data-theme="ink"]   .settings-swatch-dot { background: oklch(0.38 0.10 210); }
+.settings-swatch[data-theme="olive"] .settings-swatch-dot { background: oklch(0.44 0.07 115); }
+[data-mode="dark"] .settings-swatch[data-theme="moss"]  .settings-swatch-dot { background: oklch(0.62 0.12 150); }
+[data-mode="dark"] .settings-swatch[data-theme="clay"]  .settings-swatch-dot { background: oklch(0.64 0.13 45); }
+[data-mode="dark"] .settings-swatch[data-theme="ink"]   .settings-swatch-dot { background: oklch(0.62 0.12 210); }
+[data-mode="dark"] .settings-swatch[data-theme="olive"] .settings-swatch-dot { background: oklch(0.66 0.10 115); }
+
+/* Chat drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: oklch(0.18 0.02 85 / 0.28);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  animation: fade 0.2s var(--ease);
+}
+.drawer {
+  position: fixed; right: 0; top: 0; bottom: 0;
+  width: 420px;
+  background: var(--card);
+  border-left: 1px solid var(--rule);
+  z-index: 51;
+  display: flex; flex-direction: column;
+  animation: slide-r 0.25s var(--ease-out);
+}
+@keyframes slide-r { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============ Tweaks panel ============ */
+
+.tweaks-panel {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 300px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 16px;
+  z-index: 60;
+  box-shadow: 0 20px 40px -12px rgba(30,40,20,0.18);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  animation: slide-up 0.25s var(--ease-out);
+}
+@keyframes slide-up { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.tweaks-panel h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.tweaks-panel .sub { font-size: 11.5px; color: var(--ink-3); margin-bottom: 14px; }
+.tweaks-panel .tw-row { margin-bottom: 14px; }
+.tweaks-panel .tw-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.tweaks-panel .tw-opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.tweaks-panel .tw-opts button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition: all 0.12s var(--ease);
+}
+.tweaks-panel .tw-opts button.on {
+  background: var(--moss);
+  color: white;
+  border-color: var(--moss);
+}
+
+/* ============ Stepper ============ */
+
+.stepper { display: flex; align-items: center; gap: 10px; }
+.step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--ink-3);
+}
+.step .num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--paper-dim); border: 1px solid var(--rule);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  color: var(--ink-3);
+}
+.step.done .num { background: var(--moss); border-color: var(--moss); color: white; }
+.step.current .num { background: var(--card); border-color: var(--moss); color: var(--moss); }
+.step.current .lbl { color: var(--ink); font-weight: 500; }
+.step-line { flex: 1; height: 1px; background: var(--rule); max-width: 48px; }
+.step.done + .step-line { background: var(--moss); }
+
+/* ============ Misc ============ */
+
+.hairline-btn {
+  background: transparent;
+  border: 0;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--ink-4);
+  transition: color 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+.hairline-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+.ring-num {
+  position: relative;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  transition: transform 0.15s var(--ease);
+  cursor: pointer;
+}
+.heatmap-cell:hover { transform: scale(1.08); z-index: 2; }
+
+.animate-in { animation: fade-up 0.35s var(--ease-out) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Icon sizing inside .icon */
+svg.icon { width: 16px; height: 16px; flex-shrink: 0; }
+svg.icon-sm { width: 13px; height: 13px; }
+svg.icon-lg { width: 20px; height: 20px; }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-name="data.jsx">
+/* global window */
+// Demo data for CropGuard AI prototype.
+
+function buildForecast(start, peak, kind) {
+  const out = [];
+  for (let h = 0; h < 48; h++) {
+    const t = h / 47;
+    const eased = start + (peak - start) * (1 / (1 + Math.exp(-9 * (t - 0.62))));
+    const noise = (Math.sin(h * 0.9) + Math.sin(h * 0.31)) * 0.012;
+    out.push({ h, p: Math.max(0, Math.min(1, eased + noise)), kind });
+  }
+  return out;
+}
+
+const SCENARIOS = {
+  punjab_wheat: {
+    id: 'punjab_wheat',
+    name: 'Khanna-3 · Punjab wheat',
+    farm: 'Dhillon Agri Cooperative',
+    crop: 'Wheat',
+    variety: 'HD-3086',
+    stage: 'BBCH 49 — booting',
+    location: '30.70°N, 76.22°E',
+    area: '42.8 ha',
+    sowing: '2025-11-14',
+    stress: 'heat',
+    current_score: 38,
+    current_band: 'Moderate',
+    forecast_peak: 78,
+    forecast_band: 'High',
+    lead_hours: 36,
+    confidence: 0.82,
+    temp: 34.2,
+    humidity: 28,
+    wind: 14,
+    rain_72: 0.4,
+    soil_moisture: 0.21,
+    vpd: 2.9,
+    headline: 'Heat stress probability crosses 0.60 in ~36h',
+    advisory: 'Consider pre-irrigation before Tue 14:00. VPD trending critical; advance sprinkler cycle by 18h.',
+    drivers: [
+      { name: 'VPD (3-day avg)',      value: +0.42, unit: '+42%',  kind: 'climate' },
+      { name: 'T_max forecast',        value: +0.31, unit: '+31%',  kind: 'climate' },
+      { name: 'Soil moisture (0-5cm)', value: -0.18, unit: '-18%',  kind: 'soil' },
+      { name: 'Wind speed',            value: +0.09, unit: '+9%',   kind: 'climate' },
+      { name: 'NDVI trend',            value: -0.07, unit: '-7%',   kind: 'canopy' },
+    ],
+    forecast: buildForecast(0.12, 0.78, 'heat'),
+    diseases: [
+      { name: 'Healthy', prob: 0.71, primary: true },
+      { name: 'Leaf Rust (early)', prob: 0.14 },
+      { name: 'Powdery Mildew', prob: 0.08 },
+      { name: 'Septoria', prob: 0.04 },
+    ],
+  },
+
+  kerala_paddy: {
+    id: 'kerala_paddy',
+    name: 'Kuttanad-12 · Kerala paddy',
+    farm: 'Kuttanad Farmers Collective',
+    crop: 'Rice (paddy)',
+    variety: 'Uma',
+    stage: 'BBCH 55 — heading',
+    location: '9.56°N, 76.33°E',
+    area: '18.4 ha',
+    sowing: '2025-08-02',
+    stress: 'water',
+    current_score: 52,
+    current_band: 'High',
+    forecast_peak: 71,
+    forecast_band: 'High',
+    lead_hours: 28,
+    confidence: 0.77,
+    temp: 27.8,
+    humidity: 94,
+    wind: 9,
+    rain_72: 184,
+    soil_moisture: 0.61,
+    vpd: 0.4,
+    headline: 'Waterlogging risk rising — drainage clearance in 28h',
+    advisory: 'Field bund overflow risk on S/SE edge. Clear lateral drain #3 before Mon 06:00 rainfall front.',
+    drivers: [
+      { name: 'Rainfall (72h)',       value: +0.48, unit: '+48%',  kind: 'climate' },
+      { name: 'Soil drainage class',   value: +0.22, unit: '+22%',  kind: 'soil' },
+      { name: 'Water table (est.)',    value: +0.18, unit: '+18%',  kind: 'soil' },
+      { name: 'Canopy wetness',        value: +0.11, unit: '+11%',  kind: 'canopy' },
+      { name: 'Air temp',              value: -0.04, unit: '-4%',   kind: 'climate' },
+    ],
+    forecast: buildForecast(0.22, 0.71, 'water'),
+    diseases: [
+      { name: 'Healthy', prob: 0.52, primary: true },
+      { name: 'Bacterial Leaf Blight', prob: 0.21 },
+      { name: 'Brown Spot', prob: 0.15 },
+      { name: 'Sheath Blight', prob: 0.12 },
+    ],
+  },
+
+  marathwada_cotton: {
+    id: 'marathwada_cotton',
+    name: 'Parbhani-7 · Marathwada cotton',
+    farm: 'Patil Family Farm',
+    crop: 'Cotton',
+    variety: 'Bt-II',
+    stage: 'BBCH 63 — flowering',
+    location: '19.27°N, 76.76°E',
+    area: '11.2 ha',
+    sowing: '2025-06-21',
+    stress: 'drought',
+    current_score: 44,
+    current_band: 'Moderate',
+    forecast_peak: 68,
+    forecast_band: 'High',
+    lead_hours: 42,
+    confidence: 0.79,
+    temp: 36.4,
+    humidity: 24,
+    wind: 18,
+    rain_72: 0,
+    soil_moisture: 0.12,
+    vpd: 3.4,
+    headline: 'Drought onset — water stress probability 0.68 at 48h',
+    advisory: 'SPI-14 at -1.6; soil water balance in deficit. Schedule drip cycle Thu 04:00–06:00.',
+    drivers: [
+      { name: 'SPI-14',                value: -0.52, unit: '-52%',  kind: 'climate' },
+      { name: 'VPD (5-day)',           value: +0.29, unit: '+29%',  kind: 'climate' },
+      { name: 'Soil water balance',    value: -0.22, unit: '-22%',  kind: 'soil' },
+      { name: 'ET₀ forecast',          value: +0.14, unit: '+14%',  kind: 'climate' },
+      { name: 'NDVI (14-day Δ)',       value: -0.09, unit: '-9%',   kind: 'canopy' },
+    ],
+    forecast: buildForecast(0.18, 0.68, 'drought'),
+    diseases: [
+      { name: 'Healthy', prob: 0.63, primary: true },
+      { name: 'Leaf curl (early)', prob: 0.18 },
+      { name: 'Bacterial blight', prob: 0.11 },
+      { name: 'Alternaria leaf spot', prob: 0.08 },
+    ],
+  },
+};
+
+const FIELDS = [
+  { id: 'f1', name: 'Khanna-3',     crop: 'Wheat',  area: 42.8, risk: 38, trend: +12, stress: 'heat',   scenario: 'punjab_wheat' },
+  { id: 'f2', name: 'Kuttanad-12',  crop: 'Paddy',  area: 18.4, risk: 52, trend: +8,  stress: 'water',  scenario: 'kerala_paddy' },
+  { id: 'f3', name: 'Parbhani-7',   crop: 'Cotton', area: 11.2, risk: 44, trend: +6,  stress: 'drought', scenario: 'marathwada_cotton' },
+  { id: 'f4', name: 'Sangrur N-1',  crop: 'Wheat',  area: 36.0, risk: 22, trend: -3,  stress: 'heat',   scenario: null },
+  { id: 'f5', name: 'Alappuzha-4',  crop: 'Paddy',  area: 9.6,  risk: 31, trend: +1,  stress: 'water',  scenario: null },
+  { id: 'f6', name: 'Aurangabad-2', crop: 'Cotton', area: 14.2, risk: 19, trend: -5,  stress: null,     scenario: null },
+  { id: 'f7', name: 'Ludhiana-E',   crop: 'Wheat',  area: 21.5, risk: 14, trend: -2,  stress: null,     scenario: null },
+  { id: 'f8', name: 'Palakkad-S',   crop: 'Paddy',  area: 7.3,  risk: 27, trend: +4,  stress: 'water',  scenario: null },
+];
+
+const ALERTS = [
+  {
+    id: 'a1', field: 'Khanna-3', scenario: 'punjab_wheat',
+    stress: 'heat', score: 0.78, band: 'High',
+    time: '2h ago', lead: 36,
+    msg: 'Heat stress probability 0.78 in next 36h. VPD > 2.9 kPa.',
+    status: 'open',
+  },
+  {
+    id: 'a2', field: 'Kuttanad-12', scenario: 'kerala_paddy',
+    stress: 'water', score: 0.71, band: 'High',
+    time: '5h ago', lead: 28,
+    msg: 'Waterlogging risk 0.71 at 28h. Drainage class poor.',
+    status: 'open',
+  },
+  {
+    id: 'a3', field: 'Parbhani-7', scenario: 'marathwada_cotton',
+    stress: 'drought', score: 0.68, band: 'High',
+    time: '9h ago', lead: 42,
+    msg: 'Drought onset: SPI-14 = -1.6, water_prob 0.68 at 48h.',
+    status: 'open',
+  },
+  {
+    id: 'a4', field: 'Sangrur N-1', scenario: null,
+    stress: 'heat', score: 0.41, band: 'Moderate',
+    time: '1d ago', lead: 18,
+    msg: 'Moderate heat window Tue afternoon. Monitor canopy.',
+    status: 'ack',
+  },
+  {
+    id: 'a5', field: 'Alappuzha-4', scenario: null,
+    stress: 'water', score: 0.38, band: 'Moderate',
+    time: '2d ago', lead: 24,
+    msg: 'Rainfall band approaching; 62mm expected in 24h.',
+    status: 'ack',
+  },
+];
+
+const CHAT_SUGGESTIONS = [
+  'Why is heat risk rising?',
+  'What caused the SPI-14 drop?',
+  'Suggest an irrigation schedule',
+  'Compare to last season',
+];
+
+Object.assign(window, { SCENARIOS, FIELDS, ALERTS, CHAT_SUGGESTIONS });
+
+</script>
+<script type="text/babel" data-name="primitives.jsx">
+/* global React, window */
+// Tiny primitives: icons, Card, Button, Pill, etc.
+
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+// ———————————————————————— Icons (hand-made, simple) ————————————————————————
+const Icon = ({ d, children, size = 16, stroke = 'currentColor', fill = 'none', strokeWidth = 1.6, className = '' }) => (
+  <svg className={`icon ${className}`} width={size} height={size} viewBox="0 0 24 24"
+       fill={fill} stroke={stroke} strokeWidth={strokeWidth}
+       strokeLinecap="round" strokeLinejoin="round">
+    {d ? <path d={d} /> : children}
+  </svg>
+);
+
+const I = {
+  home:   <Icon d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
+  search: <Icon><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></Icon>,
+  plant:  <Icon><path d="M12 21v-7" /><path d="M12 14c0-3 2-6 6-6-1 4-3 6-6 6z" /><path d="M12 14c0-3-2-6-6-6 1 4 3 6 6 6z" /></Icon>,
+  leaf:   <Icon d="M20 4c-9 0-15 5-15 13 0 1 .2 2 .5 3 .5-6 5-11 14-11-6 2-9 6-10 11 4 0 11-3 11-16z" fill="currentColor" stroke="none" />,
+  bell:   <Icon><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10 21a2 2 0 0 0 4 0" /></Icon>,
+  calendar: <Icon><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Icon>,
+  chart:  <Icon><path d="M3 20V5M3 20h18" /><path d="M7 16l4-5 3 3 5-7" /></Icon>,
+  layers: <Icon><path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></Icon>,
+  settings: <Icon><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 7 4.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></Icon>,
+  upload: <Icon><path d="M12 3v13" /><path d="m7 8 5-5 5 5" /><path d="M5 21h14" /></Icon>,
+  play:   <Icon d="M5 4v16l14-8L5 4z" fill="currentColor" stroke="none" />,
+  arrowR: <Icon d="M5 12h14m-6-6 6 6-6 6" />,
+  arrowUp: <Icon d="m6 14 6-6 6 6" />,
+  arrowDown: <Icon d="m6 10 6 6 6-6" />,
+  check:  <Icon d="M5 12l5 5 9-11" />,
+  close:  <Icon d="M6 6l12 12M6 18L18 6" />,
+  sparkle: <Icon d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />,
+  flame:  <Icon d="M12 3c2 4 6 6 6 10a6 6 0 1 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 2-9z" />,
+  droplet: <Icon d="M12 3c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z" />,
+  sun:    <Icon><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" /></Icon>,
+  cloud:  <Icon d="M7 18a5 5 0 1 1 1-9.9A7 7 0 0 1 21 12a6 6 0 0 1-6 6H7z" />,
+  wind:   <Icon d="M3 8h12a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 11h9" />,
+  field:  <Icon><rect x="3" y="6" width="18" height="13" rx="1" /><path d="M7 6v13M11 6v13M15 6v13M19 6v13M3 10h18M3 14h18" /></Icon>,
+  chat:   <Icon d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
+  menu:   <Icon d="M4 6h16M4 12h16M4 18h16" />,
+  dot:    <Icon d="" />,
+  plus:   <Icon d="M12 5v14M5 12h14" />,
+  mapPin: <Icon><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></Icon>,
+  image:  <Icon><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></Icon>,
+  filter: <Icon d="M3 5h18l-7 9v6l-4-2v-4z" />,
+  pause: <Icon d="M8 5v14M16 5v14" />,
+  refresh: <Icon><path d="M3 12a9 9 0 0 1 15-6.7L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15 6.7L3 16" /><path d="M3 21v-5h5" /></Icon>,
+  fileText: <Icon><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h6" /></Icon>,
+};
+
+// ———————————————————————— Shared components ————————————————————————
+const Card = ({ children, className = '', onClick, style }) => (
+  <div className={`card ${className}`} onClick={onClick} style={style}>{children}</div>
+);
+
+const CardHead = ({ title, sub, right }) => (
+  <div className="card-head">
+    <div>
+      <h3>{title}</h3>
+      {sub && <div className="sub">{sub}</div>}
+    </div>
+    {right}
+  </div>
+);
+
+const Button = ({ kind = 'outline', size, children, className = '', onClick, title, disabled }) => (
+  <button className={`btn btn-${kind} ${size ? 'btn-' + size : ''} ${className}`} onClick={onClick} title={title} disabled={disabled}>{children}</button>
+);
+
+const Pill = ({ tone, children, className = '' }) => (
+  <span className={`pill ${tone || ''} ${className}`}>{children}</span>
+);
+
+const Segment = ({ value, onChange, options }) => (
+  <div className="segment">
+    {options.map(o => (
+      <button key={o.value} className={value === o.value ? 'on' : ''} onClick={() => onChange(o.value)}>
+        {o.label}
+      </button>
+    ))}
+  </div>
+);
+
+const Eyebrow = ({ children, className = '' }) => <div className={`eyebrow ${className}`}>{children}</div>;
+
+// risk color helper
+function riskColor(score) {
+  if (score < 25) return 'var(--sev-low)';
+  if (score < 50) return 'var(--sev-mod)';
+  if (score < 75) return 'var(--sev-high)';
+  return 'var(--sev-sev)';
+}
+function riskBand(score) {
+  if (score < 25) return 'Low';
+  if (score < 50) return 'Moderate';
+  if (score < 75) return 'High';
+  return 'Severe';
+}
+function stressColor(kind) {
+  if (kind === 'heat') return 'var(--heat)';
+  if (kind === 'water') return 'var(--water)';
+  if (kind === 'drought') return 'var(--drought)';
+  return 'var(--moss)';
+}
+function stressIcon(kind) {
+  if (kind === 'heat') return I.flame;
+  if (kind === 'water') return I.droplet;
+  if (kind === 'drought') return I.sun;
+  return I.leaf;
+}
+function stressLabel(kind) {
+  if (kind === 'heat') return 'Heat';
+  if (kind === 'water') return 'Waterlog';
+  if (kind === 'drought') return 'Drought';
+  return '—';
+}
+
+Object.assign(window, {
+  I, Icon, Card, CardHead, Button, Pill, Segment, Eyebrow,
+  riskColor, riskBand, stressColor, stressIcon, stressLabel,
+});
+
+</script>
+<script type="text/babel" data-name="charts.jsx">
+/* global React, window */
+const { useState, useEffect, useRef, useMemo } = React;
+const { riskColor, stressColor } = window;
+
+// ————— Risk dial (animated) —————
+// Supports variants: gauge | bar | sparkline | radial
+function RiskDial({ score, peak, band, stress, variant = 'gauge', size = 240 }) {
+  const [anim, setAnim] = useState(0);
+  useEffect(() => {
+    let raf;
+    const start = performance.now();
+    const dur = 900;
+    const from = anim;
+    const to = score;
+    const step = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setAnim(from + (to - from) * eased);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line
+  }, [score]);
+
+  const v = Math.round(anim);
+
+  if (variant === 'bar') {
+    return (
+      <div style={{ padding: '12px 4px' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 14 }}>
+          <div className="display" style={{ fontSize: 64 }}>{v}</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-3)' }}>/ 100</div>
+          <div style={{ marginLeft: 'auto', fontSize: 13, color: riskColor(v), fontWeight: 600 }}>{band}</div>
+        </div>
+        <div style={{ position: 'relative', height: 14, background: 'var(--paper-dim)', borderRadius: 999, overflow: 'hidden' }}>
+          <div style={{
+            position: 'absolute', inset: 0, width: `${v}%`,
+            background: `linear-gradient(90deg, var(--sev-low), var(--sev-mod) 50%, var(--sev-high) 75%, var(--sev-sev))`,
+            borderRadius: 999, transition: 'width .4s var(--ease)'
+          }} />
+          {peak != null && (
+            <div style={{ position: 'absolute', top: -4, bottom: -4, left: `${peak}%`, width: 2, background: 'var(--ink)' }} title="48h peak" />
+          )}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-4)' }}>
+          <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'sparkline') {
+    // Show as big number + tiny sparkline beneath
+    const pts = Array.from({ length: 24 }, (_, i) => 20 + Math.sin(i * 0.4) * 4 + (i / 24) * (v - 22));
+    const min = Math.min(...pts), max = Math.max(...pts);
+    const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(i / 23) * 100} ${40 - ((p - min) / (max - min || 1)) * 36}`).join(' ');
+    return (
+      <div style={{ padding: '12px 4px' }}>
+        <div className="eyebrow">Current fusion score</div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
+          <div className="display" style={{ fontSize: 84, color: riskColor(v) }}>{v}</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--ink-3)' }}>/ 100</div>
+        </div>
+        <div style={{ fontSize: 13, color: 'var(--ink-2)', fontWeight: 500, marginTop: 4 }}>{band} — 24h trend</div>
+        <svg width="100%" height="44" viewBox="0 0 100 44" preserveAspectRatio="none" style={{ marginTop: 12 }}>
+          <path d={d} fill="none" stroke={riskColor(v)} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === 'radial') {
+    // Multi-ring: current + peak
+    const r1 = 76, r2 = 60;
+    const c1 = 2 * Math.PI * r1, c2 = 2 * Math.PI * r2;
+    return (
+      <div className="dial-wrap" style={{ width: size, height: size }}>
+        <svg width={size} height={size} viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r={r1} fill="none" stroke="var(--paper-dim)" strokeWidth="10" />
+          <circle cx="100" cy="100" r={r1} fill="none" stroke={riskColor(v)} strokeWidth="10"
+                  strokeLinecap="round" strokeDasharray={c1}
+                  strokeDashoffset={c1 - (v / 100) * c1}
+                  transform="rotate(-90 100 100)"
+                  style={{ transition: 'stroke-dashoffset .6s var(--ease)' }} />
+          <circle cx="100" cy="100" r={r2} fill="none" stroke="var(--paper-dim)" strokeWidth="6" />
+          {peak != null && (
+            <circle cx="100" cy="100" r={r2} fill="none" stroke={stressColor(stress)} strokeWidth="6"
+                    strokeLinecap="round" strokeDasharray={c2}
+                    strokeDashoffset={c2 - (peak / 100) * c2}
+                    transform="rotate(-90 100 100)"
+                    opacity="0.85"
+                    style={{ transition: 'stroke-dashoffset .6s var(--ease)' }} />
+          )}
+        </svg>
+        <div className="dial-center">
+          <div className="dial-num" style={{ color: riskColor(v) }}>{v}</div>
+          <div className="dial-unit">{band}</div>
+          {peak != null && <div style={{ marginTop: 10, fontSize: 11, fontFamily: 'var(--font-mono)', color: stressColor(stress) }}>peak 48h · {peak}</div>}
+        </div>
+      </div>
+    );
+  }
+
+  // default gauge (half-ring)
+  const r = 84;
+  const circ = Math.PI * r; // half
+  const offset = circ - (v / 100) * circ;
+  return (
+    <div className="dial-wrap" style={{ width: size, height: size * 0.72 }}>
+      <svg width={size} height={size * 0.72} viewBox="0 0 220 160">
+        <defs>
+          <linearGradient id="gg" x1="0" x2="1">
+            <stop offset="0" stopColor="var(--sev-low)" />
+            <stop offset="0.5" stopColor="var(--sev-mod)" />
+            <stop offset="0.75" stopColor="var(--sev-high)" />
+            <stop offset="1" stopColor="var(--sev-sev)" />
+          </linearGradient>
+        </defs>
+        <path d={`M 26 130 A ${r} ${r} 0 0 1 194 130`} fill="none" stroke="var(--paper-dim)" strokeWidth="12" strokeLinecap="round" />
+        <path d={`M 26 130 A ${r} ${r} 0 0 1 194 130`} fill="none" stroke="url(#gg)" strokeWidth="12"
+              strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={offset}
+              style={{ transition: 'stroke-dashoffset .6s var(--ease)' }} />
+        {peak != null && (() => {
+          const ang = Math.PI - (peak / 100) * Math.PI;
+          const x = 110 + Math.cos(ang) * r, y = 130 - Math.sin(ang) * r;
+          return <circle cx={x} cy={y} r="5" fill={stressColor(stress)} stroke="white" strokeWidth="2" />;
+        })()}
+      </svg>
+      <div className="dial-center" style={{ paddingTop: '12%' }}>
+        <div className="dial-num" style={{ color: riskColor(v) }}>{v}</div>
+        <div className="dial-unit">{band} risk</div>
+      </div>
+    </div>
+  );
+}
+
+// ————— 48h forecast strip with scrubber —————
+// chartStyle: bars | line | area | step
+function ForecastChart({ data, stress, active, onActive, chartStyle = 'bars', height = 200, showAxis = true }) {
+  const ref = useRef(null);
+  const color = stressColor(stress);
+
+  const path = useMemo(() => {
+    if (chartStyle === 'bars') return null;
+    const pts = data.map((d, i) => {
+      const x = (i / (data.length - 1)) * 100;
+      const y = 100 - d.p * 94;
+      return { x, y, d };
+    });
+    if (chartStyle === 'step') {
+      const seg = pts.map((p, i) => {
+        if (i === 0) return `M ${p.x} ${p.y}`;
+        const prev = pts[i - 1];
+        return `L ${p.x} ${prev.y} L ${p.x} ${p.y}`;
+      }).join(' ');
+      return { line: seg, area: `${seg} L 100 100 L 0 100 Z` };
+    }
+    // smooth line (catmull-rom to bezier lite)
+    let line = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const p0 = pts[i - 1], p1 = pts[i];
+      const mx = (p0.x + p1.x) / 2;
+      line += ` Q ${mx} ${p0.y}, ${mx} ${(p0.y + p1.y) / 2} T ${p1.x} ${p1.y}`;
+    }
+    return { line, area: `${line} L 100 100 L 0 100 Z` };
+  }, [data, chartStyle]);
+
+  const handleMove = (e) => {
+    if (!ref.current || !onActive) return;
+    const r = ref.current.getBoundingClientRect();
+    const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+    const idx = Math.round((x / r.width) * (data.length - 1));
+    onActive(idx);
+  };
+
+  if (chartStyle === 'bars') {
+    return (
+      <div>
+        <div className="forecast-strip" ref={ref} style={{ height }}
+             onMouseMove={handleMove}
+             onMouseLeave={() => onActive && onActive(null)}>
+          {data.map((d, i) => {
+            const h = Math.max(4, d.p * (height - 28));
+            const isActive = active === i;
+            const crossed = d.p >= 0.6;
+            return (
+              <div key={i} className={`forecast-bar ${isActive ? 'active' : ''}`}
+                   style={{
+                     height: h,
+                     background: crossed ? color : `${color}`,
+                     opacity: crossed ? 1 : 0.35 + d.p * 0.55,
+                   }} />
+            );
+          })}
+        </div>
+        {showAxis && <HourAxis data={data} active={active} />}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <svg ref={ref} width="100%" height={height} viewBox="0 0 100 100" preserveAspectRatio="none"
+           style={{ display: 'block' }}
+           onMouseMove={handleMove}
+           onMouseLeave={() => onActive && onActive(null)}>
+        {/* grid */}
+        <line x1="0" y1="43.6" x2="100" y2="43.6" stroke="var(--rule)" strokeWidth="0.25" strokeDasharray="1 1" vectorEffect="non-scaling-stroke" />
+        {/* threshold 0.6 */}
+        <text x="99" y="42" fontSize="2.4" fill="var(--ink-4)" textAnchor="end" fontFamily="var(--font-mono)">alert · 0.60</text>
+        {chartStyle === 'area' && <path d={path.area} fill={color} opacity="0.18" />}
+        <path d={path.line} fill="none" stroke={color} strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        {active != null && (() => {
+          const x = (active / (data.length - 1)) * 100;
+          const y = 100 - data[active].p * 94;
+          return (
+            <>
+              <line x1={x} y1="0" x2={x} y2="100" stroke="var(--ink)" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+              <circle cx={x} cy={y} r="1.8" fill="var(--card)" stroke={color} strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+            </>
+          );
+        })()}
+      </svg>
+      {showAxis && <HourAxis data={data} active={active} />}
+    </div>
+  );
+}
+
+function HourAxis({ data, active }) {
+  const marks = [0, 12, 24, 36, 47];
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-4)' }}>
+      {marks.map(m => {
+        const d = data[m]; if (!d) return null;
+        const pct = Math.round(d.p * 100);
+        const isAct = active === m;
+        return (
+          <div key={m} style={{ textAlign: 'center', color: isAct ? 'var(--ink)' : 'var(--ink-4)' }}>
+            <div>+{m}h</div>
+            <div style={{ fontSize: 9, marginTop: 2 }}>{pct}%</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ————— Drivers (variants: bars | pills | sentence) —————
+function Drivers({ drivers, variant = 'bars', limit = 5 }) {
+  const rows = drivers.slice(0, limit);
+  if (variant === 'pills') {
+    return (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        {rows.map(d => (
+          <span key={d.name} className="pill" style={{
+            background: d.value > 0 ? 'var(--heat-soft)' : 'var(--water-soft)',
+            color: d.value > 0 ? 'oklch(0.38 0.13 50)' : 'oklch(0.35 0.10 235)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: 11,
+          }}>
+            {d.name} · {d.unit}
+          </span>
+        ))}
+      </div>
+    );
+  }
+  if (variant === 'sentence') {
+    const top = rows[0], second = rows[1];
+    return (
+      <p style={{ lineHeight: 1.55, color: 'var(--ink-2)', fontSize: 14 }}>
+        Risk is driven primarily by <strong style={{ color: 'var(--ink)' }}>{top.name}</strong> ({top.unit}) and <strong style={{ color: 'var(--ink)' }}>{second.name}</strong> ({second.unit}).
+        Contributing factors include {rows.slice(2, 4).map(r => r.name).join(', ')}.
+      </p>
+    );
+  }
+  // default: shap-like bars, positive right, negative left
+  const maxAbs = Math.max(...rows.map(d => Math.abs(d.value)));
+  return (
+    <div>
+      {rows.map(d => {
+        const pct = Math.abs(d.value) / maxAbs * 50;
+        return (
+          <div key={d.name} className="driver-row">
+            <div className="driver-label">{d.name}</div>
+            <div className="driver-track">
+              <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 1, background: 'var(--rule)' }} />
+              <div className={`driver-fill ${d.value > 0 ? 'pos' : 'neg'}`}
+                   style={{
+                     left: d.value > 0 ? '50%' : `${50 - pct}%`,
+                     width: `${pct}%`,
+                   }} />
+            </div>
+            <div className="driver-val">{d.unit}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ————— Sparkline —————
+function Spark({ values, stroke = 'var(--moss)', fill = false, height = 32 }) {
+  const min = Math.min(...values), max = Math.max(...values);
+  const pts = values.map((v, i) => ({
+    x: (i / (values.length - 1)) * 100,
+    y: 100 - ((v - min) / (max - min || 1)) * 90 - 5,
+  }));
+  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+  return (
+    <svg width="100%" height={height} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ display: 'block' }}>
+      {fill && <path d={`${d} L 100 100 L 0 100 Z`} fill={stroke} opacity="0.15" />}
+      <path d={d} fill="none" stroke={stroke} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+// ————— Heatmap grid (field cells) —————
+function FieldHeatmapGrid({ fields, onSelect }) {
+  // 12 cols
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 4 }}>
+      {fields.map((f, i) => {
+        const color = riskColor(f.risk);
+        return (
+          <div key={`${f.id}-${i}`} className="heatmap-cell"
+               title={`${f.name} · ${f.crop} · risk ${f.risk}`}
+               onClick={() => onSelect && onSelect(f)}
+               style={{
+                 background: color,
+                 opacity: 0.25 + (f.risk / 100) * 0.75,
+               }} />
+        );
+      })}
+    </div>
+  );
+}
+
+Object.assign(window, { RiskDial, ForecastChart, Drivers, Spark, FieldHeatmapGrid });
+
+</script>
+<script type="text/babel" data-name="nav.jsx">
+/* global React, window */
+const { I, Button } = window;
+
+function Sidebar({ route, onNav, alertCount }) {
+  const items = [
+    { id: 'dashboard', icon: I.home, label: 'Dashboard' },
+    { id: 'analyze',   icon: I.search, label: 'Analyze' },
+    { id: 'fields',    icon: I.field,  label: 'Fields' },
+    { id: 'alerts',    icon: I.bell,   label: 'Alerts', badge: alertCount },
+    { id: 'demo',      icon: I.play,   label: 'Demo' },
+  ];
+  const bottom = [
+    { id: 'settings',  icon: I.settings, label: 'Settings' },
+  ];
+  return (
+    <aside className="sidebar">
+      <div className="side-brand">
+        <div className="logo">◐</div>
+        <div className="brand-name side-label">CropGuard</div>
+      </div>
+
+      <div className="side-section-label">Workspace</div>
+      {items.map(it => (
+        <a key={it.id}
+           className={`side-item ${route === it.id ? 'active' : ''}`}
+           onClick={() => onNav(it.id)}>
+          {it.icon}
+          <span className="side-label">{it.label}</span>
+          {it.badge ? <span className="dot-badge">{it.badge}</span> : null}
+        </a>
+      ))}
+
+      <div className="side-section-label">Data</div>
+      <a className="side-item" onClick={() => onNav('history')}>
+        {I.fileText}
+        <span className="side-label">History</span>
+      </a>
+      <a className="side-item" onClick={() => onNav('reports')}>
+        {I.chart}
+        <span className="side-label">Reports</span>
+      </a>
+
+      <div className="side-spacer" />
+
+      {bottom.map(it => (
+        <a key={it.id}
+           className={`side-item ${route === it.id ? 'active' : ''}`}
+           onClick={() => onNav(it.id)}>
+          {it.icon}
+          <span className="side-label">{it.label}</span>
+        </a>
+      ))}
+
+      <div className="side-user">
+        <div className="avatar">AK</div>
+        <div className="meta side-label">
+          <div className="n">Anjali K.</div>
+          <div className="e">Agronomist · Tier 2</div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function TopNav({ route, onNav, alertCount }) {
+  const items = [
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'analyze',   label: 'Analyze' },
+    { id: 'fields',    label: 'Fields' },
+    { id: 'alerts',    label: 'Alerts', badge: alertCount },
+    { id: 'demo',      label: 'Demo' },
+  ];
+  return (
+    <header className="topnav">
+      <div className="side-brand">
+        <div className="logo">◐</div>
+        <div className="brand-name">CropGuard</div>
+      </div>
+      <nav>
+        {items.map(it => (
+          <a key={it.id}
+             className={`side-item ${route === it.id ? 'active' : ''}`}
+             onClick={() => onNav(it.id)}>
+            <span>{it.label}</span>
+            {it.badge ? <span className="dot-badge">{it.badge}</span> : null}
+          </a>
+        ))}
+      </nav>
+      <div className="topnav-right">
+        <span className="pill mono"><span className="live-dot" /> Model · online</span>
+        <Button kind="outline" size="sm">{I.plus} New analysis</Button>
+        <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, var(--moss), var(--moss-2))', color: 'white', display: 'grid', placeItems: 'center', fontWeight: 600, fontSize: 12 }}>AK</div>
+      </div>
+    </header>
+  );
+}
+
+Object.assign(window, { Sidebar, TopNav });
+
+</script>
+<script type="text/babel" data-name="dashboard.jsx">
+/* global React, window */
+const { useState, useEffect } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Spark, FieldHeatmapGrid,
+  RiskDial, Drivers, riskColor, riskBand, stressColor, stressIcon, stressLabel } = window;
+
+function Dashboard({ tweaks, onNav, onOpenField }) {
+  const [range, setRange] = useState('7d');
+  const fields = window.FIELDS;
+  const openAlerts = window.ALERTS.filter(a => a.status === 'open');
+  const avgRisk = Math.round(fields.reduce((s, f) => s + f.risk, 0) / fields.length);
+  const highRisk = fields.filter(f => f.risk >= 50).length;
+
+  const trendValues = [28, 26, 29, 32, 31, 34, 35, 38, 41, 39, 42, avgRisk];
+  const analysesValues = [4, 6, 3, 8, 5, 7, 9, 6, 8, 10, 7, 9];
+
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Overview · Week {new Date().toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}</Eyebrow>
+        <div className="row between" style={{ alignItems: 'flex-end', marginTop: 8 }}>
+          <div>
+            <h1>Good afternoon, Anjali.</h1>
+            <div className="sub">3 fields are trending toward threshold in the next 48 hours. One drainage action is time-critical.</div>
+          </div>
+          <div className="row">
+            <div className="segment">
+              {['24h', '7d', '30d', '90d'].map(r => (
+                <button key={r} className={range === r ? 'on' : ''} onClick={() => setRange(r)}>{r}</button>
+              ))}
+            </div>
+            <Button kind="outline" size="sm">{I.refresh} Refresh</Button>
+            <Button kind="primary" size="sm" onClick={() => onNav('analyze')}>{I.search} New analysis</Button>
+          </div>
+        </div>
+      </div>
+
+      {/* KPI strip */}
+      <div className="grid grid-4" style={{ marginBottom: 'var(--gap)' }}>
+        <KpiCard
+          label="Fusion score · avg"
+          value={avgRisk}
+          unit="/100"
+          meta={<><span style={{ color: 'var(--heat)' }}>▲ 4.2</span> vs last week</>}
+          spark={<Spark values={trendValues} stroke={riskColor(avgRisk)} fill />}
+          tint={riskColor(avgRisk)}
+        />
+        <KpiCard
+          label="Fields at high risk"
+          value={highRisk}
+          unit={`of ${fields.length}`}
+          meta={<><span style={{ color: 'var(--heat)' }}>▲ 2</span> new this week</>}
+          spark={<Spark values={[0, 1, 1, 2, 1, 2, 3, highRisk]} stroke="var(--heat)" fill />}
+        />
+        <KpiCard
+          label="Open alerts · 48h lead"
+          value={openAlerts.length}
+          unit="open"
+          meta={`${openAlerts.filter(a => a.lead <= 36).length} within 36h lead`}
+          spark={<Spark values={[1, 1, 2, 2, 3, 3, 2, openAlerts.length]} stroke={stressColor('heat')} fill />}
+        />
+        <KpiCard
+          label="Analyses · 7d"
+          value={72}
+          unit=""
+          meta="18 automated · 54 manual"
+          spark={<Spark values={analysesValues} stroke="var(--moss)" fill />}
+        />
+      </div>
+
+      {/* Row: Forecast + Heatmap + Attention */}
+      <div className="grid" style={{ gridTemplateColumns: '1.6fr 1fr', marginBottom: 'var(--gap)' }}>
+        <Card>
+          <CardHead
+            title="48-hour stress outlook"
+            sub="Aggregated across 8 active fields · BiLSTM + attention"
+            right={<div className="row" style={{ gap: 6 }}>
+              <Pill className="heat">{I.flame} Heat · 3</Pill>
+              <Pill className="water">{I.droplet} Water · 2</Pill>
+              <Pill className="drought">{I.sun} Drought · 1</Pill>
+            </div>}
+          />
+          <MiniForecastStack />
+        </Card>
+
+        <Card>
+          <CardHead
+            title="Field heatmap"
+            sub="Current fusion score across operation"
+            right={<Button kind="ghost" size="sm" onClick={() => onNav('fields')}>All fields {I.arrowR}</Button>}
+          />
+          <FieldHeatmapGrid fields={[...fields, ...fields].slice(0, 24)} onSelect={onOpenField} />
+          <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--ink-3)' }}>
+              <span>0</span>
+              <div style={{ flex: 1, height: 6, width: 140, borderRadius: 99, background: 'linear-gradient(90deg, var(--sev-low), var(--sev-mod), var(--sev-high), var(--sev-sev))' }} />
+              <span>100</span>
+            </div>
+            <span className="eyebrow" style={{ fontSize: 10 }}>Risk score</span>
+          </div>
+        </Card>
+      </div>
+
+      {/* Row: Needs attention + recent analyses */}
+      <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        <Card>
+          <CardHead
+            title="Needs attention"
+            sub="Rising-risk fields & time-critical actions"
+            right={<Pill><span className="live-dot" /> Live</Pill>}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {fields.filter(f => f.risk >= 30).sort((a, b) => b.risk - a.risk).slice(0, 4).map(f => (
+              <div key={f.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 14, alignItems: 'center', padding: '10px 12px', background: 'var(--paper-dim)', borderRadius: 12, cursor: 'pointer' }}
+                   onClick={() => onOpenField(f)}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ width: 10, height: 10, borderRadius: 3, background: riskColor(f.risk) }} />
+                    <strong style={{ fontSize: 13.5 }}>{f.name}</strong>
+                    <span style={{ color: 'var(--ink-3)', fontSize: 12 }}>· {f.crop}</span>
+                  </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink-3)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>
+                    {f.area} ha · trend {f.trend > 0 ? '+' : ''}{f.trend}
+                  </div>
+                </div>
+                <Pill tone={f.stress || ''}>{stressIcon(f.stress)} {stressLabel(f.stress) || '—'}</Pill>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 500, color: riskColor(f.risk), minWidth: 38, textAlign: 'right' }}>{f.risk}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card>
+          <CardHead
+            title="Model drivers · 7-day"
+            sub="What's moving the fusion score across your fields"
+          />
+          <Drivers
+            drivers={[
+              { name: 'VPD (3-day avg)',      value: +0.38, unit: '+38%' },
+              { name: 'Rainfall anomaly',     value: +0.28, unit: '+28%' },
+              { name: 'SPI-14 drop',          value: -0.24, unit: '-24%' },
+              { name: 'Soil moisture (0-5cm)',value: -0.14, unit: '-14%' },
+              { name: 'NDVI trend',           value: -0.08, unit: '-8%' },
+            ]}
+            variant={tweaks.drivers}
+          />
+          <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--rule-soft)', fontSize: 11.5, fontFamily: 'var(--font-mono)', color: 'var(--ink-3)', display: 'flex', justifyContent: 'space-between' }}>
+            <span>← Protective</span>
+            <span>Stress-increasing →</span>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function KpiCard({ label, value, unit, meta, spark, tint }) {
+  return (
+    <Card className="kpi hover">
+      <Eyebrow>{label}</Eyebrow>
+      <div className="value" style={{ color: tint || 'var(--ink)' }}>
+        {value}{unit && <small>{unit}</small>}
+      </div>
+      {spark && <div className="spark" style={{ marginTop: 12 }}>{spark}</div>}
+      <div className="meta">{meta}</div>
+    </Card>
+  );
+}
+
+function MiniForecastStack() {
+  // Three horizontal bands showing heat/water/drought combined probability over 48h
+  const rows = [
+    { kind: 'heat',    label: 'Heat',      values: window.SCENARIOS.punjab_wheat.forecast },
+    { kind: 'water',   label: 'Waterlog',  values: window.SCENARIOS.kerala_paddy.forecast },
+    { kind: 'drought', label: 'Drought',   values: window.SCENARIOS.marathwada_cotton.forecast },
+  ];
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {rows.map(r => {
+        const peak = Math.max(...r.values.map(v => v.p));
+        const threshold = r.values.findIndex(v => v.p >= 0.6);
+        return (
+          <div key={r.kind}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+              <span style={{ color: stressColor(r.kind), display: 'inline-flex' }}>{stressIcon(r.kind)}</span>
+              <strong style={{ fontSize: 13 }}>{r.label}</strong>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)', marginLeft: 'auto' }}>
+                peak {(peak * 100).toFixed(0)}% · cross +{threshold}h
+              </span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(48, 1fr)', gap: 1, alignItems: 'end', height: 48 }}>
+              {r.values.map((v, i) => (
+                <div key={i} style={{
+                  height: `${Math.max(6, v.p * 100)}%`,
+                  background: v.p >= 0.6 ? stressColor(r.kind) : stressColor(r.kind),
+                  opacity: v.p >= 0.6 ? 1 : 0.28 + v.p * 0.5,
+                  borderRadius: 2,
+                }} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-4)', display: 'flex', justifyContent: 'space-between', marginTop: 2 }}>
+        <span>now</span><span>+12h</span><span>+24h</span><span>+36h</span><span>+48h</span>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Dashboard });
+
+</script>
+<script type="text/babel" data-name="analyze.jsx">
+/* global React, window */
+const { useState, useEffect } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Segment,
+  RiskDial, ForecastChart, Drivers, riskColor, riskBand, stressColor, stressIcon, stressLabel } = window;
+
+function Analyze({ tweaks, scenarioId, setScenarioId, onOpenChat }) {
+  const [step, setStep] = useState('results'); // upload | analyzing | results
+  const [activeHour, setActiveHour] = useState(null);
+  const scen = window.SCENARIOS[scenarioId];
+
+  useEffect(() => { setActiveHour(null); }, [scenarioId]);
+
+  // the "active" view uses scrubber value if set, else current/peak
+  const hourData = activeHour != null ? scen.forecast[activeHour] : null;
+  const displayedScore = hourData ? Math.round(scen.current_score + (scen.forecast_peak - scen.current_score) * (hourData.p / (scen.forecast_peak / 100))) : scen.current_score;
+  const displayedBand = activeHour != null ? (hourData.p * 100 > 60 ? 'High' : hourData.p * 100 > 25 ? 'Moderate' : 'Low') : scen.current_band;
+
+  const runAnalysis = () => {
+    setStep('analyzing');
+    setTimeout(() => setStep('results'), 1600);
+  };
+
+  if (step === 'upload') {
+    return <UploadStep scenarioId={scenarioId} setScenarioId={setScenarioId} onRun={runAnalysis} />;
+  }
+  if (step === 'analyzing') {
+    return <AnalyzingStep scen={scen} />;
+  }
+
+  return (
+    <div className="page animate-in">
+      {/* Header strip */}
+      <div className="page-head">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Eyebrow>Analysis · {scen.id}</Eyebrow>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)' }}>· run 2m ago</span>
+        </div>
+        <div className="row between" style={{ alignItems: 'flex-end', marginTop: 6 }}>
+          <div>
+            <h1>{scen.name}</h1>
+            <div className="sub" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+              {scen.farm} · {scen.crop} ({scen.variety}) · {scen.stage} · {scen.area} · {scen.location}
+            </div>
+          </div>
+          <div className="row">
+            <Segment
+              value={scenarioId}
+              onChange={setScenarioId}
+              options={[
+                { value: 'punjab_wheat',      label: 'Heat · Punjab' },
+                { value: 'kerala_paddy',      label: 'Water · Kerala' },
+                { value: 'marathwada_cotton', label: 'Drought · Marathwada' },
+              ]} />
+            <Button kind="outline" size="sm" onClick={() => setStep('upload')}>{I.upload} New</Button>
+            <Button kind="outline" size="sm" onClick={onOpenChat}>{I.chat} Ask model</Button>
+            <Button kind="primary" size="sm">{I.fileText} Export PDF</Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Alert banner if crossed */}
+      {scen.forecast_peak >= 60 && (
+        <div style={{
+          background: `linear-gradient(90deg, ${stressColor(scen.stress)}18, transparent)`,
+          border: `1px solid ${stressColor(scen.stress)}30`,
+          borderLeft: `3px solid ${stressColor(scen.stress)}`,
+          borderRadius: 12, padding: '14px 18px', marginBottom: 'var(--gap)',
+          display: 'flex', gap: 14, alignItems: 'center',
+        }}>
+          <div style={{ color: stressColor(scen.stress), display: 'inline-flex' }}>{stressIcon(scen.stress)}</div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 17, fontWeight: 500 }}>{scen.headline}</div>
+            <div style={{ fontSize: 13, color: 'var(--ink-2)', marginTop: 2 }}>{scen.advisory}</div>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <div className="eyebrow">Lead time</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 500, color: stressColor(scen.stress) }}>~{scen.lead_hours}h</div>
+          </div>
+          <Button kind="outline" size="sm">Schedule action</Button>
+        </div>
+      )}
+
+      {/* Main two-column: Current + Forecast */}
+      <div className="grid" style={{ gridTemplateColumns: '1fr 1.3fr', marginBottom: 'var(--gap)' }}>
+        <Card>
+          <CardHead
+            title="Fusion score · current"
+            sub="Multi-signal weighted risk (image 40% · wx 25% · fc 20% · soil 15%)"
+            right={<Pill><span className="live-dot" /> Live</Pill>}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0' }}>
+            <RiskDial
+              score={displayedScore}
+              peak={scen.forecast_peak}
+              band={displayedBand}
+              stress={scen.stress}
+              variant={tweaks.risk}
+              size={260}
+            />
+            {activeHour != null && (
+              <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>
+                simulated at +{activeHour}h · {(hourData.p * 100).toFixed(0)}% {scen.stress}
+              </div>
+            )}
+          </div>
+          <div className="divider-soft" />
+          <SignalBreakdown scen={scen} />
+        </Card>
+
+        <Card>
+          <CardHead
+            title="Predicted stress · next 48 h"
+            sub={`${scen.stress.charAt(0).toUpperCase() + scen.stress.slice(1)} probability with 0.60 alert threshold · drag to scrub`}
+            right={<div className="row" style={{ gap: 6 }}>
+              <Pill className="mono">confidence {(scen.confidence * 100).toFixed(0)}%</Pill>
+              <Segment
+                value={tweaks.chart}
+                onChange={v => window.__setTweak && window.__setTweak('chart', v)}
+                options={[
+                  { value: 'bars', label: 'Bars' },
+                  { value: 'line', label: 'Line' },
+                  { value: 'area', label: 'Area' },
+                  { value: 'step', label: 'Step' },
+                ]}
+              />
+            </div>}
+          />
+          <ForecastChart
+            data={scen.forecast}
+            stress={scen.stress}
+            active={activeHour}
+            onActive={setActiveHour}
+            chartStyle={tweaks.chart}
+            height={220}
+          />
+          <Scrubber value={activeHour} onChange={setActiveHour} scen={scen} />
+        </Card>
+      </div>
+
+      {/* Row: Drivers + Weather/Soil + Image classifier */}
+      <div className="grid" style={{ gridTemplateColumns: '1.2fr 1fr 1fr', marginBottom: 'var(--gap)' }}>
+        <Card>
+          <CardHead
+            title="Model drivers · XAI"
+            sub="Integrated-gradients attribution at peak hour"
+            right={<Segment
+              value={tweaks.drivers}
+              onChange={v => window.__setTweak && window.__setTweak('drivers', v)}
+              options={[
+                { value: 'bars', label: 'Bars' },
+                { value: 'pills', label: 'Pills' },
+                { value: 'sentence', label: 'Prose' },
+              ]}
+            />}
+          />
+          <Drivers drivers={scen.drivers} variant={tweaks.drivers} limit={5} />
+          <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--rule-soft)', fontSize: 11.5, fontFamily: 'var(--font-mono)', color: 'var(--ink-3)', display: 'flex', justifyContent: 'space-between' }}>
+            <span>← Protective</span><span>Stress-increasing →</span>
+          </div>
+        </Card>
+
+        <Card>
+          <CardHead title="Environment" sub="Live weather + soil" />
+          <EnvGrid scen={scen} />
+        </Card>
+
+        <Card>
+          <CardHead title="Visual classifier" sub="MobileNetV2 · 38 class · leaf sample" />
+          <LeafClassifier scen={scen} />
+        </Card>
+      </div>
+
+      {/* Row: Treatment plan + Field map */}
+      <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        <Card>
+          <CardHead title="Recommended treatment plan" sub="Stage-aware mitigation · agronomist-reviewed" />
+          <TreatmentPlan scen={scen} />
+        </Card>
+
+        <Card>
+          <CardHead title="Field" sub={`${scen.area} · ${scen.location}`}
+                    right={<Button kind="ghost" size="sm">{I.mapPin} Open map</Button>} />
+          <FieldMap scen={scen} />
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+// ——— Upload step
+function UploadStep({ scenarioId, setScenarioId, onRun }) {
+  const [img, setImg] = useState(null);
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Analyze · Step 1 of 2</Eyebrow>
+        <h1 style={{ marginTop: 6 }}>Run a new analysis</h1>
+        <div className="sub">Point to a field (or pick a demo scenario), optionally attach a leaf image, and we'll run the fusion engine + 48h forecast.</div>
+      </div>
+      <div className="stepper" style={{ marginBottom: 28 }}>
+        <div className="step current"><span className="num">1</span><span className="lbl">Input</span></div>
+        <div className="step-line" />
+        <div className="step"><span className="num">2</span><span className="lbl">Analyze</span></div>
+        <div className="step-line" />
+        <div className="step"><span className="num">3</span><span className="lbl">Results</span></div>
+      </div>
+
+      <div className="grid grid-2">
+        <Card>
+          <CardHead title="Field + crop" sub="Pick an active field or demo scenario" />
+          <div style={{ display: 'grid', gap: 10 }}>
+            {Object.values(window.SCENARIOS).map(s => (
+              <label key={s.id} style={{
+                display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 14, alignItems: 'center',
+                padding: 14, borderRadius: 12,
+                border: `1px solid ${scenarioId === s.id ? stressColor(s.stress) : 'var(--rule)'}`,
+                background: scenarioId === s.id ? `${stressColor(s.stress)}0d` : 'var(--card)',
+                cursor: 'pointer',
+              }}>
+                <input type="radio" name="scen" checked={scenarioId === s.id} onChange={() => setScenarioId(s.id)} style={{ accentColor: stressColor(s.stress) }} />
+                <div>
+                  <div style={{ fontWeight: 600 }}>{s.name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--ink-3)', fontFamily: 'var(--font-mono)' }}>{s.crop} · {s.stage} · {s.location}</div>
+                </div>
+                <Pill tone={s.stress}>{stressIcon(s.stress)} {stressLabel(s.stress)}</Pill>
+              </label>
+            ))}
+          </div>
+          <div className="divider-soft" />
+          <div className="row" style={{ marginTop: 6 }}>
+            <span className="eyebrow">Phenology</span>
+            <input className="input" defaultValue="BBCH 49 — booting" style={{ flex: 1 }} />
+          </div>
+        </Card>
+
+        <Card>
+          <CardHead title="Leaf image (optional)" sub="MobileNetV2 visual confirmation · 38 PlantVillage classes" />
+          {img ? (
+            <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', aspectRatio: '4 / 3' }}>
+              <div className="img-ph" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, oklch(0.88 0.06 150), oklch(0.75 0.10 130))' }}>
+                <div style={{ position: 'absolute', top: 12, left: 12 }} className="pill mono">leaf_0421.jpg · 2.1mb</div>
+                <div style={{ position: 'absolute', bottom: 12, right: 12 }} className="pill mono">
+                  <span className="live-dot" /> EXIF · 30.70°N, 76.22°E
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="img-ph" style={{ aspectRatio: '4 / 3' }} onClick={() => setImg(true)}>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ marginBottom: 10, color: 'var(--moss)' }}>{I.image}</div>
+                <strong style={{ color: 'var(--ink)' }}>Drop image or click to upload</strong>
+                <div style={{ marginTop: 4 }}>jpg · png · up to 12mb</div>
+              </div>
+            </div>
+          )}
+          <div className="row" style={{ marginTop: 14, justifyContent: 'space-between' }}>
+            <span className="eyebrow">or skip · forecast-only mode</span>
+            {img && <button className="hairline-btn" onClick={() => setImg(null)}>Remove</button>}
+          </div>
+        </Card>
+      </div>
+
+      <div className="row" style={{ justifyContent: 'flex-end', marginTop: 24 }}>
+        <Button kind="ghost">Cancel</Button>
+        <Button kind="primary" size="lg" onClick={onRun}>Run analysis {I.arrowR}</Button>
+      </div>
+    </div>
+  );
+}
+
+function AnalyzingStep({ scen }) {
+  const stages = [
+    'Fetching weather · Open-Meteo',
+    'Fetching soil · SoilGrids v2.0',
+    'Running MobileNetV2 inference',
+    'Computing SHAP / IG attribution',
+    'BiLSTM + attention · 48h forecast',
+    'Fusion engine · weighted score',
+  ];
+  const [done, setDone] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setDone(d => Math.min(stages.length, d + 1)), 220);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="page animate-in" style={{ maxWidth: 640 }}>
+      <div className="page-head">
+        <Eyebrow>Analyze · Step 2 of 2</Eyebrow>
+        <h1 style={{ marginTop: 6 }}>Running analysis…</h1>
+      </div>
+      <Card>
+        <div style={{ padding: 8 }}>
+          {stages.map((s, i) => (
+            <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: i < stages.length - 1 ? '1px solid var(--rule-soft)' : 'none' }}>
+              <div style={{
+                width: 22, height: 22, borderRadius: '50%',
+                background: i < done ? 'var(--moss)' : 'var(--paper-dim)',
+                display: 'grid', placeItems: 'center',
+                color: 'white', transition: 'background .3s var(--ease)',
+              }}>
+                {i < done ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-11" /></svg>
+                : i === done ? <div className="live-dot" style={{ background: 'var(--moss)' }} /> : null}
+              </div>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: i < done ? 'var(--ink)' : i === done ? 'var(--ink-2)' : 'var(--ink-4)' }}>{s}</span>
+              {i < done && <span className="pill mono" style={{ marginLeft: 'auto', fontSize: 10 }}>{(120 + i * 80)}ms</span>}
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ——— Scrubber with play
+function Scrubber({ value, onChange, scen }) {
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    let i = value ?? 0;
+    const t = setInterval(() => {
+      i = i + 1;
+      if (i > 47) { i = 0; }
+      onChange(i);
+    }, 90);
+    return () => clearInterval(t);
+  }, [playing]);
+
+  return (
+    <div style={{
+      marginTop: 14, padding: '10px 14px',
+      background: 'var(--paper-dim)', borderRadius: 12,
+      display: 'flex', alignItems: 'center', gap: 14,
+    }}>
+      <button className="btn btn-outline btn-sm" onClick={() => setPlaying(p => !p)}>
+        {playing ? I.pause : I.play}
+        {playing ? 'Pause' : 'Simulate'}
+      </button>
+      <div style={{ flex: 1, position: 'relative' }}>
+        <input
+          type="range"
+          min="0" max="47"
+          value={value ?? 0}
+          onChange={(e) => onChange(+e.target.value)}
+          style={{ width: '100%', accentColor: stressColor(scen.stress) }}
+        />
+      </div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-2)', minWidth: 100, textAlign: 'right' }}>
+        {value != null ? `+${value}h · ${(scen.forecast[value].p * 100).toFixed(0)}%` : 'now'}
+      </div>
+    </div>
+  );
+}
+
+// ——— Signal breakdown (Fusion engine weights)
+function SignalBreakdown({ scen }) {
+  const signals = [
+    { name: 'Visual (image)', weight: 40, score: Math.round(scen.current_score * 0.9) },
+    { name: 'Weather · current', weight: 25, score: Math.round(scen.current_score * 1.1) },
+    { name: 'Forecast severity', weight: 20, score: Math.round(scen.forecast_peak * 0.8) },
+    { name: 'Soil vulnerability', weight: 15, score: Math.round(scen.current_score * 1.05) },
+  ];
+  return (
+    <div>
+      <div className="eyebrow" style={{ marginBottom: 10 }}>Signal breakdown</div>
+      {signals.map(s => (
+        <div key={s.name} style={{ display: 'grid', gridTemplateColumns: '1fr 36px 60px', gap: 10, padding: '6px 0', alignItems: 'center' }}>
+          <div style={{ fontSize: 13 }}>{s.name}</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)', textAlign: 'right' }}>{s.weight}%</div>
+          <div style={{ position: 'relative', height: 6, background: 'var(--paper-dim)', borderRadius: 99 }}>
+            <div style={{ position: 'absolute', inset: 0, width: `${s.score}%`, background: riskColor(s.score), borderRadius: 99 }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ——— Env grid (weather + soil)
+function EnvGrid({ scen }) {
+  const items = [
+    { icon: I.sun, label: 'Air temp', value: `${scen.temp}°C`, sub: 'vs 28.4°C 10y avg' },
+    { icon: I.cloud, label: 'Humidity', value: `${scen.humidity}%`, sub: 'RH · 2m' },
+    { icon: I.wind, label: 'Wind', value: `${scen.wind} km/h`, sub: 'NNW · gust 22' },
+    { icon: I.droplet, label: 'Rain · 72h', value: `${scen.rain_72} mm`, sub: 'obs + fcst' },
+    { icon: I.layers, label: 'Soil moisture', value: `${(scen.soil_moisture * 100).toFixed(0)}%`, sub: '0–5 cm · volumetric' },
+    { icon: I.flame, label: 'VPD', value: `${scen.vpd} kPa`, sub: '5-day mean' },
+  ];
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+      {items.map(it => (
+        <div key={it.label} style={{ padding: 10, borderRadius: 10, background: 'var(--paper-dim)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-3)' }}>
+            {it.icon}
+            <span className="eyebrow">{it.label}</span>
+          </div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 500, marginTop: 4 }}>{it.value}</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-4)', marginTop: 2 }}>{it.sub}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ——— Leaf classifier
+function LeafClassifier({ scen }) {
+  const top = scen.diseases[0];
+  return (
+    <div>
+      <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: 10, overflow: 'hidden', marginBottom: 12 }}>
+        <div className="img-ph" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, oklch(0.78 0.08 150), oklch(0.58 0.11 130))' }}>
+          {/* overlay grad-cam hotspot */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            background: 'radial-gradient(circle at 62% 40%, oklch(0.75 0.19 55 / 0.45), transparent 30%), radial-gradient(circle at 30% 70%, oklch(0.75 0.19 55 / 0.25), transparent 40%)',
+          }} />
+          <div style={{ position: 'absolute', top: 10, left: 10 }} className="pill mono">Grad-CAM overlay</div>
+          <div style={{ position: 'absolute', bottom: 10, right: 10 }} className="pill mono">
+            {top.name} · {(top.prob * 100).toFixed(0)}%
+          </div>
+        </div>
+      </div>
+      {scen.diseases.slice(0, 4).map(d => (
+        <div key={d.name} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 44px', gap: 10, alignItems: 'center', padding: '4px 0' }}>
+          <div style={{ fontSize: 12.5, fontWeight: d.primary ? 600 : 400 }}>{d.name}</div>
+          <div style={{ position: 'relative', height: 5, background: 'var(--paper-dim)', borderRadius: 99 }}>
+            <div style={{ position: 'absolute', inset: 0, width: `${d.prob * 100}%`, background: d.primary ? 'var(--moss)' : 'var(--ink-4)', borderRadius: 99 }} />
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)', textAlign: 'right' }}>{(d.prob * 100).toFixed(0)}%</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ——— Treatment plan
+function TreatmentPlan({ scen }) {
+  const plans = {
+    heat: [
+      { when: 'Mon 14:00', action: 'Pre-irrigation cycle · 18mm', priority: 'high', why: 'Reduce canopy temp 2–3°C before peak VPD' },
+      { when: 'Tue 06:00', action: 'Foliar silicon spray · 2 kg/ha', priority: 'medium', why: 'Thermotolerance · stage-appropriate at BBCH 49' },
+      { when: 'Tue 18:00', action: 'Re-measure canopy T_c', priority: 'medium', why: 'Validate thermal response window' },
+      { when: 'Wed 08:00', action: 'Scout flag-leaf sample', priority: 'low', why: 'Lock disease co-risk baseline' },
+    ],
+    water: [
+      { when: 'Sun 22:00', action: 'Clear lateral drain #3', priority: 'high', why: 'Field bund overflow in 28h on rainfall band' },
+      { when: 'Mon 05:00', action: 'Inspect S/SE bund integrity', priority: 'high', why: 'Weakest segment per topo scan' },
+      { when: 'Mon 14:00', action: 'Hold fertilizer application', priority: 'medium', why: 'N leaching risk · waterlogged soils' },
+      { when: 'Tue 09:00', action: 'Foliar zinc · 1 kg/ha', priority: 'low', why: 'Root-zone O₂ deficit mitigation' },
+    ],
+    drought: [
+      { when: 'Thu 04:00', action: 'Drip cycle · 90 min · 12mm', priority: 'high', why: 'Restore soil water balance · VPD-gated' },
+      { when: 'Thu 17:00', action: 'Mulch S-row · organic', priority: 'medium', why: 'Reduce ET₀ · conserve subsurface moisture' },
+      { when: 'Fri 06:00', action: 'Shift drip to alt-row pattern', priority: 'medium', why: 'Improve wetting front uniformity' },
+      { when: 'Sat 07:00', action: 'Leaf-water-potential check', priority: 'low', why: 'Validate crop-level recovery' },
+    ],
+  };
+  const rows = plans[scen.stress] || [];
+  return (
+    <div>
+      {rows.map((r, i) => {
+        const tone = r.priority === 'high' ? 'high' : r.priority === 'medium' ? 'mod' : 'low';
+        return (
+          <div key={i} style={{
+            display: 'grid', gridTemplateColumns: '88px 1fr auto', gap: 14, alignItems: 'flex-start',
+            padding: '12px 0', borderBottom: i < rows.length - 1 ? '1px solid var(--rule-soft)' : 'none',
+          }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>
+              {r.when}
+            </div>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: 13.5 }}>{r.action}</div>
+              <div style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: 3 }}>{r.why}</div>
+            </div>
+            <Pill className={tone}>{r.priority}</Pill>
+          </div>
+        );
+      })}
+      <div className="row" style={{ marginTop: 14, justifyContent: 'space-between' }}>
+        <span className="eyebrow">Auto-generated · review before applying</span>
+        <Button kind="outline" size="sm">Schedule all {I.arrowR}</Button>
+      </div>
+    </div>
+  );
+}
+
+// ——— Field map (stylized)
+function FieldMap({ scen }) {
+  const stressC = stressColor(scen.stress);
+  return (
+    <div className="field-map">
+      <div className="field-grid" />
+      {/* Overlay stress gradient */}
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: `radial-gradient(circle at 62% 56%, ${stressC}70, transparent 40%),
+                     radial-gradient(circle at 78% 38%, ${stressC}50, transparent 35%),
+                     radial-gradient(circle at 25% 70%, ${stressC}28, transparent 40%)`,
+      }} />
+      {/* Pin */}
+      <div style={{ position: 'absolute', top: '38%', left: '62%', transform: 'translate(-50%, -100%)' }}>
+        <div style={{
+          width: 22, height: 22, borderRadius: '50% 50% 50% 0',
+          background: stressC, transform: 'rotate(-45deg)',
+          boxShadow: '0 6px 16px -4px rgba(0,0,0,0.3)',
+          border: '2px solid white',
+        }} />
+      </div>
+      {/* Boundary outline */}
+      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} viewBox="0 0 100 56" preserveAspectRatio="none">
+        <path d="M 8 12 L 92 8 L 94 40 L 78 52 L 14 48 Z" fill="none" stroke="var(--ink)" strokeWidth="0.3" strokeDasharray="1 1" vectorEffect="non-scaling-stroke" opacity="0.35" />
+      </svg>
+      <div style={{ position: 'absolute', bottom: 12, left: 12, display: 'flex', gap: 6 }}>
+        <span className="pill mono">{scen.area}</span>
+        <span className="pill mono">{scen.location}</span>
+      </div>
+      <div style={{ position: 'absolute', top: 12, right: 12, display: 'flex', gap: 6 }}>
+        <span className="pill" style={{ background: stressC, color: 'white', border: 0 }}>
+          {stressIcon(scen.stress)} {stressLabel(scen.stress)} cluster
+        </span>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Analyze });
+
+</script>
+<script type="text/babel" data-name="alerts.jsx">
+/* global React, window */
+const { useState } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Drivers, ForecastChart, Segment,
+  riskColor, stressColor, stressIcon, stressLabel } = window;
+
+function Alerts({ tweaks, onOpenScenario }) {
+  const [filter, setFilter] = useState('open');
+  const [active, setActive] = useState(window.ALERTS[0]);
+  const filtered = window.ALERTS.filter(a => filter === 'all' ? true : a.status === filter);
+
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Alerts · lead-time stress inbox</Eyebrow>
+        <div className="row between" style={{ marginTop: 8 }}>
+          <h1>Alert inbox</h1>
+          <div className="row">
+            <Segment value={filter} onChange={setFilter} options={[
+              { value: 'open', label: `Open · ${window.ALERTS.filter(a => a.status === 'open').length}` },
+              { value: 'ack', label: 'Acknowledged' },
+              { value: 'all', label: 'All' },
+            ]} />
+            <Button kind="outline" size="sm">{I.filter} Filter</Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid" style={{ gridTemplateColumns: '1fr 1.3fr' }}>
+        {/* List */}
+        <Card style={{ padding: 0, overflow: 'hidden' }}>
+          <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--rule-soft)' }}>
+            <div className="eyebrow">{filtered.length} alert{filtered.length === 1 ? '' : 's'}</div>
+          </div>
+          <div>
+            {filtered.map(a => {
+              const selected = active?.id === a.id;
+              return (
+                <div key={a.id}
+                     onClick={() => setActive(a)}
+                     style={{
+                       padding: '14px 18px',
+                       cursor: 'pointer',
+                       background: selected ? 'var(--moss-tint)' : 'transparent',
+                       borderLeft: `3px solid ${selected ? stressColor(a.stress) : 'transparent'}`,
+                       borderBottom: '1px solid var(--rule-soft)',
+                       transition: 'background .12s var(--ease)',
+                     }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                    <span style={{ color: stressColor(a.stress), display: 'inline-flex' }}>{stressIcon(a.stress)}</span>
+                    <strong style={{ fontSize: 13.5 }}>{a.field}</strong>
+                    <Pill className={a.band === 'High' ? 'high' : 'mod'} style={{ marginLeft: 6 }}>{a.band}</Pill>
+                    <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)' }}>{a.time}</span>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--ink-2)', lineHeight: 1.5 }}>{a.msg}</div>
+                  <div style={{ marginTop: 8, display: 'flex', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>
+                    <span>p = {a.score.toFixed(2)}</span>
+                    <span>lead +{a.lead}h</span>
+                    {a.status === 'ack' && <span style={{ color: 'var(--moss)' }}>• acknowledged</span>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+
+        {/* Detail */}
+        {active && <AlertDetail alert={active} tweaks={tweaks} onOpenScenario={onOpenScenario} />}
+      </div>
+    </div>
+  );
+}
+
+function AlertDetail({ alert, tweaks, onOpenScenario }) {
+  const scen = alert.scenario ? window.SCENARIOS[alert.scenario] : null;
+
+  return (
+    <div className="col" style={{ gap: 'var(--gap)' }}>
+      <Card>
+        <CardHead
+          title={alert.field}
+          sub={`${stressLabel(alert.stress)} stress · lead time +${alert.lead}h · probability ${alert.score.toFixed(2)}`}
+          right={<div className="row">
+            {alert.status === 'open' ? (
+              <>
+                <Button kind="outline" size="sm">Snooze 4h</Button>
+                <Button kind="primary" size="sm">{I.check} Acknowledge</Button>
+              </>
+            ) : (
+              <Pill className="low">{I.check} Acknowledged</Pill>
+            )}
+          </div>}
+        />
+
+        <div style={{
+          padding: 14, borderRadius: 12,
+          background: `${stressColor(alert.stress)}12`,
+          marginBottom: 16,
+          borderLeft: `3px solid ${stressColor(alert.stress)}`,
+        }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 17, fontWeight: 500, lineHeight: 1.3 }}>
+            {scen?.headline || alert.msg}
+          </div>
+          {scen && (
+            <div style={{ fontSize: 13, color: 'var(--ink-2)', marginTop: 4 }}>{scen.advisory}</div>
+          )}
+        </div>
+
+        {scen && (
+          <>
+            <div className="eyebrow" style={{ marginBottom: 6 }}>48 h probability curve</div>
+            <ForecastChart
+              data={scen.forecast}
+              stress={scen.stress}
+              chartStyle={tweaks.chart}
+              height={160}
+            />
+          </>
+        )}
+      </Card>
+
+      {scen && (
+        <div className="grid grid-2">
+          <Card>
+            <CardHead title="Drivers" sub="Integrated-gradients · at crossing hour" />
+            <Drivers drivers={scen.drivers} variant={tweaks.drivers} limit={4} />
+          </Card>
+          <Card>
+            <CardHead title="Suggested mitigation" sub="Stage-aware" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {(scen.stress === 'heat' ? [
+                'Pre-irrigation 18mm · Mon 14:00',
+                'Foliar Si 2 kg/ha · Tue 06:00',
+                'Canopy T_c remeasure · Tue 18:00',
+              ] : scen.stress === 'water' ? [
+                'Clear lateral drain #3 · Sun 22:00',
+                'Inspect S/SE bund · Mon 05:00',
+                'Hold N-fertilizer 48h',
+              ] : [
+                'Drip cycle 12mm · Thu 04:00',
+                'Mulch S-row · Thu 17:00',
+                'LWP check · Sat 07:00',
+              ]).map((l, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13 }}>
+                  <div style={{ width: 6, height: 6, borderRadius: '50%', background: stressColor(scen.stress) }} />
+                  {l}
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop: 16 }}>
+              <Button kind="outline" size="sm" onClick={() => onOpenScenario(scen.id)}>
+                Open full analysis {I.arrowR}
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
+
+Object.assign(window, { Alerts });
+
+</script>
+<script type="text/babel" data-name="fields.jsx">
+/* global React, window */
+const { useState } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Spark, Segment,
+  riskColor, stressColor, stressIcon, stressLabel } = window;
+
+function FieldsPage({ onOpenField }) {
+  const [sort, setSort] = useState('risk');
+  const [view, setView] = useState('table');
+  const sorted = [...window.FIELDS].sort((a, b) => {
+    if (sort === 'risk') return b.risk - a.risk;
+    if (sort === 'trend') return b.trend - a.trend;
+    if (sort === 'area') return b.area - a.area;
+    return a.name.localeCompare(b.name);
+  });
+
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Fields · {window.FIELDS.length} active</Eyebrow>
+        <div className="row between" style={{ marginTop: 8 }}>
+          <h1>Fields</h1>
+          <div className="row">
+            <Segment value={view} onChange={setView} options={[
+              { value: 'table', label: 'Table' },
+              { value: 'cards', label: 'Cards' },
+            ]} />
+            <Button kind="outline" size="sm">{I.filter} Filter</Button>
+            <Button kind="primary" size="sm">{I.plus} Add field</Button>
+          </div>
+        </div>
+      </div>
+
+      {view === 'table' ? (
+        <Card style={{ padding: 0, overflow: 'hidden' }}>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: '1.5fr 1fr 1fr 1.2fr 1.5fr 1fr 120px',
+            padding: '14px 20px',
+            borderBottom: '1px solid var(--rule)',
+            background: 'var(--paper-dim)',
+          }}>
+            {['Field', 'Crop', 'Area', 'Stress', 'Risk score', 'Trend · 7d', ''].map((h, i) => (
+              <div key={i} className="eyebrow">{h}</div>
+            ))}
+          </div>
+          {sorted.map((f, i) => (
+            <div key={f.id} style={{
+              display: 'grid',
+              gridTemplateColumns: '1.5fr 1fr 1fr 1.2fr 1.5fr 1fr 120px',
+              padding: '14px 20px',
+              borderBottom: i < sorted.length - 1 ? '1px solid var(--rule-soft)' : 'none',
+              alignItems: 'center',
+              cursor: 'pointer',
+              transition: 'background .12s var(--ease)',
+            }}
+            onMouseEnter={e => e.currentTarget.style.background = 'var(--moss-tint)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+            onClick={() => onOpenField(f)}>
+              <div>
+                <strong style={{ fontSize: 13.5 }}>{f.name}</strong>
+                <div style={{ fontSize: 11, color: 'var(--ink-4)', fontFamily: 'var(--font-mono)' }}>id · {f.id}</div>
+              </div>
+              <div style={{ fontSize: 13 }}>{f.crop}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{f.area} ha</div>
+              <div>
+                {f.stress ? (
+                  <Pill tone={f.stress}>{stressIcon(f.stress)} {stressLabel(f.stress)}</Pill>
+                ) : (
+                  <span style={{ fontSize: 12, color: 'var(--ink-4)' }}>—</span>
+                )}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 500, color: riskColor(f.risk), minWidth: 32 }}>
+                  {f.risk}
+                </div>
+                <div style={{ flex: 1, maxWidth: 140, height: 5, background: 'var(--paper-dim)', borderRadius: 99 }}>
+                  <div style={{ width: `${f.risk}%`, height: '100%', background: riskColor(f.risk), borderRadius: 99 }} />
+                </div>
+              </div>
+              <div style={{
+                fontFamily: 'var(--font-mono)', fontSize: 12,
+                color: f.trend > 0 ? 'var(--heat)' : 'var(--moss)',
+              }}>
+                {f.trend > 0 ? '▲' : '▼'} {Math.abs(f.trend)}
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <Button kind="ghost" size="sm">Open {I.arrowR}</Button>
+              </div>
+            </div>
+          ))}
+        </Card>
+      ) : (
+        <div className="grid grid-3">
+          {sorted.map(f => (
+            <Card key={f.id} className="hover" onClick={() => onOpenField(f)} style={{ cursor: 'pointer' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
+                <div>
+                  <strong style={{ fontSize: 15 }}>{f.name}</strong>
+                  <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>{f.crop} · {f.area} ha</div>
+                </div>
+                {f.stress && <Pill tone={f.stress}>{stressIcon(f.stress)} {stressLabel(f.stress)}</Pill>}
+              </div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 52, fontWeight: 500, color: riskColor(f.risk), lineHeight: 1 }}>
+                {f.risk}
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-3)', marginTop: 4 }}>
+                FUSION SCORE · /100
+              </div>
+              <div style={{ marginTop: 14, height: 32 }}>
+                <Spark values={Array.from({ length: 14 }, (_, i) => f.risk - 8 + Math.sin(i * 0.5) * 4 + i * 0.6)}
+                       stroke={riskColor(f.risk)} fill />
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+Object.assign(window, { FieldsPage });
+
+</script>
+<script type="text/babel" data-name="history.jsx">
+/* global React, window */
+const { useState, useMemo } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Segment, Spark,
+  riskColor, riskBand, stressColor, stressIcon, stressLabel } = window;
+
+// ——————— Synthesized history timeline ———————
+const HISTORY_EVENTS = [
+  // Today
+  { id: 'h1', day: 'Today',     time: '09:12', kind: 'prediction', field: 'Khanna-3',    stress: 'heat',   score: 78, lead: 36, note: 'Heat stress forecast crosses 0.60 at +36h.' },
+  { id: 'h2', day: 'Today',     time: '07:45', kind: 'alert',      field: 'Kuttanad-12', stress: 'water',  score: 71, lead: 28, note: 'Waterlog alert dispatched to field manager.' },
+  { id: 'h3', day: 'Today',     time: '06:02', kind: 'data',       field: 'All fields',                                              note: 'Sentinel-2 tile ingested · 98.2% cloud-free.' },
+
+  // Yesterday
+  { id: 'h4', day: 'Yesterday', time: '22:14', kind: 'prediction', field: 'Parbhani-7',  stress: 'drought', score: 68, lead: 42, note: 'SPI-14 dropped to -1.6; drought onset flagged.' },
+  { id: 'h5', day: 'Yesterday', time: '18:30', kind: 'action',     field: 'Khanna-3',    stress: 'heat',   score: null, lead: null, note: 'Pre-irrigation cycle advanced 18h — acknowledged by S. Dhillon.', actor: 'Sarbjit Dhillon' },
+  { id: 'h6', day: 'Yesterday', time: '14:08', kind: 'alert',      field: 'Sangrur N-1',                    score: 41, lead: 18, note: 'Moderate heat window flagged — ack.', ackd: true },
+  { id: 'h7', day: 'Yesterday', time: '11:44', kind: 'prediction', field: 'Khanna-3',    stress: 'heat',   score: 64, lead: 40, note: 'Confidence 0.82 — multi-sensor agreement.' },
+  { id: 'h8', day: 'Yesterday', time: '06:01', kind: 'data',       field: 'All fields',                                              note: 'IMD gridded forecast refreshed · 12km.' },
+
+  // 2 days ago
+  { id: 'h9',  day: '2 days ago', time: '16:22', kind: 'outcome',   field: 'Alappuzha-4', stress: 'water',  score: 38, lead: 24, note: 'Predicted rainfall band confirmed · 62mm observed vs. 58mm forecast.', outcome: 'confirmed' },
+  { id: 'h10', day: '2 days ago', time: '09:00', kind: 'report',    field: 'All fields',                                           note: 'Weekly risk report generated.' },
+  { id: 'h11', day: '2 days ago', time: '07:30', kind: 'prediction', field: 'Alappuzha-4', stress: 'water', score: 38, lead: 24, note: 'Rainfall band approaching.' },
+
+  // 3 days ago
+  { id: 'h12', day: '3 days ago', time: '15:10', kind: 'outcome',    field: 'Khanna-3',    stress: 'heat',  score: 52, lead: 30, note: 'Forecast Tmax 34.8°C · observed 34.2°C. Within 0.6°C.', outcome: 'confirmed' },
+  { id: 'h13', day: '3 days ago', time: '10:12', kind: 'action',     field: 'Kuttanad-12', stress: 'water', score: null, lead: null, note: 'Lateral drain #3 cleared — field log updated.', actor: 'R. Menon' },
+  { id: 'h14', day: '3 days ago', time: '05:58', kind: 'prediction', field: 'Parbhani-7',  stress: 'drought', score: 44, lead: 48, note: 'Water balance turning negative.' },
+
+  // 4 days ago
+  { id: 'h15', day: '4 days ago', time: '19:40', kind: 'outcome',    field: 'Sangrur N-1', stress: null,    score: 22, lead: 12, note: 'No threshold crossing · low-risk call verified.', outcome: 'confirmed' },
+  { id: 'h16', day: '4 days ago', time: '08:14', kind: 'outcome',    field: 'Ludhiana-E',  stress: 'heat',  score: 36, lead: 20, note: 'Forecast rain miss · predicted 4mm, observed 0mm.', outcome: 'miss' },
+];
+
+// Calibration: 28d aggregated
+const CALIBRATION = [
+  { bucket: '<0.2',    predicted: 182, confirmed: 174, band: 'low' },
+  { bucket: '0.2–0.4', predicted: 96,  confirmed: 88,  band: 'low' },
+  { bucket: '0.4–0.6', predicted: 41,  confirmed: 33,  band: 'mod' },
+  { bucket: '0.6–0.8', predicted: 18,  confirmed: 15,  band: 'high' },
+  { bucket: '≥0.8',    predicted: 6,   confirmed: 6,   band: 'sev' },
+];
+
+function HistoryPage({ onOpenField }) {
+  const [filter, setFilter] = useState('all');
+  const [field, setField] = useState('all');
+
+  const fieldOptions = ['all', ...Array.from(new Set(HISTORY_EVENTS.map(e => e.field))).filter(f => f !== 'All fields')];
+
+  const filtered = useMemo(() => {
+    return HISTORY_EVENTS.filter(e => {
+      if (filter !== 'all' && e.kind !== filter) return false;
+      if (field !== 'all' && e.field !== field && e.field !== 'All fields') return false;
+      return true;
+    });
+  }, [filter, field]);
+
+  const grouped = useMemo(() => {
+    const m = new Map();
+    for (const e of filtered) {
+      if (!m.has(e.day)) m.set(e.day, []);
+      m.get(e.day).push(e);
+    }
+    return Array.from(m.entries());
+  }, [filtered]);
+
+  // Summary stats (last 28d — synthetic)
+  const total = HISTORY_EVENTS.length + 192;  // pretend we have more
+  const confirmed = HISTORY_EVENTS.filter(e => e.outcome === 'confirmed').length + 78;
+  const missed = HISTORY_EVENTS.filter(e => e.outcome === 'miss').length + 6;
+  const alerts = HISTORY_EVENTS.filter(e => e.kind === 'alert').length + 34;
+  const hitRate = confirmed / (confirmed + missed);
+
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Audit trail · last 28 days</Eyebrow>
+        <div className="row between" style={{ marginTop: 8 }}>
+          <h1>History</h1>
+          <div className="row">
+            <Button kind="outline" size="sm">{I.calendar} Jan 1 — Jan 28</Button>
+            <Button kind="outline" size="sm">{I.fileText} Export CSV</Button>
+          </div>
+        </div>
+        <div className="sub">Every prediction, alert, action, and outcome the system has produced — with ground-truth comparison where available.</div>
+      </div>
+
+      {/* Summary strip */}
+      <div className="grid grid-4" style={{ marginBottom: 24 }}>
+        <HistStat eyebrow="Events logged"       value={total}            note="28d" />
+        <HistStat eyebrow="Alerts dispatched"   value={alerts}           note="12 open · 22 ack"
+                  color="var(--heat)" />
+        <HistStat eyebrow="Outcomes confirmed"  value={confirmed}        note={`${missed} misses`}
+                  color="var(--moss)" />
+        <HistStat eyebrow="Calibration hit-rate"
+                  value={`${(hitRate * 100).toFixed(1)}%`}
+                  note="vs. ground truth"
+                  color={riskColor((1 - hitRate) * 100)} />
+      </div>
+
+      <div className="grid" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
+        {/* Timeline */}
+        <Card>
+          <CardHead
+            title="Event timeline"
+            sub={`${filtered.length} of ${HISTORY_EVENTS.length} events`}
+            right={
+              <div className="row" style={{ gap: 6 }}>
+                <Segment value={filter} onChange={setFilter} options={[
+                  { value: 'all',        label: 'All' },
+                  { value: 'prediction', label: 'Predictions' },
+                  { value: 'alert',      label: 'Alerts' },
+                  { value: 'action',     label: 'Actions' },
+                  { value: 'outcome',    label: 'Outcomes' },
+                ]} />
+              </div>
+            }
+          />
+
+          <div className="row" style={{ marginTop: 14, marginBottom: 6, gap: 6, flexWrap: 'wrap' }}>
+            {fieldOptions.map(f => (
+              <button key={f}
+                      className={`pill ${field === f ? 'moss' : ''}`}
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => setField(f)}>
+                {f === 'all' ? 'All fields' : f}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 18 }}>
+            {grouped.map(([day, events]) => (
+              <div key={day} style={{ marginBottom: 22 }}>
+                <div className="eyebrow" style={{ position: 'sticky', top: 0, background: 'var(--card)', padding: '6px 0', zIndex: 1 }}>{day}</div>
+                <div style={{ position: 'relative', paddingLeft: 20, marginTop: 10 }}>
+                  <div style={{
+                    position: 'absolute', left: 5, top: 8, bottom: 8,
+                    width: 1, background: 'var(--rule)',
+                  }} />
+                  {events.map(e => <TimelineRow key={e.id} e={e} onOpenField={onOpenField} />)}
+                </div>
+              </div>
+            ))}
+
+            {grouped.length === 0 && (
+              <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--ink-3)' }}>
+                No events match these filters.
+              </div>
+            )}
+          </div>
+        </Card>
+
+        {/* Right: calibration + stream */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <CalibrationCard />
+          <StreamCard />
+          <DataSourcesCard />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HistStat({ eyebrow, value, note, color }) {
+  return (
+    <Card>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <div style={{
+        fontFamily: 'var(--font-display)', fontSize: 38, fontWeight: 500,
+        color: color || 'var(--ink)', lineHeight: 1.05, marginTop: 6,
+      }}>{value}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)', marginTop: 4 }}>{note}</div>
+    </Card>
+  );
+}
+
+function TimelineRow({ e, onOpenField }) {
+  const kindMeta = {
+    prediction: { label: 'Prediction', icon: I.sparkle, color: 'var(--moss)' },
+    alert:      { label: 'Alert',      icon: I.bell,    color: 'var(--heat)' },
+    action:     { label: 'Action',     icon: I.check,   color: 'var(--moss-2)' },
+    outcome:    { label: 'Outcome',    icon: I.refresh, color: e.outcome === 'miss' ? 'var(--sev-mod)' : 'var(--moss)' },
+    data:       { label: 'Data',       icon: I.layers,  color: 'var(--ink-3)' },
+    report:     { label: 'Report',     icon: I.fileText, color: 'var(--ink-3)' },
+  };
+  const m = kindMeta[e.kind] || kindMeta.data;
+  return (
+    <div style={{ position: 'relative', padding: '10px 0 10px 18px', borderBottom: '1px solid var(--rule-soft)' }}>
+      <div style={{
+        position: 'absolute', left: -20, top: 14,
+        width: 11, height: 11, borderRadius: '50%',
+        background: 'var(--card)', border: `2px solid ${m.color}`,
+      }} />
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)', minWidth: 44 }}>{e.time}</span>
+        <span style={{
+          display: 'inline-flex', alignItems: 'center', gap: 5,
+          fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600,
+          textTransform: 'uppercase', letterSpacing: 0.5,
+          color: m.color,
+        }}>
+          <span style={{ display: 'inline-flex' }}>{m.icon}</span>
+          {m.label}
+        </span>
+        <strong style={{ fontSize: 13.5 }}>{e.field}</strong>
+        {e.stress && (
+          <Pill tone={e.stress}>{stressIcon(e.stress)} {stressLabel(e.stress)}</Pill>
+        )}
+        {e.score != null && (
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 11,
+            color: riskColor(e.score),
+            background: 'var(--paper-dim)', padding: '2px 8px', borderRadius: 99,
+          }}>risk {e.score}</span>
+        )}
+        {e.outcome === 'miss' && <Pill className="moss" tone="heat">miss</Pill>}
+        {e.outcome === 'confirmed' && <span style={{ fontSize: 11, color: 'var(--moss)', fontFamily: 'var(--font-mono)' }}>✓ confirmed</span>}
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.5, paddingLeft: 54 }}>
+        {e.note}
+        {e.actor && (
+          <span style={{ color: 'var(--ink-4)', marginLeft: 8, fontSize: 12 }}>— {e.actor}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CalibrationCard() {
+  const maxTotal = Math.max(...CALIBRATION.map(b => b.predicted));
+  return (
+    <Card>
+      <CardHead title="Calibration" sub="Predicted vs. confirmed · 28d" />
+      <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {CALIBRATION.map(b => {
+          const pct = b.confirmed / b.predicted;
+          const bandColor =
+            b.band === 'low' ? 'var(--sev-low)' :
+            b.band === 'mod' ? 'var(--sev-mod)' :
+            b.band === 'high' ? 'var(--sev-high)' : 'var(--sev-sev)';
+          return (
+            <div key={b.bucket}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>{b.bucket}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>
+                  <span style={{ color: 'var(--ink)' }}>{b.confirmed}</span>
+                  <span style={{ color: 'var(--ink-4)' }}>/{b.predicted}</span>
+                  <span style={{ color: 'var(--moss)', marginLeft: 6 }}>{(pct * 100).toFixed(0)}%</span>
+                </span>
+              </div>
+              <div style={{ position: 'relative', height: 8, background: 'var(--paper-dim)', borderRadius: 99, overflow: 'hidden' }}>
+                <div style={{
+                  position: 'absolute', inset: 0,
+                  width: `${(b.predicted / maxTotal) * 100}%`,
+                  background: `${bandColor}33`,
+                }} />
+                <div style={{
+                  position: 'absolute', inset: 0,
+                  width: `${(b.confirmed / maxTotal) * 100}%`,
+                  background: bandColor,
+                }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 16, padding: '10px 12px', background: 'var(--moss-tint)', borderRadius: 8, fontSize: 12, color: 'var(--ink-2)', lineHeight: 1.5 }}>
+        Brier score <strong style={{ fontFamily: 'var(--font-mono)' }}>0.084</strong> · reliability <strong style={{ fontFamily: 'var(--font-mono)' }}>0.92</strong>. Model is well-calibrated across risk bands.
+      </div>
+    </Card>
+  );
+}
+
+function StreamCard() {
+  const sources = [
+    { name: 'IMD forecast',       freq: '6h',   last: '2m ago',  status: 'live' },
+    { name: 'Sentinel-2 L2A',     freq: '5d',   last: '3h ago',  status: 'live' },
+    { name: 'SMAP soil moisture', freq: '3h',   last: '14m ago', status: 'live' },
+    { name: 'ERA5 reanalysis',    freq: 'daily', last: 'yest',   status: 'lag' },
+    { name: 'Station obs · 42',   freq: '1h',   last: '11m ago', status: 'live' },
+  ];
+  return (
+    <Card>
+      <CardHead title="Data streams" sub="Ingestion status" />
+      <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 2 }}>
+        {sources.map(s => (
+          <div key={s.name} style={{
+            display: 'grid', gridTemplateColumns: '10px 1fr auto auto',
+            gap: 10, alignItems: 'center', padding: '8px 0',
+            borderBottom: '1px solid var(--rule-soft)',
+          }}>
+            <div style={{
+              width: 8, height: 8, borderRadius: '50%',
+              background: s.status === 'live' ? 'var(--moss)' : 'var(--sev-mod)',
+              boxShadow: s.status === 'live' ? '0 0 0 3px color-mix(in oklab, var(--moss) 20%, transparent)' : 'none',
+            }} />
+            <div style={{ fontSize: 12.5 }}>{s.name}</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-4)' }}>Δ{s.freq}</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>{s.last}</div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function DataSourcesCard() {
+  return (
+    <Card className="tinted">
+      <Eyebrow>Regulatory</Eyebrow>
+      <div style={{ fontSize: 13, color: 'var(--ink-2)', marginTop: 8, lineHeight: 1.5 }}>
+        Audit trail is retained for <strong style={{ fontFamily: 'var(--font-mono)' }}>7 years</strong> per ICAR guidelines. All predictions, model versions, and ground-truth comparisons are immutable.
+      </div>
+      <Button kind="ghost" size="sm" style={{ marginTop: 12, padding: 0 }}>
+        Model versions · v4.2.1 → v4.3.0 {I.arrowR}
+      </Button>
+    </Card>
+  );
+}
+
+Object.assign(window, { HistoryPage });
+
+</script>
+<script type="text/babel" data-name="reports.jsx">
+/* global React, window */
+const { useState } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, Segment, Spark,
+  riskColor, stressColor, stressIcon, stressLabel } = window;
+
+const REPORTS = [
+  {
+    id: 'r1', kind: 'weekly',
+    title: 'Weekly risk summary',
+    period: 'Week 04 · Jan 22–28',
+    fields: 8, pages: 12,
+    generated: '2h ago', by: 'scheduled',
+    key: 'Heat risk dominant in Punjab belt; 2 alerts escalated; 1 miss on Ludhiana-E rainfall.',
+    status: 'ready',
+  },
+  {
+    id: 'r2', kind: 'field',
+    title: 'Khanna-3 · field deep-dive',
+    period: 'Season to date',
+    fields: 1, pages: 24,
+    generated: '1d ago', by: 'Sarbjit Dhillon',
+    key: 'BBCH 49 booting · heat stress event on Jan 26 flagged +36h. Pre-irrigation executed; canopy temp held.',
+    status: 'ready',
+  },
+  {
+    id: 'r3', kind: 'season',
+    title: 'Rabi 2024–25 · season review',
+    period: 'Nov 14 — Jan 28',
+    fields: 8, pages: 48,
+    generated: '3d ago', by: 'scheduled',
+    key: 'Hit-rate 93.2% across 342 predictions. 2 major heat events forecast correctly.',
+    status: 'ready',
+  },
+  {
+    id: 'r4', kind: 'custom',
+    title: 'Irrigation efficiency · Kerala',
+    period: 'Jan 1 — Jan 28',
+    fields: 3, pages: 8,
+    generated: '5d ago', by: 'R. Menon',
+    key: 'Water use down 18% vs. baseline; 4 drain-clearance events logged.',
+    status: 'ready',
+  },
+  {
+    id: 'r5', kind: 'compliance',
+    title: 'ICAR audit · model versions',
+    period: 'Q4 2024',
+    fields: 'All', pages: 6,
+    generated: '12d ago', by: 'scheduled',
+    key: 'Model v4.2.1 → v4.3.0 transition · Brier 0.092 → 0.084 · no drift flags.',
+    status: 'archived',
+  },
+  {
+    id: 'r6', kind: 'field',
+    title: 'Parbhani-7 · mid-season',
+    period: 'Oct 1 — Jan 28',
+    fields: 1, pages: 18,
+    generated: '1w ago', by: 'V. Patil',
+    key: 'Drought onset detected 42h early; SPI-14 at -1.6. Irrigation scheduled for Thu 04:00.',
+    status: 'ready',
+  },
+];
+
+const SCHEDULED = [
+  { name: 'Weekly risk summary', cadence: 'Every Mon 07:00', recipients: 'agronomy@coop.in', next: 'Mon 07:00' },
+  { name: 'Season review',       cadence: 'End of season',    recipients: '3 recipients',     next: 'Mar 31' },
+  { name: 'Compliance digest',   cadence: 'Quarterly',        recipients: 'ICAR officer',     next: 'Apr 01' },
+];
+
+function ReportsPage() {
+  const [kind, setKind] = useState('all');
+  const [openId, setOpenId] = useState(null);
+  const filtered = REPORTS.filter(r => kind === 'all' || r.kind === kind);
+  const featured = REPORTS[0];
+  const openReport = REPORTS.find(r => r.id === openId);
+
+  return (
+    <div className="page animate-in">
+      {openReport && window.ReportViewer && <window.ReportViewer report={openReport} onClose={() => setOpenId(null)} />}
+      <div className="page-head">
+        <Eyebrow>Reports · {REPORTS.length} available</Eyebrow>
+        <div className="row between" style={{ marginTop: 8 }}>
+          <h1>Reports</h1>
+          <div className="row">
+            <Button kind="outline" size="sm">{I.calendar} Schedule</Button>
+            <Button kind="primary" size="sm">{I.plus} New report</Button>
+          </div>
+        </div>
+        <div className="sub">Generated PDFs and dashboards — weekly summaries, field deep-dives, season reviews, and compliance exports.</div>
+      </div>
+
+      {/* Featured report */}
+      <FeaturedReport r={featured} onOpen={() => setOpenId(featured.id)} />
+
+      {/* Filters */}
+      <div className="row between" style={{ margin: '32px 0 16px' }}>
+        <Segment value={kind} onChange={setKind} options={[
+          { value: 'all',        label: 'All' },
+          { value: 'weekly',     label: 'Weekly' },
+          { value: 'field',      label: 'Field' },
+          { value: 'season',     label: 'Season' },
+          { value: 'custom',     label: 'Custom' },
+          { value: 'compliance', label: 'Compliance' },
+        ]} />
+        <div className="row" style={{ gap: 6, fontSize: 12, color: 'var(--ink-3)' }}>
+          <span>{filtered.length} reports</span>
+          <span style={{ color: 'var(--ink-4)' }}>·</span>
+          <Button kind="ghost" size="sm">{I.filter} Advanced</Button>
+        </div>
+      </div>
+
+      <div className="grid grid-3">
+        {filtered.map(r => <ReportCard key={r.id} r={r} onOpen={() => setOpenId(r.id)} />)}
+      </div>
+
+      {/* Scheduled + templates */}
+      <div className="grid" style={{ gridTemplateColumns: '1.4fr 1fr', marginTop: 32 }}>
+        <Card>
+          <CardHead title="Scheduled reports" sub={`${SCHEDULED.length} running`} right={<Button kind="ghost" size="sm">{I.plus} Add</Button>} />
+          <div style={{ marginTop: 14 }}>
+            {SCHEDULED.map((s, i) => (
+              <div key={s.name} style={{
+                display: 'grid', gridTemplateColumns: '1.4fr 1.2fr 1.2fr 100px',
+                gap: 14, alignItems: 'center',
+                padding: '14px 0',
+                borderBottom: i < SCHEDULED.length - 1 ? '1px solid var(--rule-soft)' : 'none',
+              }}>
+                <div>
+                  <strong style={{ fontSize: 13.5 }}>{s.name}</strong>
+                  <div style={{ fontSize: 11, color: 'var(--ink-4)', fontFamily: 'var(--font-mono)' }}>auto · PDF</div>
+                </div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-2)' }}>{s.cadence}</div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-2)' }}>{s.recipients}</div>
+                <div style={{ textAlign: 'right' }}>
+                  <Pill className="moss">Next · {s.next}</Pill>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card className="tinted">
+          <Eyebrow>Templates</Eyebrow>
+          <h3 style={{ marginTop: 6, fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 500 }}>Start from a template</h3>
+          <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {[
+              { label: 'Risk summary',   sub: '1-page exec overview' },
+              { label: 'Field deep-dive', sub: 'Full forecast + drivers' },
+              { label: 'Mitigation log',  sub: 'Actions + outcomes' },
+              { label: 'Compliance',      sub: 'Audit-ready export' },
+            ].map(t => (
+              <button key={t.label} className="card" style={{
+                padding: '10px 14px', cursor: 'pointer', textAlign: 'left',
+                background: 'var(--card)', border: '1px solid var(--rule-soft)',
+                display: 'flex', alignItems: 'center', gap: 12,
+              }}>
+                <div style={{ color: 'var(--moss)', display: 'inline-flex' }}>{I.fileText}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 13, fontWeight: 500 }}>{t.label}</div>
+                  <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>{t.sub}</div>
+                </div>
+                <div style={{ color: 'var(--ink-4)', display: 'inline-flex' }}>{I.arrowR}</div>
+              </button>
+            ))}
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+// ——— Featured report layout — the "current week at a glance" ———
+function FeaturedReport({ r, onOpen }) {
+  // Spark series: 7-day aggregated risk trend (synthetic)
+  const spark = [28, 32, 34, 41, 52, 48, 44];
+  return (
+    <Card style={{ padding: 0, overflow: 'hidden' }}>
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '1.2fr 1fr',
+        minHeight: 260,
+      }}>
+        {/* Left: meta + headline */}
+        <div style={{ padding: 28, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Pill tone="heat">Featured</Pill>
+            <Eyebrow>{r.period}</Eyebrow>
+          </div>
+          <h2 style={{
+            fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 500,
+            lineHeight: 1.1, marginTop: 14,
+          }}>{r.title}</h2>
+          <div style={{ fontSize: 14, color: 'var(--ink-2)', marginTop: 12, lineHeight: 1.5, maxWidth: 520 }}>
+            {r.key}
+          </div>
+          <div style={{ flex: 1 }} />
+          <div className="row" style={{ marginTop: 20, gap: 8 }}>
+            <Button kind="primary" size="sm" onClick={onOpen}>{I.fileText} Open report</Button>
+            <Button kind="outline" size="sm">{I.upload} Download PDF</Button>
+            <Button kind="ghost" size="sm">Share link</Button>
+          </div>
+        </div>
+
+        {/* Right: visual summary */}
+        <div style={{
+          padding: 28,
+          background: 'linear-gradient(135deg, var(--moss-tint) 0%, var(--paper-warm) 100%)',
+          borderLeft: '1px solid var(--rule-soft)',
+          display: 'flex', flexDirection: 'column', gap: 20,
+        }}>
+          {/* 7-day trend */}
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <Eyebrow>Portfolio risk · 7d</Eyebrow>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-3)' }}>
+                avg <strong style={{ color: 'var(--ink)' }}>39</strong>
+              </div>
+            </div>
+            <div style={{ height: 56, marginTop: 8 }}>
+              <Spark values={spark} stroke="var(--moss)" fill />
+            </div>
+          </div>
+
+          {/* Mini KPI grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+            <MiniKPI label="Predictions" value="48" note="+12% wow" />
+            <MiniKPI label="Alerts"      value="6"  note="3 open" color="var(--heat)" />
+            <MiniKPI label="Hit-rate"    value="93.2%" note="Brier 0.084" color="var(--moss)" />
+          </div>
+
+          {/* Field-risk heatmap strip */}
+          <div>
+            <Eyebrow>Field risk</Eyebrow>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 3, marginTop: 8 }}>
+              {window.FIELDS.map(f => (
+                <div key={f.id}
+                     title={`${f.name} · ${f.risk}`}
+                     style={{
+                       aspectRatio: '1',
+                       background: riskColor(f.risk),
+                       opacity: 0.25 + (f.risk / 100) * 0.75,
+                       borderRadius: 4,
+                     }} />
+              ))}
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-4)', marginTop: 6 }}>
+              <span>Khanna-3</span><span>Palakkad-S</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function MiniKPI({ label, value, note, color }) {
+  return (
+    <div>
+      <Eyebrow style={{ fontSize: 9 }}>{label}</Eyebrow>
+      <div style={{
+        fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 500,
+        color: color || 'var(--ink)', lineHeight: 1.1, marginTop: 2,
+      }}>{value}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-3)' }}>{note}</div>
+    </div>
+  );
+}
+
+function ReportCard({ r, onOpen }) {
+  const kindColor = {
+    weekly:     'var(--moss)',
+    field:      'var(--heat)',
+    season:     'var(--water)',
+    custom:     'var(--drought)',
+    compliance: 'var(--ink-3)',
+  }[r.kind] || 'var(--ink-3)';
+
+  const kindLabel = {
+    weekly: 'Weekly', field: 'Field', season: 'Season',
+    custom: 'Custom', compliance: 'Compliance',
+  }[r.kind] || r.kind;
+
+  return (
+    <Card className="hover" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column' }} onClick={onOpen}>
+      {/* PDF-like preview */}
+      <div style={{
+        aspectRatio: '4 / 3',
+        background: 'var(--paper-dim)',
+        borderRadius: 8,
+        border: '1px solid var(--rule-soft)',
+        padding: 14,
+        display: 'flex', flexDirection: 'column', gap: 6,
+        position: 'relative',
+      }}>
+        {/* fake doc lines */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+          <div style={{ width: 14, height: 14, borderRadius: 3, background: kindColor, opacity: 0.9 }} />
+          <div style={{ height: 6, flex: 1, background: 'var(--ink-4)', borderRadius: 2, opacity: 0.35 }} />
+          <div style={{ height: 6, width: 30, background: 'var(--ink-4)', borderRadius: 2, opacity: 0.2 }} />
+        </div>
+        <div style={{ height: 8, width: '70%', background: 'var(--ink)', borderRadius: 2, opacity: 0.8 }} />
+        <div style={{ height: 5, width: '90%', background: 'var(--ink-4)', borderRadius: 2, opacity: 0.3, marginTop: 2 }} />
+        <div style={{ height: 5, width: '82%', background: 'var(--ink-4)', borderRadius: 2, opacity: 0.3 }} />
+        <div style={{ height: 5, width: '65%', background: 'var(--ink-4)', borderRadius: 2, opacity: 0.3 }} />
+        {/* chart mock */}
+        <div style={{
+          marginTop: 'auto', height: '42%', display: 'flex', alignItems: 'flex-end', gap: 3,
+        }}>
+          {[0.3, 0.5, 0.4, 0.7, 0.9, 0.6, 0.8, 0.55, 0.4].map((v, i) => (
+            <div key={i} style={{
+              flex: 1, height: `${v * 100}%`,
+              background: i === 4 ? kindColor : 'var(--ink-4)',
+              opacity: i === 4 ? 0.9 : 0.25,
+              borderRadius: '2px 2px 0 0',
+            }} />
+          ))}
+        </div>
+        {/* corner badge */}
+        <div style={{
+          position: 'absolute', top: 10, right: 10,
+          fontFamily: 'var(--font-mono)', fontSize: 9,
+          color: 'var(--ink-4)',
+        }}>p.{r.pages}</div>
+      </div>
+
+      <div style={{ padding: '14px 0 0' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 5,
+            fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600,
+            textTransform: 'uppercase', letterSpacing: 0.5,
+            color: kindColor,
+          }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: kindColor }} />
+            {kindLabel}
+          </span>
+          {r.status === 'archived' && <Pill>Archived</Pill>}
+        </div>
+        <strong style={{ fontSize: 15, display: 'block', lineHeight: 1.3 }}>{r.title}</strong>
+        <div style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: 4, fontFamily: 'var(--font-mono)' }}>
+          {r.period} · {typeof r.fields === 'number' ? `${r.fields} field${r.fields > 1 ? 's' : ''}` : r.fields}
+        </div>
+        <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 10, lineHeight: 1.5 }}>
+          {r.key}
+        </div>
+      </div>
+
+      <div style={{
+        marginTop: 14, paddingTop: 12,
+        borderTop: '1px solid var(--rule-soft)',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      }}>
+        <div style={{ fontSize: 11, color: 'var(--ink-4)', fontFamily: 'var(--font-mono)' }}>
+          {r.generated} · {r.by}
+        </div>
+        <div className="row" style={{ gap: 4 }} onClick={e => e.stopPropagation()}>
+          <Button kind="ghost" size="sm" title="Download">{I.upload}</Button>
+          <Button kind="ghost" size="sm" title="Open" onClick={onOpen}>{I.arrowR}</Button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+Object.assign(window, { ReportsPage });
+
+</script>
+<script type="text/babel" data-name="report_viewer.jsx">
+/* global React, ReactDOM, window */
+const { useState, useEffect, useRef } = React;
+const { I, Pill, riskColor, stressColor, stressIcon, stressLabel } = window;
+
+/* =======================================================================
+   ReportViewer — ONE-PAGE landscape weekly risk summary
+   Editorial density, draw-on charts, count-up KPIs. ICAR-neutral tone.
+   ======================================================================= */
+
+function ReportViewer({ report, onClose }) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    const t = setTimeout(() => setReady(true), 40);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      clearTimeout(t);
+    };
+  }, [onClose]);
+
+  return ReactDOM.createPortal((
+    <>
+      <div className="drawer-backdrop" onClick={onClose} />
+      <div className="report-viewer report-viewer-op">
+        <div className="report-toolbar">
+          <div className="row" style={{ gap: 14, alignItems: 'center' }}>
+            <button className="btn btn-ghost btn-sm" onClick={onClose}>{I.close}</button>
+            <div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 500 }}>
+                {report?.title || 'Weekly Risk Summary'}
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-3)' }}>
+                CGA-WRS · {report?.period || 'Week 04 · 22–28 Jan 2025'} · v4.3.0
+              </div>
+            </div>
+          </div>
+          <div className="row" style={{ gap: 10, alignItems: 'center' }}>
+            <button className="btn btn-ghost btn-sm">{I.upload} PDF</button>
+            <button className="btn btn-ghost btn-sm">Share</button>
+            <button className="btn btn-primary btn-sm">Acknowledge &amp; sign</button>
+          </div>
+        </div>
+
+        <div className="report-stage op-stage">
+          <article className={`op-page ${ready ? 'ready' : ''}`}>
+            <OnePage />
+          </article>
+        </div>
+      </div>
+    </>
+  ), document.body);
+}
+
+/* =======================================================================
+   The single page
+   ======================================================================= */
+function OnePage() {
+  return (
+    <>
+      <MastheadRow />
+      <HeadlineRow />
+      <GridBody />
+      <FooterRow />
+    </>
+  );
+}
+
+/* ——— Masthead ——————————————————————————————————————————————— */
+function MastheadRow() {
+  return (
+    <header className="op-masthead">
+      <div className="op-mast-left">
+        <div className="op-logo" aria-hidden />
+        <div>
+          <div className="op-mast-brand">CropGuard AI · Weekly Risk Summary</div>
+          <div className="op-mast-sub">CGA-WRS-2025-W04 · Dhillon Agri Cooperative · ICAR-AGMET protocol</div>
+        </div>
+      </div>
+      <div className="op-mast-meta">
+        <span>WEEK 04</span>
+        <span>22 – 28 JAN 2025</span>
+        <span>RUN 7F4A-22BC</span>
+        <span>v4.3.0</span>
+      </div>
+    </header>
+  );
+}
+
+/* ——— Headline band (big) ———————————————————————————————————— */
+function HeadlineRow() {
+  return (
+    <div className="op-headline">
+      <div className="op-headline-left">
+        <div className="op-eyebrow">Executive summary · for reviewing agronomist</div>
+        <h1 className="op-hed">
+          Heat pressure in the <span style={{ color: 'var(--heat)' }}>Punjab belt</span>; drainage in <span style={{ color: 'var(--water)' }}>Kuttanad</span>; drought onset at <span style={{ color: 'var(--drought)' }}>Parbhani-7</span>.
+        </h1>
+        <p className="op-standfirst">
+          Forty-eight predictions, six escalations, mean lead-time thirty-one hours. Three mitigations executed within window; one pending. No model drift detected. <strong>Three decisions requested below.</strong>
+        </p>
+      </div>
+      <div className="op-kpi-strip">
+        <KpiCell label="Predictions" to={48} />
+        <KpiCell label="Alerts" to={6}  color="var(--heat)" sub="3 open · 3 ack" />
+        <KpiCell label="Hit-rate" to={93.2} suffix="%" color="var(--moss)" sub="Brier 0.084" />
+        <KpiCell label="Lead-time" to={31} suffix=" h" sub="mean to threshold" />
+        <KpiCell label="Peak risk" to={78} color="var(--sev-high)" sub="Khanna-3 · heat" />
+      </div>
+    </div>
+  );
+}
+
+function KpiCell({ label, to, suffix = '', sub, color }) {
+  const val = useCountUp(to, 900);
+  const display = Number.isInteger(to) ? val.toFixed(0) : val.toFixed(1);
+  return (
+    <div className="op-kpi">
+      <div className="op-kpi-label">{label}</div>
+      <div className="op-kpi-value" style={{ color: color || 'var(--ink)' }}>
+        {display}{suffix}
+      </div>
+      {sub && <div className="op-kpi-sub">{sub}</div>}
+    </div>
+  );
+}
+
+function useCountUp(target, ms = 900) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf, start;
+    const step = (t) => {
+      if (!start) start = t;
+      const p = Math.min(1, (t - start) / ms);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setV(target * eased);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    const id = setTimeout(() => { raf = requestAnimationFrame(step); }, 120);
+    return () => { clearTimeout(id); if (raf) cancelAnimationFrame(raf); };
+  }, [target, ms]);
+  return v;
+}
+
+/* ——— Main grid body ————————————————————————————————————————— */
+function GridBody() {
+  return (
+    <div className="op-grid">
+      <TrendPanel />
+      <StressPanel />
+      <DriverPanel />
+      <FieldsPanel />
+      <AlertsPanel />
+      <CalibrationPanel />
+    </div>
+  );
+}
+
+/* ——— Panel shell ————————————————————————————————————————————— */
+function Panel({ n, title, sub, children, className = '', right }) {
+  return (
+    <section className={`op-panel ${className}`}>
+      <header className="op-panel-head">
+        <div className="row" style={{ gap: 10, alignItems: 'baseline' }}>
+          <span className="op-panel-n">{n}</span>
+          <h3 className="op-panel-title">{title}</h3>
+        </div>
+        {right ? right : (sub && <span className="op-panel-sub">{sub}</span>)}
+      </header>
+      <div className="op-panel-body">{children}</div>
+    </section>
+  );
+}
+
+/* ——— 01 · Portfolio trend (dominant chart) —————————————————— */
+function TrendPanel() {
+  const series = [32, 34, 39, 45, 52, 48, 44];
+  const alerts = [0, 1, 0, 2, 2, 1, 0];
+  const prev   = [28, 29, 31, 33, 34, 31, 30];
+  const days   = ['Wed','Thu','Fri','Sat','Sun','Mon','Tue'];
+
+  return (
+    <Panel n="01" title="Portfolio risk trajectory" className="span-8" right={
+      <div className="op-legend">
+        <LegendDot color="var(--moss)" label="This week (avg 39)" />
+        <LegendDot color="var(--ink-4)" label="Prior week (30)" dashed />
+        <LegendDot color="var(--heat)" label="Alerts issued" bar />
+      </div>
+    }>
+      <TrendChart series={series} prev={prev} alerts={alerts} days={days} />
+      <div className="op-mini-row">
+        <MicroStat label="7-day mean" value="39" />
+        <MicroStat label="Peak" value="52" sub="Sun" color="var(--sev-mod)" />
+        <MicroStat label="Δ vs. prior wk" value="+30%" color="var(--heat)" />
+        <MicroStat label="Δ vs. 5-yr climatology" value="+0.9σ" />
+        <MicroStat label="Fields above threshold" value="3 / 8" />
+        <MicroStat label="Dispatch latency (p95)" value="42 s" color="var(--moss)" />
+      </div>
+    </Panel>
+  );
+}
+
+function TrendChart({ series, prev, alerts, days }) {
+  const W = 760, H = 190, P = { l: 32, r: 12, t: 16, b: 26 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const xs = i => P.l + (i / (series.length - 1)) * iw;
+  const ys = v => P.t + ih - (v / 100) * ih;
+  const path = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xs(i)} ${ys(v)}`).join(' ');
+  const areaPath = `${path(series)} L ${xs(series.length - 1)} ${ys(0)} L ${xs(0)} ${ys(0)} Z`;
+  const pathRef = useRef(null);
+  const [len, setLen] = useState(0);
+  useEffect(() => {
+    if (pathRef.current) setLen(pathRef.current.getTotalLength());
+  }, []);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block' }} className="op-chart">
+      <defs>
+        <linearGradient id="mossFill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="var(--moss)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--moss)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* gridlines */}
+      {[0, 25, 50, 75, 100].map(v => (
+        <g key={v}>
+          <line x1={P.l} x2={W - P.r} y1={ys(v)} y2={ys(v)} stroke="var(--rule-soft)" strokeDasharray={v === 0 ? '' : '2 3'} />
+          <text x={P.l - 6} y={ys(v) + 3} textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--ink-4)">{v}</text>
+        </g>
+      ))}
+      {/* severity band (moderate/high) */}
+      <rect x={P.l} y={ys(75)} width={iw} height={ys(50) - ys(75)} fill="var(--sev-mod)" opacity="0.05" />
+      <rect x={P.l} y={ys(100)} width={iw} height={ys(75) - ys(100)} fill="var(--sev-high)" opacity="0.05" />
+      {/* prior week */}
+      <path d={path(prev)} stroke="var(--ink-4)" strokeWidth="1.2" fill="none" strokeDasharray="4 4" opacity="0.7" className="op-path-prev" />
+      {/* area fill */}
+      <path d={areaPath} fill="url(#mossFill)" className="op-area" />
+      {/* main line with draw-on */}
+      <path ref={pathRef} d={path(series)} stroke="var(--moss)" strokeWidth="2.2" fill="none"
+            strokeDasharray={len} strokeDashoffset={len} className="op-path-main"
+            style={{ '--len': len }} />
+      {/* data points */}
+      {series.map((v, i) => (
+        <g key={i} className="op-dot" style={{ animationDelay: `${600 + i * 90}ms` }}>
+          <circle cx={xs(i)} cy={ys(v)} r="4" fill="var(--card)" stroke="var(--moss)" strokeWidth="1.8" />
+          <text x={xs(i)} y={ys(v) - 10} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9.5" fill="var(--ink-2)">{v}</text>
+        </g>
+      ))}
+      {/* alert bars */}
+      {alerts.map((a, i) => a > 0 && (
+        <g key={`a${i}`} className="op-alert-bar" style={{ animationDelay: `${900 + i * 80}ms` }}>
+          <line x1={xs(i)} x2={xs(i)} y1={H - P.b} y2={H - P.b - a * 7 - 4} stroke="var(--heat)" strokeWidth="2.5" />
+          <circle cx={xs(i)} cy={H - P.b - a * 7 - 6} r="2.4" fill="var(--heat)" />
+        </g>
+      ))}
+      {/* x labels */}
+      {days.map((d, i) => (
+        <text key={i} x={xs(i)} y={H - 8} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9.5" fill="var(--ink-3)">{d}</text>
+      ))}
+      {/* inline annotation */}
+      <g transform={`translate(${xs(4)} ${ys(52) - 24})`}>
+        <line x1="0" y1="0" x2="0" y2="14" stroke="var(--heat)" strokeWidth="1" />
+        <text x="0" y="-2" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9" fill="var(--heat)" fontWeight="600">HEAT RIDGE · Khanna-3 +36h</text>
+      </g>
+    </svg>
+  );
+}
+
+function LegendDot({ color, label, dashed, bar }) {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      {bar ? (
+        <span style={{ width: 10, height: 2, background: color }} />
+      ) : dashed ? (
+        <span style={{ width: 14, borderTop: `2px dashed ${color}` }} />
+      ) : (
+        <span style={{ width: 10, height: 2, background: color }} />
+      )}
+      {label}
+    </span>
+  );
+}
+
+function MicroStat({ label, value, sub, color }) {
+  return (
+    <div className="op-micro">
+      <div className="op-micro-label">{label}</div>
+      <div className="op-micro-value" style={{ color: color || 'var(--ink)' }}>{value}</div>
+      {sub && <div className="op-micro-sub">{sub}</div>}
+    </div>
+  );
+}
+
+/* ——— 02 · Stress composition —————————————————————————————— */
+function StressPanel() {
+  const segs = [
+    { k: 'heat',    pct: 54, label: 'Heat',    color: 'var(--heat)' },
+    { k: 'water',   pct: 22, label: 'Waterlog', color: 'var(--water)' },
+    { k: 'drought', pct: 19, label: 'Drought', color: 'var(--drought)' },
+    { k: 'other',   pct:  5, label: 'Other',   color: 'var(--ink-4)' },
+  ];
+  return (
+    <Panel n="02" title="Stress composition" className="span-4" sub="share of weekly risk">
+      <div className="op-stack-bar">
+        {segs.map((s, i) => (
+          <div key={s.k} className="op-stack-seg"
+               style={{ width: `${s.pct}%`, background: s.color, animationDelay: `${700 + i * 80}ms` }}>
+            {s.pct >= 12 && <span>{s.pct}%</span>}
+          </div>
+        ))}
+      </div>
+      <ul className="op-stack-legend">
+        {segs.map(s => (
+          <li key={s.k}>
+            <span className="op-dot-sq" style={{ background: s.color }} />
+            <span className="op-stack-name">{s.label}</span>
+            <span className="op-stack-pct">{s.pct}%</span>
+          </li>
+        ))}
+      </ul>
+      <p className="op-panel-note">
+        Heat dominates aggregate risk; <strong>the Kerala cluster concentrates 94% of the waterlog mass</strong>. Drought signal is emerging at Parbhani.
+      </p>
+    </Panel>
+  );
+}
+
+/* ——— 03 · Driver attribution ——————————————————————————————— */
+function DriverPanel() {
+  const drivers = [
+    { name: 'VPD · 3-day avg',        shap: +0.42, note: 'Khanna-3 · >2.9 kPa (3/7 days)' },
+    { name: 'Rain · 72h accumulation', shap: +0.48, note: 'Kuttanad-12 · 184 mm' },
+    { name: 'SPI-14',                  shap: -0.52, note: 'Parbhani-7 · deepening' },
+    { name: 'Tmax forecast',           shap: +0.31, note: 'Khanna-3 · +5.4°C vs. baseline' },
+    { name: 'Soil water balance',      shap: -0.22, note: 'Parbhani-7 · ETc > precip' },
+    { name: 'Drainage class (static)', shap: +0.22, note: 'Kuttanad-12 · poor' },
+  ];
+  const max = Math.max(...drivers.map(d => Math.abs(d.shap)));
+  return (
+    <Panel n="03" title="What moved risk" className="span-4" sub="Shapley, normalised">
+      <div className="op-drivers">
+        {drivers.map((d, i) => {
+          const w = (Math.abs(d.shap) / max) * 48;
+          const pos = d.shap > 0;
+          return (
+            <div key={i} className="op-driver-row">
+              <div className="op-driver-name">{d.name}</div>
+              <div className="op-driver-bar-wrap">
+                <span className="op-driver-axis" />
+                <span className={`op-driver-bar ${pos ? 'pos' : 'neg'}`}
+                      style={{
+                        [pos ? 'left' : 'right']: '50%',
+                        width: `${w}%`,
+                        animationDelay: `${500 + i * 70}ms`,
+                      }} />
+                <span className="op-driver-val" style={{ color: pos ? 'var(--heat)' : 'var(--moss)' }}>
+                  {pos ? '+' : ''}{(d.shap * 100).toFixed(0)}%
+                </span>
+              </div>
+              <div className="op-driver-note">{d.note}</div>
+            </div>
+          );
+        })}
+      </div>
+    </Panel>
+  );
+}
+
+/* ——— 04 · Fields (compact table) —————————————————————————— */
+function FieldsPanel() {
+  const rows = [...window.FIELDS].sort((a, b) => b.risk - a.risk).slice(0, 8);
+  const statusOf = (id) => {
+    if (id === 'f1') return { s: 'Mitigated', cls: 'done' };
+    if (id === 'f2') return { s: 'Mitigated', cls: 'done' };
+    if (id === 'f3') return { s: 'Scheduled Thu', cls: 'ack' };
+    if (id === 'f4') return { s: 'Acknowledged', cls: 'ack' };
+    if (id === 'f5') return { s: 'Monitoring', cls: 'ack' };
+    return { s: 'No action', cls: 'none' };
+  };
+  return (
+    <Panel n="04" title="Field-by-field" className="span-5" sub={`${rows.length} fields · ordered by risk`}>
+      <table className="op-table">
+        <thead>
+          <tr><th>Field</th><th>Crop</th><th style={{ textAlign: 'right' }}>Risk</th><th>Stress</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((f) => {
+            const st = statusOf(f.id);
+            return (
+              <tr key={f.id}>
+                <td>
+                  <strong>{f.name}</strong>
+                  <div className="op-table-sub">{f.area} ha</div>
+                </td>
+                <td className="op-table-mono">{f.crop}</td>
+                <td style={{ textAlign: 'right' }}>
+                  <div className="op-table-risk">
+                    <span style={{ color: riskColor(f.risk) }}>{f.risk}</span>
+                    <div className="op-risk-bar">
+                      <div style={{ width: `${f.risk}%`, background: riskColor(f.risk) }} />
+                    </div>
+                  </div>
+                </td>
+                <td>{f.stress
+                  ? <span className="op-stress-tag" style={{ color: stressColor(f.stress) }}>
+                      {stressIcon(f.stress)} {stressLabel(f.stress)}
+                    </span>
+                  : <span style={{ color: 'var(--ink-4)' }}>—</span>}
+                </td>
+                <td><span className={`status-dot ${st.cls}`} />{st.s}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </Panel>
+  );
+}
+
+/* ——— 05 · Alerts + decisions —————————————————————————————— */
+function AlertsPanel() {
+  const alerts = [
+    { id: 'A-17', field: 'Khanna-3',    stress: 'heat',    risk: 78, lead: 36, rec: 'Pre-irrigate Mon 14:00 (12 mm).', status: 'done',    act: 'Executed 18h early. Canopy T −1.4°C vs. forecast.' },
+    { id: 'A-18', field: 'Kuttanad-12', stress: 'water',   risk: 71, lead: 28, rec: 'Clear lateral drain #3 before 06:00.', status: 'done', act: 'Cleared 26 Jan 10:12. No bund overflow.' },
+    { id: 'A-19', field: 'Parbhani-7',  stress: 'drought', risk: 68, lead: 42, rec: 'Drip cycle Thu 04:00 (8 mm).', status: 'pending', act: 'Approval pending — action for reviewer.' },
+  ];
+  return (
+    <Panel n="05" title="Alerts · mitigations · decisions" className="span-7" sub="6 dispatched · 3 shown">
+      <div className="op-alerts">
+        {alerts.map((a, i) => (
+          <div key={a.id} className="op-alert" style={{ animationDelay: `${400 + i * 80}ms` }}>
+            <div className="op-alert-head" style={{ borderColor: stressColor(a.stress) }}>
+              <div>
+                <div className="op-alert-id">{a.id} · +{a.lead}h</div>
+                <div className="op-alert-field">{a.field}</div>
+              </div>
+              <div className="op-alert-risk" style={{ color: riskColor(a.risk) }}>{a.risk}</div>
+            </div>
+            <div className="op-alert-rec"><span className="op-alert-lbl">Recommend</span>{a.rec}</div>
+            <div className="op-alert-act"><span className="op-alert-lbl">Outcome</span>{a.act}
+              <span className={`op-outcome ${a.status}`}>{a.status === 'done' ? 'Mitigated' : 'Pending'}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="op-decisions">
+        <div className="op-dec-title">Decisions requested</div>
+        <ol>
+          <li>Approve the Thursday 04:00 drip cycle for Parbhani-7 (8 mm, 2h).</li>
+          <li>Acknowledge all 3 open alerts for the weekly audit trail.</li>
+          <li>Review one miss on Ludhiana-E rainfall (forecast 4 mm · obs 0 mm) — below retraining threshold.</li>
+        </ol>
+      </div>
+    </Panel>
+  );
+}
+
+/* ——— 06 · Calibration mini ———————————————————————————————— */
+function CalibrationPanel() {
+  const bins = [
+    { p: 0.1, o: 0.04, n: 182 },
+    { p: 0.3, o: 0.28, n:  96 },
+    { p: 0.5, o: 0.51, n:  41 },
+    { p: 0.7, o: 0.69, n:  18 },
+    { p: 0.9, o: 0.83, n:   6 },
+  ];
+  const W = 220, H = 140, P = 22;
+  const x = v => P + v * (W - P * 2);
+  const y = v => H - P - v * (H - P * 2);
+  return (
+    <Panel n="06" title="Model performance" className="span-5" sub="trailing 28 d">
+      <div className="op-cal-wrap">
+        <svg viewBox={`0 0 ${W} ${H}`} className="op-cal-svg">
+          {/* identity */}
+          <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} stroke="var(--ink-4)" strokeDasharray="3 3" />
+          {/* grid */}
+          {[0.25, 0.5, 0.75].map(t => (
+            <g key={t}>
+              <line x1={P} x2={W - P} y1={y(t)} y2={y(t)} stroke="var(--rule-soft)" />
+              <line x1={x(t)} x2={x(t)} y1={P} y2={H - P} stroke="var(--rule-soft)" />
+            </g>
+          ))}
+          {/* reliability line */}
+          <path d={bins.map((b, i) => `${i === 0 ? 'M' : 'L'} ${x(b.p)} ${y(b.o)}`).join(' ')}
+                stroke="var(--moss)" strokeWidth="2" fill="none" className="op-cal-line" />
+          {bins.map((b, i) => (
+            <circle key={i} cx={x(b.p)} cy={y(b.o)} r={Math.max(3, Math.sqrt(b.n) * 0.45)}
+                    fill="var(--moss)" opacity="0.85" />
+          ))}
+          <text x={W / 2} y={H - 4} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fill="var(--ink-3)">predicted</text>
+          <text x={8} y={H / 2} textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fill="var(--ink-3)" transform={`rotate(-90 8 ${H / 2})`}>observed</text>
+        </svg>
+
+        <div className="op-cal-metrics">
+          <MicroStat label="Brier" value="0.084" color="var(--moss)" sub="↓0.008 wow" />
+          <MicroStat label="Reliability" value="0.92" color="var(--moss)" sub="target ≥ 0.90" />
+          <MicroStat label="POD (≥0.6)" value="83%" />
+          <MicroStat label="FAR (≥0.6)" value="11%" color="var(--moss)" />
+          <MicroStat label="Drift" value="none" color="var(--moss)" sub="KS p=0.34" />
+          <MicroStat label="Data coverage" value="99.8%" sub="42 stations" />
+        </div>
+      </div>
+      <p className="op-panel-note">
+        Calibration is well within tolerance across all probability bands. <strong>No retraining recommended.</strong> Next automatic review Monday 07:00 IST.
+      </p>
+    </Panel>
+  );
+}
+
+/* ——— Footer row —————————————————————————————————————————— */
+function FooterRow() {
+  return (
+    <footer className="op-footer">
+      <div className="op-footer-col">
+        <div className="op-footer-label">Data sources</div>
+        <div className="op-footer-val">IMD 12 km · Sentinel-2 L2A · SMAP 9 km · ERA5 · 42 stations</div>
+      </div>
+      <div className="op-footer-col">
+        <div className="op-footer-label">Model</div>
+        <div className="op-footer-val">Fusion v4.3.0 · promoted 14 Jan 2025 · val. Brier 0.079</div>
+      </div>
+      <div className="op-footer-col">
+        <div className="op-footer-label">Distribution</div>
+        <div className="op-footer-val">agronomy@coop.in · 3 recipients · ICAR officer cc</div>
+      </div>
+      <div className="op-footer-col">
+        <div className="op-footer-label">Audit</div>
+        <div className="op-footer-val op-footer-mono">SHA-256 · 0x8c2f…a91b · 7-yr retention</div>
+      </div>
+      <div className="op-footer-sign">
+        <div className="op-sig-line" />
+        <div className="op-sig-label">Anjali K. · Agronomist, Tier 2</div>
+      </div>
+    </footer>
+  );
+}
+
+Object.assign(window, { ReportViewer });
+
+</script>
+
+<script type="text/babel" data-name="demo_page.jsx">
+/* global React, window */
+const { useState } = React;
+const { I, Card, CardHead, Button, Pill, Eyebrow, RiskDial, ForecastChart, Drivers,
+  stressColor, stressIcon, stressLabel, riskColor } = window;
+
+function DemoPage({ tweaks, onPick }) {
+  const scenarios = Object.values(window.SCENARIOS);
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <Eyebrow>Demo scenarios · end-to-end</Eyebrow>
+        <h1 style={{ marginTop: 6 }}>Three scripted scenarios</h1>
+        <div className="sub">Each scenario replays the full predictive pipeline — forecast, drivers, lead-time crossing, and mitigation — without a live model call.</div>
+      </div>
+
+      <div className="grid grid-3">
+        {scenarios.map((s) => (
+          <Card key={s.id} className="hover" style={{ cursor: 'pointer' }}
+                onClick={() => onPick(s.id)}>
+            <div style={{
+              aspectRatio: '16 / 9', borderRadius: 12, marginBottom: 16,
+              background: `linear-gradient(135deg, ${stressColor(s.stress)}22, ${stressColor(s.stress)}05)`,
+              position: 'relative', overflow: 'hidden',
+            }}>
+              <div className="field-grid" style={{ opacity: 0.5 }} />
+              <div style={{
+                position: 'absolute', inset: 0,
+                background: `radial-gradient(circle at 60% 45%, ${stressColor(s.stress)}55, transparent 45%)`,
+              }} />
+              <div style={{ position: 'absolute', top: 12, left: 12 }}>
+                <Pill tone={s.stress}>{stressIcon(s.stress)} {stressLabel(s.stress)}</Pill>
+              </div>
+              <div style={{ position: 'absolute', bottom: 12, right: 12 }} className="pill mono">
+                lead +{s.lead_hours}h
+              </div>
+            </div>
+            <Eyebrow>{s.location}</Eyebrow>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 500, marginTop: 6 }}>
+              {s.name}
+            </h3>
+            <div style={{ fontSize: 13, color: 'var(--ink-2)', marginTop: 8, lineHeight: 1.5 }}>
+              {s.headline}
+            </div>
+            <div className="divider-soft" style={{ margin: '14px 0' }} />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+              <Stat label="Current" value={s.current_score} color={riskColor(s.current_score)} />
+              <Stat label="Peak 48h" value={s.forecast_peak} color={riskColor(s.forecast_peak)} />
+              <Stat label="Conf." value={`${(s.confidence * 100).toFixed(0)}%`} />
+            </div>
+            <Button kind="outline" size="sm" style={{ marginTop: 16, width: '100%', justifyContent: 'center' }}>
+              {I.play} Run scenario
+            </Button>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Stat({ label, value, color }) {
+  return (
+    <div>
+      <div className="eyebrow" style={{ fontSize: 9 }}>{label}</div>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 500, color: color || 'var(--ink)' }}>{value}</div>
+    </div>
+  );
+}
+
+// ——— Chat drawer ———
+function ChatDrawer({ scen, onClose }) {
+  const [messages, setMessages] = useState([
+    { role: 'assistant', text: `Hi — I'm looking at ${scen.name}. Ask me anything about the forecast or drivers.` },
+  ]);
+  const [input, setInput] = useState('');
+
+  const send = (txt) => {
+    const t = (txt || input).trim();
+    if (!t) return;
+    setMessages(m => [...m, { role: 'user', text: t }]);
+    setInput('');
+    setTimeout(() => {
+      const top = scen.drivers[0];
+      const reply =
+        scen.stress === 'heat'
+          ? `The dominant driver is ${top.name} (${top.unit}) — 3-day VPD is trending above 2.9 kPa. The fusion model expects a threshold crossing at ~+${scen.lead_hours}h. I'd recommend the Mon 14:00 pre-irrigation window.`
+          : scen.stress === 'water'
+          ? `${top.name} (${top.unit}) is the primary lever. 72h rainfall is stacking onto an already poor-drainage profile. Clear lateral drain #3 before the Mon 06:00 front.`
+          : `SPI-14 has dropped to -1.6 and soil water balance is negative. Top drivers are ${top.name} and VPD. A Thu 04:00 drip cycle will restore the wetting front.`;
+      setMessages(m => [...m, { role: 'assistant', text: reply }]);
+    }, 700);
+  };
+
+  return (
+    <>
+      <div className="drawer-backdrop" onClick={onClose} />
+      <div className="drawer">
+        <div style={{ padding: 18, borderBottom: '1px solid var(--rule-soft)', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ color: stressColor(scen.stress), display: 'inline-flex' }}>{stressIcon(scen.stress)}</div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 500 }}>Ask about {scen.name}</div>
+            <div style={{ fontSize: 11, color: 'var(--ink-3)', fontFamily: 'var(--font-mono)' }}>Context · 48h forecast + drivers + env</div>
+          </div>
+          <button className="btn btn-ghost btn-sm" onClick={onClose}>{I.close}</button>
+        </div>
+
+        <div style={{ flex: 1, overflowY: 'auto', padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {messages.map((m, i) => (
+            <div key={i} style={{
+              alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
+              maxWidth: '82%',
+              padding: '10px 14px',
+              borderRadius: m.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+              background: m.role === 'user' ? 'var(--moss)' : 'var(--paper-dim)',
+              color: m.role === 'user' ? 'white' : 'var(--ink)',
+              fontSize: 13.5, lineHeight: 1.5,
+            }}>{m.text}</div>
+          ))}
+        </div>
+
+        <div style={{ padding: 14, borderTop: '1px solid var(--rule-soft)' }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
+            {window.CHAT_SUGGESTIONS.map(s => (
+              <button key={s} className="pill" style={{ cursor: 'pointer' }} onClick={() => send(s)}>{s}</button>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <input className="input" value={input} onChange={e => setInput(e.target.value)}
+                   placeholder="Ask about drivers, forecast, timing…"
+                   onKeyDown={e => e.key === 'Enter' && send()} />
+            <Button kind="primary" onClick={() => send()}>{I.arrowR}</Button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+Object.assign(window, { DemoPage, ChatDrawer });
+
+</script>
+<script type="text/babel" data-name="tweaks.jsx">
+/* global React, window */
+const { useState } = React;
+
+function TweaksPanel({ tweaks, setTweak, onClose }) {
+  const groups = [
+    { key: 'layout', label: 'Layout', options: [
+      { v: 'sidebar', l: 'Sidebar' }, { v: 'topnav', l: 'Top nav' }, { v: 'split', l: 'Rail' }
+    ]},
+    { key: 'theme', label: 'Theme', options: [
+      { v: 'moss', l: 'Moss' }, { v: 'olive', l: 'Olive' }, { v: 'clay', l: 'Clay' }, { v: 'ink', l: 'Ink' }
+    ]},
+    { key: 'density', label: 'Density', options: [
+      { v: 'compact', l: 'Compact' }, { v: 'normal', l: 'Normal' }, { v: 'spacious', l: 'Spacious' }
+    ]},
+    { key: 'risk', label: 'Risk visualization', options: [
+      { v: 'gauge', l: 'Gauge' }, { v: 'bar', l: 'Bar' }, { v: 'sparkline', l: 'Big-number' }, { v: 'radial', l: 'Radial' }
+    ]},
+    { key: 'chart', label: 'Forecast chart', options: [
+      { v: 'bars', l: 'Bars' }, { v: 'line', l: 'Line' }, { v: 'area', l: 'Area' }, { v: 'step', l: 'Step' }
+    ]},
+    { key: 'drivers', label: 'Driver panel', options: [
+      { v: 'bars', l: 'SHAP bars' }, { v: 'pills', l: 'Pills' }, { v: 'sentence', l: 'Prose' }
+    ]},
+  ];
+
+  return (
+    <div className="tweaks-panel">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div>
+          <h4>Tweaks</h4>
+          <div className="sub">Live variations for layout, charts, drivers, and theme</div>
+        </div>
+        <button className="btn btn-ghost btn-sm" onClick={onClose} style={{ padding: 4 }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M6 18L18 6" /></svg>
+        </button>
+      </div>
+
+      {groups.map(g => (
+        <div key={g.key} className="tw-row">
+          <div className="tw-label">{g.label}</div>
+          <div className="tw-opts">
+            {g.options.map(o => (
+              <button key={o.v}
+                      className={tweaks[g.key] === o.v ? 'on' : ''}
+                      onClick={() => setTweak(g.key, o.v)}>{o.l}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div style={{ paddingTop: 8, borderTop: '1px solid var(--rule-soft)', fontSize: 10.5, fontFamily: 'var(--font-mono)', color: 'var(--ink-4)' }}>
+        {Object.entries(tweaks).map(([k, v]) => `${k}:${v}`).join(' · ')}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { TweaksPanel });
+
+</script>
+<script type="text/babel" data-name="app.jsx">
+/* global React, ReactDOM, window */
+const { useState, useEffect } = React;
+const { Sidebar, TopNav, Dashboard, Analyze, Alerts, FieldsPage, DemoPage, ChatDrawer, TweaksPanel, HistoryPage, ReportsPage } = window;
+
+const DEFAULT_TWEAKS = /*EDITMODE-BEGIN*/{
+  "layout": "sidebar",
+  "theme": "moss",
+  "mode": "dark",
+  "density": "normal",
+  "risk": "gauge",
+  "chart": "bars",
+  "drivers": "bars"
+}/*EDITMODE-END*/;
+
+/* ============ Settings page ============ */
+function SettingsPage({ tweaks, setTweak }) {
+  const mode = tweaks.mode || 'light';
+  const isDark = mode === 'dark';
+
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <div className="eyebrow">Preferences</div>
+        <h1 style={{ marginTop: 6 }}>Settings</h1>
+        <div className="sub">Personal preferences for this account. Changes apply immediately and are saved to this device.</div>
+      </div>
+
+      <div className="settings-grid">
+        {/* Appearance */}
+        <section className="settings-section">
+          <header className="settings-section-head">
+            <div>
+              <h2 className="settings-section-title">Appearance</h2>
+              <p className="settings-section-sub">Control how CropGuard looks in this browser.</p>
+            </div>
+          </header>
+
+          <div className="settings-row">
+            <div className="settings-row-label">
+              <div className="settings-row-title">Dark mode</div>
+              <div className="settings-row-sub">Reduces glare in low-light field conditions. Charts and risk colours remain calibrated.</div>
+            </div>
+            <div className="settings-row-control">
+              <DarkModeToggle isDark={isDark} onChange={(v) => setTweak('mode', v ? 'dark' : 'light')} />
+            </div>
+          </div>
+
+          <div className="settings-row">
+            <div className="settings-row-label">
+              <div className="settings-row-title">Follow system</div>
+              <div className="settings-row-sub">Match your operating-system theme automatically.</div>
+            </div>
+            <div className="settings-row-control">
+              <button
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  setTweak('mode', prefersDark ? 'dark' : 'light');
+                }}
+              >
+                Sync now
+              </button>
+            </div>
+          </div>
+
+          <div className="settings-row">
+            <div className="settings-row-label">
+              <div className="settings-row-title">Accent palette</div>
+              <div className="settings-row-sub">Primary colour used across charts and actions.</div>
+            </div>
+            <div className="settings-row-control">
+              <div className="settings-swatches">
+                {[
+                  { id: 'moss',  label: 'Moss'  },
+                  { id: 'clay',  label: 'Clay'  },
+                  { id: 'ink',   label: 'Ink'   },
+                  { id: 'olive', label: 'Olive' },
+                ].map(t => (
+                  <button
+                    key={t.id}
+                    className={`settings-swatch ${tweaks.theme === t.id ? 'on' : ''}`}
+                    data-theme={t.id}
+                    data-mode={mode}
+                    onClick={() => setTweak('theme', t.id)}
+                    aria-label={t.label}
+                  >
+                    <span className="settings-swatch-dot" />
+                    <span className="settings-swatch-label">{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="settings-row">
+            <div className="settings-row-label">
+              <div className="settings-row-title">Density</div>
+              <div className="settings-row-sub">Compact density fits more fields per screen — useful for operations review.</div>
+            </div>
+            <div className="settings-row-control">
+              <div className="segment" role="tablist">
+                {['normal', 'compact'].map(d => (
+                  <button key={d}
+                          className={tweaks.density === d ? 'on' : ''}
+                          onClick={() => setTweak('density', d)}>
+                    {d[0].toUpperCase() + d.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Notifications (static, illustrative) */}
+        <section className="settings-section">
+          <header className="settings-section-head">
+            <div>
+              <h2 className="settings-section-title">Notifications</h2>
+              <p className="settings-section-sub">How CropGuard reaches you when risk escalates.</p>
+            </div>
+          </header>
+          <StaticRow title="High-risk alerts" sub="SMS + in-app · Tier 1 threshold (risk ≥ 60)" />
+          <StaticRow title="Weekly summary email" sub="Mondays 07:00 IST · audit-signed PDF" />
+          <StaticRow title="Model retraining notices" sub="Only when drift detected" off />
+        </section>
+
+        {/* Account */}
+        <section className="settings-section">
+          <header className="settings-section-head">
+            <div>
+              <h2 className="settings-section-title">Account</h2>
+              <p className="settings-section-sub">Dhillon Agri Cooperative · Tier 2 agronomist</p>
+            </div>
+          </header>
+          <StaticRow title="Anjali K." sub="anjali.k@coop.in · agronomist" />
+          <StaticRow title="Region" sub="Punjab + Kerala + Maharashtra clusters · 42 fields" />
+          <StaticRow title="ICAR-AGMET protocol" sub="v4.3 · audit retention 7 years" />
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function DarkModeToggle({ isDark, onChange }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={isDark}
+      className={`dm-toggle ${isDark ? 'on' : ''}`}
+      onClick={() => onChange(!isDark)}
+    >
+      <span className="dm-track">
+        <span className="dm-icon dm-sun" aria-hidden>
+          <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="10" cy="10" r="3.2" />
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" />
+          </svg>
+        </span>
+        <span className="dm-icon dm-moon" aria-hidden>
+          <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor">
+            <path d="M14.5 12.5a6 6 0 0 1-7-7 6 6 0 1 0 7 7z" />
+          </svg>
+        </span>
+        <span className="dm-thumb" />
+      </span>
+      <span className="dm-label">{isDark ? 'Dark' : 'Light'}</span>
+    </button>
+  );
+}
+
+function StaticRow({ title, sub, off }) {
+  return (
+    <div className="settings-row">
+      <div className="settings-row-label">
+        <div className="settings-row-title">{title}</div>
+        <div className="settings-row-sub">{sub}</div>
+      </div>
+      <div className="settings-row-control">
+        <span className={`status-pill ${off ? 'off' : 'on'}`}>{off ? 'Off' : 'On'}</span>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [route, setRoute] = useState(() => localStorage.getItem('cg_route') || 'dashboard');
+  const [scenarioId, setScenarioId] = useState(() => localStorage.getItem('cg_scen') || 'punjab_wheat');
+  const [tweaks, setTweaks] = useState(DEFAULT_TWEAKS);
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  useEffect(() => { localStorage.setItem('cg_route', route); }, [route]);
+  useEffect(() => { localStorage.setItem('cg_scen', scenarioId); }, [scenarioId]);
+
+  const setTweak = (k, v) => {
+    setTweaks(t => {
+      const next = { ...t, [k]: v };
+      window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*');
+      return next;
+    });
+  };
+  window.__setTweak = setTweak;
+
+  // Edit-mode protocol
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (!e.data || typeof e.data !== 'object') return;
+      if (e.data.type === '__activate_edit_mode') setTweaksOpen(true);
+      if (e.data.type === '__deactivate_edit_mode') setTweaksOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const openField = (f) => {
+    if (f.scenario) {
+      setScenarioId(f.scenario);
+      setRoute('analyze');
+    } else {
+      setRoute('analyze');
+    }
+  };
+
+  const openScenario = (id) => {
+    setScenarioId(id);
+    setRoute('analyze');
+  };
+
+  const alertCount = window.ALERTS.filter(a => a.status === 'open').length;
+
+  let page;
+  if (route === 'dashboard') page = <Dashboard tweaks={tweaks} onNav={setRoute} onOpenField={openField} />;
+  else if (route === 'analyze') page = <Analyze tweaks={tweaks} scenarioId={scenarioId} setScenarioId={setScenarioId} onOpenChat={() => setChatOpen(true)} />;
+  else if (route === 'fields') page = <FieldsPage onOpenField={openField} />;
+  else if (route === 'alerts') page = <Alerts tweaks={tweaks} onOpenScenario={openScenario} />;
+  else if (route === 'demo') page = <DemoPage tweaks={tweaks} onPick={openScenario} />;
+  else if (route === 'history') page = <HistoryPage onOpenField={openField} />;
+  else if (route === 'reports') page = <ReportsPage />;
+  else if (route === 'settings') page = <SettingsPage tweaks={tweaks} setTweak={setTweak} />;
+  else page = <PlaceholderPage title={route} />;
+
+  return (
+    <div className="app" data-layout={tweaks.layout} data-theme={tweaks.theme} data-mode={tweaks.mode || 'light'} data-density={tweaks.density}>
+      <Sidebar route={route} onNav={setRoute} alertCount={alertCount} />
+      <TopNav   route={route} onNav={setRoute} alertCount={alertCount} />
+      <div className="main-col">{page}</div>
+      {tweaksOpen && <TweaksPanel tweaks={tweaks} setTweak={setTweak} onClose={() => setTweaksOpen(false)} />}
+      {chatOpen && <ChatDrawer scen={window.SCENARIOS[scenarioId]} onClose={() => setChatOpen(false)} />}
+    </div>
+  );
+}
+
+function PlaceholderPage({ title }) {
+  return (
+    <div className="page animate-in">
+      <div className="page-head">
+        <div className="eyebrow">Section</div>
+        <h1 style={{ marginTop: 6, textTransform: 'capitalize' }}>{title}</h1>
+        <div className="sub">This section is part of the product scaffolding. The three main flows — Dashboard, Analyze, and Alerts — are fully designed.</div>
+      </div>
+      <div className="card"><div className="img-ph" style={{ aspectRatio: '2 / 1' }}>{title} · placeholder</div></div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>

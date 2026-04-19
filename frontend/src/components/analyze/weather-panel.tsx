@@ -46,10 +46,10 @@ export function WeatherPanel({ weather }: WeatherPanelProps) {
   ];
 
   const risks = [
-    { label: "Heat Risk", value: weather.heat_risk, icon: Flame, color: "bg-red-500" },
-    { label: "Drought Risk", value: weather.drought_risk, icon: CloudSun, color: "bg-orange-500" },
-    { label: "Waterlogging", value: weather.waterlogging_risk, icon: Waves, color: "bg-blue-500" },
-    { label: "Humidity Pressure", value: weather.humidity_risk, icon: Drop, color: "bg-purple-500" },
+    { label: "Heat Risk", value: weather.heat_risk, icon: Flame, color: "bg-heat" },
+    { label: "Drought Risk", value: weather.drought_risk, icon: CloudSun, color: "bg-drought" },
+    { label: "Waterlogging", value: weather.waterlogging_risk, icon: Waves, color: "bg-water" },
+    { label: "Humidity Pressure", value: weather.humidity_risk, icon: Drop, color: "bg-moss" },
   ];
 
   return (
@@ -61,12 +61,12 @@ export function WeatherPanel({ weather }: WeatherPanelProps) {
             <Card key={c.label}>
               <CardContent className="pt-5 pb-5">
                 <div className="flex items-center gap-2 mb-2.5">
-                  <Icon size={16} className="text-primary" weight="duotone" />
-                  <span className="text-label-upper text-muted-foreground/50">{c.label}</span>
+                  <Icon size={16} className="text-moss" weight="duotone" />
+                  <span className="text-label-upper text-ink-4">{c.label}</span>
                 </div>
-                <p className="text-display text-2xl text-foreground">{c.value}</p>
+                <p className="text-display text-2xl text-ink">{c.value}</p>
                 {c.sub && (
-                  <p className="text-xs text-muted-foreground/50 mt-1">{c.sub}</p>
+                  <p className="text-xs text-ink-4 mt-1">{c.sub}</p>
                 )}
               </CardContent>
             </Card>
@@ -85,12 +85,12 @@ export function WeatherPanel({ weather }: WeatherPanelProps) {
               <div key={r.label} className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-2.5">
-                    <Icon size={16} className="text-muted-foreground/60" weight="duotone" />
+                    <Icon size={16} className="text-ink-3" weight="duotone" />
                     <span className="font-medium">{r.label}</span>
                   </div>
                   <span className="text-display text-sm tabular-nums">{r.value.toFixed(0)}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-surface-container overflow-hidden">
+                <div className="h-2 rounded-full bg-paper-dim overflow-hidden">
                   <div
                     className={`h-full rounded-full ${r.color} transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]`}
                     style={{ width: `${r.value}%` }}

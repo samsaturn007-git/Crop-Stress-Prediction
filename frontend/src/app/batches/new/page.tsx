@@ -123,7 +123,7 @@ export default function NewBatchPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
         <h1 className="text-headline text-2xl">New Batch</h1>
-        <p className="text-sm text-muted-foreground">Drop dozens or hundreds of geotagged drone images to process as one mission.</p>
+        <p className="text-sm text-ink-3">Drop dozens or hundreds of geotagged drone images to process as one mission.</p>
       </div>
 
       <Card>
@@ -133,18 +133,18 @@ export default function NewBatchPage() {
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm text-muted-foreground">Name</label>
+              <label className="text-sm text-ink-3">Name</label>
               <input
-                className="w-full mt-1 rounded-xl bg-muted/50 px-3 py-2 text-sm"
+                className="w-full mt-1 rounded-lg bg-card border border-rule px-3 py-2 text-sm text-ink"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Tomato field — 2026-04-18 drone run"
               />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground">Crop (applied to all images)</label>
+              <label className="text-sm text-ink-3">Crop (applied to all images)</label>
               <input
-                className="w-full mt-1 rounded-xl bg-muted/50 px-3 py-2 text-sm"
+                className="w-full mt-1 rounded-lg bg-card border border-rule px-3 py-2 text-sm text-ink"
                 value={cropName}
                 onChange={(e) => setCropName(e.target.value)}
                 placeholder="Tomato"
@@ -157,7 +157,7 @@ export default function NewBatchPage() {
       <Card>
         <CardContent className="pt-6">
           <div
-            className="rounded-2xl border-2 border-dashed border-primary/30 p-10 text-center cursor-pointer hover:bg-primary/5 transition"
+            className="rounded-2xl border-2 border-dashed border-moss/30 p-10 text-center cursor-pointer hover:bg-moss/5 transition"
             onClick={() => inputRef.current?.click()}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
@@ -165,9 +165,9 @@ export default function NewBatchPage() {
               addFiles(e.dataTransfer.files);
             }}
           >
-            <CloudArrowUp size={40} className="mx-auto text-primary/60" />
+            <CloudArrowUp size={40} className="mx-auto text-moss" />
             <p className="mt-3 text-sm font-medium">Drop images here or click to select</p>
-            <p className="text-xs text-muted-foreground mt-1">JPEG/PNG, geotagged preferred. Up to hundreds at a time.</p>
+            <p className="text-xs text-ink-3 mt-1">JPEG/PNG, geotagged preferred. Up to hundreds at a time.</p>
             <input
               ref={inputRef}
               type="file"
@@ -181,17 +181,30 @@ export default function NewBatchPage() {
           {items.length > 0 && (
             <div className="mt-5 space-y-2 max-h-72 overflow-y-auto">
               {items.map((it, i) => (
-                <div key={i} className="flex items-center justify-between rounded-lg bg-muted/30 px-3 py-2 text-sm">
+                <div key={i} className="flex items-center justify-between rounded-lg bg-paper-dim px-3 py-2 text-sm">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="truncate">{it.file.name}</span>
-                    <span className="text-xs text-muted-foreground flex-shrink-0">{(it.file.size / 1024).toFixed(0)} KB</span>
+                    <span className="truncate text-ink">{it.file.name}</span>
+                    <span className="text-xs text-ink-3 flex-shrink-0" style={{ fontFamily: "var(--font-mono)" }}>
+                      {(it.file.size / 1024).toFixed(0)} KB
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-xs uppercase ${it.status === "done" ? "text-emerald-600" : it.status === "failed" ? "text-red-600" : "text-muted-foreground"}`}>
+                    <span
+                      className="text-[10px] uppercase font-semibold tracking-wider"
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        color:
+                          it.status === "done"
+                            ? "var(--moss)"
+                            : it.status === "failed"
+                            ? "var(--heat)"
+                            : "var(--ink-3)",
+                      }}
+                    >
                       {it.status}
                     </span>
                     {!isRunning && (
-                      <button onClick={() => remove(i)} className="text-muted-foreground hover:text-foreground">
+                      <button onClick={() => remove(i)} className="text-ink-3 hover:text-ink">
                         <X size={14} />
                       </button>
                     )}
@@ -203,7 +216,7 @@ export default function NewBatchPage() {
 
           {items.length > 0 && (
             <div className="mt-5 flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-ink-3">
                 {items.length} files — {doneCount} uploaded, {failCount} failed
               </p>
               <Button onClick={run} disabled={isRunning || items.length === 0} className="gap-2">
