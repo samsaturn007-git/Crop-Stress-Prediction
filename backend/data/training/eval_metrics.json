@@ -1,0 +1,133 @@
+{
+  "lead_hours": 48,
+  "results": {
+    "BiLSTM+Attention": {
+      "heat": {
+        "precision": 0.7042,
+        "recall": 0.9536,
+        "f1": 0.8102,
+        "roc_auc": 0.9875,
+        "pr_auc": 0.9221,
+        "brier": 0.0375,
+        "lead_time_accuracy": 0.9536,
+        "positive_rate": 0.1149
+      },
+      "water": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": NaN,
+        "pr_auc": 0.0,
+        "brier": 0.0004,
+        "lead_time_accuracy": NaN,
+        "positive_rate": 0.0
+      },
+      "waterlog": {
+        "precision": 0.4013,
+        "recall": 0.9055,
+        "f1": 0.5561,
+        "roc_auc": 0.9788,
+        "pr_auc": 0.8369,
+        "brier": 0.0435,
+        "lead_time_accuracy": 0.9055,
+        "positive_rate": 0.0397
+      }
+    },
+    "Persistence": {
+      "heat": {
+        "precision": 0.831,
+        "recall": 0.9015,
+        "f1": 0.8648,
+        "roc_auc": 0.9368,
+        "pr_auc": 0.7636,
+        "brier": 0.0324,
+        "lead_time_accuracy": 0.9015,
+        "positive_rate": 0.1149
+      },
+      "water": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": NaN,
+        "pr_auc": 0.0,
+        "brier": 0.0,
+        "lead_time_accuracy": NaN,
+        "positive_rate": 0.0
+      },
+      "waterlog": {
+        "precision": 0.5365,
+        "recall": 0.6345,
+        "f1": 0.5814,
+        "roc_auc": 0.7564,
+        "pr_auc": 0.4441,
+        "brier": 0.0362,
+        "lead_time_accuracy": 0.6345,
+        "positive_rate": 0.0397
+      }
+    },
+    "GradientBoosting": {
+      "heat": {
+        "precision": 0.8888,
+        "recall": 0.824,
+        "f1": 0.8551,
+        "roc_auc": 0.9903,
+        "pr_auc": 0.9105,
+        "brier": 0.0267,
+        "lead_time_accuracy": 0.824,
+        "positive_rate": 0.1149
+      },
+      "water": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": NaN,
+        "pr_auc": 0.0,
+        "brier": 0.0,
+        "lead_time_accuracy": NaN,
+        "positive_rate": 0.0
+      },
+      "waterlog": {
+        "precision": 0.8879,
+        "recall": 0.573,
+        "f1": 0.6965,
+        "roc_auc": 0.9787,
+        "pr_auc": 0.8031,
+        "brier": 0.0158,
+        "lead_time_accuracy": 0.573,
+        "positive_rate": 0.0397
+      }
+    },
+    "RandomForest": {
+      "heat": {
+        "precision": 0.8782,
+        "recall": 0.4578,
+        "f1": 0.6019,
+        "roc_auc": 0.9582,
+        "pr_auc": 0.8379,
+        "brier": 0.0447,
+        "lead_time_accuracy": 0.4578,
+        "positive_rate": 0.1149
+      },
+      "water": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": NaN,
+        "pr_auc": 0.0,
+        "brier": 0.0,
+        "lead_time_accuracy": NaN,
+        "positive_rate": 0.0
+      },
+      "waterlog": {
+        "precision": 0.8781,
+        "recall": 0.5895,
+        "f1": 0.7054,
+        "roc_auc": 0.9761,
+        "pr_auc": 0.8099,
+        "brier": 0.0154,
+        "lead_time_accuracy": 0.5895,
+        "positive_rate": 0.0397
+      }
+    }
+  }
+}

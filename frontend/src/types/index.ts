@@ -72,6 +72,22 @@ export interface ContributingFactor {
   description: string;
 }
 
+export interface FeatureAttribution {
+  feature: string;
+  contribution: number;
+}
+
+export interface StressForecast {
+  lead_hours: number;
+  heat_prob: number;
+  water_prob: number;
+  waterlog_prob: number;
+  top_drivers: FeatureAttribution[];
+  confidence: number;
+  generated_at: string;
+  model_version: string;
+}
+
 export interface AnalysisResult {
   id: string;
   created_at: string;
@@ -95,6 +111,7 @@ export interface AnalysisResult {
   field_id?: string | null;
   crop_cycle_id?: string | null;
   growth_stage_bbch?: number | null;
+  stress_forecast?: StressForecast | null;
 }
 
 export interface HistorySummary {

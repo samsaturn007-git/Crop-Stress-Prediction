@@ -6,10 +6,12 @@ Uses Supabase REST API (PostgREST) via httpx.
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from datetime import datetime, timezone
+from typing import Any, Optional
 
 from database import get_client, _rest_url
 from models.schemas import AnalysisResult, HistorySummary
+from services.stress_forecast_service import StressForecast
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +87,13 @@ class HistoryService:
                 json=row,
                 headers={"Prefer": "resolution=merge-duplicates,return=representation"},
             )
+            if resp.status_code >= 400:
+                logger.error(
+                    "Supabase insert failed for analysis %s: status=%s body=%s",
+                    analysis.id,
+                    resp.status_code,
+                    resp.text,
+                )
             resp.raise_for_status()
             logger.info("Saved analysis %s to Supabase.", analysis.id)
         except Exception as exc:
@@ -221,6 +230,85 @@ class HistoryService:
         except Exception as exc:
             logger.error("Failed to get analysis %s: %s", analysis_id, exc)
             return None
+
+    async def save_stress_forecast(
+        self,
+        lat: float,
+        lon: float,
+        forecast: StressForecast,
+    ) -> None:
+        """Persist a stress forecast to Supabase for later backtesting."""
+        try:
+            row = {
+                "latitude": lat,
+                "longitude": lon,
+                "lead_hours": forecast.lead_hours,
+                "heat_prob": forecast.heat_prob,
+                "water_prob": forecast.water_prob,
+                "waterlog_prob": forecast.waterlog_prob,
+                "confidence": forecast.confidence,
+                "top_drivers": [d.model_dump() for d in forecast.top_drivers],
+                "model_version": forecast.model_version,
+                "generated_at": forecast.generated_at.isoformat(),
+            }
+            client = get_client()
+            resp = await client.post(
+                _rest_url("stress_forecasts"),
+                json=row,
+                headers={"Prefer": "return=minimal"},
+            )
+            if resp.status_code >= 400:
+                logger.warning(
+                    "stress_forecasts insert failed: status=%s body=%s",
+                    resp.status_code,
+                    resp.text[:200],
+                )
+        except Exception as exc:
+            logger.warning("save_stress_forecast error: %s", exc)
+
+    async def list_tracked_locations(
+        self,
+        since_days: int = 14,
+        limit: int = 200,
+    ) -> list[dict[str, Any]]:
+        """Return distinct (lat, lon) pairs seen in recent analyses.
+
+        Used by the forecast poller to know which locations to re-score.
+        Rounded to 3 decimal places (~100m) to merge near-duplicates.
+        """
+        try:
+            client = get_client()
+            resp = await client.get(
+                _rest_url("analyses"),
+                params={
+                    "select": "latitude,longitude,user_id,field_id",
+                    "order": "created_at.desc",
+                    "limit": str(limit),
+                },
+            )
+            if resp.status_code != 200:
+                return []
+            seen: set[tuple[float, float]] = set()
+            out: list[dict[str, Any]] = []
+            for row in resp.json():
+                lat = row.get("latitude")
+                lon = row.get("longitude")
+                if lat is None or lon is None:
+                    continue
+                key = (round(float(lat), 3), round(float(lon), 3))
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append({
+                    "lat": float(lat),
+                    "lon": float(lon),
+                    "user_id": row.get("user_id"),
+                    "field_id": row.get("field_id"),
+                })
+            return out
+        except Exception as exc:
+            logger.warning("list_tracked_locations failed: %s", exc)
+            return []
 
     async def delete(self, analysis_id: str, user_id: Optional[str] = None) -> bool:
         """Delete an analysis by ID. Returns True if a row was deleted."""

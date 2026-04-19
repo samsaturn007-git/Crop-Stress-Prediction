@@ -1,5 +1,23 @@
-from pydantic import BaseModel
+from datetime import datetime
+from pydantic import BaseModel, Field
 from typing import Optional
+
+
+class FeatureAttribution(BaseModel):
+    feature: str
+    contribution: float = Field(description="Signed contribution in scaled feature space.")
+
+
+class StressForecast(BaseModel):
+    """Phase 2 payload — calibrated abiotic-stress probabilities + XAI drivers."""
+    lead_hours: int
+    heat_prob: float = Field(ge=0.0, le=1.0)
+    water_prob: float = Field(ge=0.0, le=1.0)
+    waterlog_prob: float = Field(ge=0.0, le=1.0)
+    top_drivers: list[FeatureAttribution] = Field(default_factory=list)
+    confidence: float = Field(ge=0.0, le=1.0)
+    generated_at: datetime
+    model_version: str = "bilstm-attn-v1"
 
 
 class Prediction(BaseModel):
@@ -118,6 +136,7 @@ class AnalysisResult(BaseModel):
     field_id: Optional[str] = None
     crop_cycle_id: Optional[str] = None
     growth_stage_bbch: Optional[int] = None
+    stress_forecast: Optional[StressForecast] = None
 
 
 class HistorySummary(BaseModel):

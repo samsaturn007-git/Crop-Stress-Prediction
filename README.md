@@ -1,22 +1,21 @@
 # CropGuard AI
 
-**Crop Stress Prediction and Analysis using Pretrained AI Models, Weather Data, and Soil Intelligence**
+**Predictive Framework for Crop Stress Forecasting using Time-Series Weather, Soil Intelligence, and Pretrained Vision Models**
 
-CropGuard AI is an AI-powered crop stress analysis platform that uses a pretrained plant disease classification model together with live weather and soil data to estimate crop stress risk, explain likely causes, and provide actionable recommendations through a polished web dashboard.
+CropGuard AI is a **predictive**, not reactive, crop-stress platform. It forecasts the probability of abiotic stress — heat, water (drought), and waterlogging — over a 24–48h lead-time window so growers can act *before* visible damage, and augments that forecast with an image-based disease classifier for visual confirmation when a leaf is sampled.
 
 ---
 
 ## Features
 
-- **Image-Based Disease Detection** — Upload a leaf/crop image for instant classification using a pretrained MobileNetV2 model (38 disease classes, 14 crop species)
-- **Live Weather Integration** — Real-time conditions and 7-day forecasts from Open-Meteo (free, no API key needed)
-- **Soil Intelligence** — Location-based soil properties from SoilGrids v2.0 (pH, organic carbon, texture, nutrients)
-- **Multi-Signal Fusion Engine** — Transparent weighted scoring combining visual, weather, forecast, and soil signals
-- **Interactive Dashboard** — Risk gauge, prediction charts, weather cards, soil profile, and recommendations
-- **PDF Report Export** — Download professional analysis reports
-- **Demo Mode** — 3 pre-analyzed scenarios for reliable presentation demos
-- **Analysis History** — Browse and revisit previous analyses
-- **Dark/Light Mode** — Premium UI with responsive design
+- **48-hour Abiotic Stress Forecast** — BiLSTM + attention time-series model outputs calibrated heat / water / waterlog probabilities over a defined lead-time window, with integrated-gradients (XAI) driver attribution surfaced on the dashboard and in the PDF report.
+- **Lead-Time Alert Framework** — Scheduled poller re-scores tracked locations every 3h; a probability above 0.6 fires a deduped in-app alert with suggested mitigation and top model drivers.
+- **Visual Confirmation (Image Classifier)** — Upload a leaf/crop image for optional MobileNetV2 inference (38 disease classes) that complements the forecast when the grower has a sample in hand.
+- **Weather + Soil Pipeline** — Historical and live ingestion from Open-Meteo / NASA POWER (weather) and SoilGrids v2.0 (soil) drives both the forecast features and the fusion-engine current-state risk score.
+- **Predictive Dashboard** — "Current State" gauge (multi-signal fusion) side-by-side with the "Predicted Stress (next 48h)" chart and SHAP-style driver panel.
+- **Alert Inbox** — Historical threshold-crossing forecasts with filters and click-through to full driver explanations.
+- **PDF Report Export** — Includes the 48-hour stress forecast and model drivers sections alongside the visual analysis.
+- **Demo Mode** — Three scripted end-to-end scenarios covering the three abiotic stress types.
 
 ## Tech Stack
 
@@ -128,13 +127,13 @@ If a data source is unavailable, its weight is redistributed proportionally amon
 
 ## Demo Mode
 
-Three pre-analyzed scenarios are included for reliable presentation:
+Three scripted end-to-end scenarios demonstrate the predictive pipeline:
 
-1. **Tomato Late Blight** (Severe) — Fungal disease in hot, humid conditions
-2. **Corn Common Rust** (Moderate) — Fungal infection with warm weather
-3. **Healthy Apple** (Low) — Healthy crop in mild conditions
+1. **Pre-heatwave Punjab wheat field** — `heat_prob` ramps from 0.12 → 0.78 over the 48h horizon; fusion "current state" still reads Moderate while the forecast already crosses the alert threshold (lead-time ≈ 36h).
+2. **Monsoon waterlogging in Kerala paddy** — `waterlog_prob` of 0.71 at 48h driven by 72h rainfall + poor-drainage soil features; lead-time banner surfaces drainage-clearance mitigation.
+3. **Drought onset in Marathwada cotton** — 14-day SPI and soil-water balance drive `water_prob` to 0.68; top drivers are SPI-14 and VPD per integrated-gradients.
 
-Access via the Demo Gallery page — no model loading or API calls required.
+Access via the Demo Gallery page — each scenario includes the full forecast payload (probabilities, top drivers, confidence, lead hours) so the dashboard renders the predictive experience end-to-end without a live model call.
 
 ## API Endpoints
 
@@ -142,11 +141,13 @@ Access via the Demo Gallery page — no model loading or API calls required.
 |--------|----------|-------------|
 | GET | `/api/health` | Health check + model status |
 | POST | `/api/analyze/image` | Image-only inference |
-| POST | `/api/analyze/full` | Full analysis (image + weather + soil) |
+| POST | `/api/analyze/full` | Full analysis (image + weather + soil + stress forecast) |
+| GET | `/api/analyze/forecast/stress?lat=&lon=&lead_hours=48` | **Predictive**: abiotic-stress probabilities + XAI drivers |
+| GET | `/api/alerts/stress` | Historical lead-time stress alerts (threshold-crossings) |
 | GET | `/api/environment?lat=&lon=` | Weather + soil data |
 | GET | `/api/history` | List previous analyses |
 | GET | `/api/history/{id}` | Get full analysis by ID |
-| GET | `/api/report/{id}` | Download PDF report |
+| GET | `/api/report/{id}` | Download PDF report (includes forecast + XAI sections) |
 | GET | `/api/demo/scenarios` | List demo scenarios |
 
 ## Model Fallback Strategy
@@ -157,11 +158,11 @@ Access via the Demo Gallery page — no model loading or API calls required.
 
 ## Limitations
 
-- Uses **pretrained models** and **public data** — no custom training
-- Designed as an **educational prototype** for academic purposes
-- Does **not replace** agronomist judgment or professional advice
-- Image inference reflects disease/anomaly signals, not direct abiotic stress measurement
-- Risk scores are derived from multi-signal fusion, not field-calibrated data
+- **Weak-supervision training labels** — the BiLSTM stress forecast is trained against threshold-derived labels (SPI < −1 for drought, T_air > crop-specific cutoff for heat, rainfall + poor-drainage rule for waterlogging). These are *proxies* for ground truth, not field-validated incident reports, and the `dataset_card.md` in `backend/data/training/` documents the exact rules and their known failure modes.
+- **Not field-calibrated** — neither the forecast probabilities nor the fusion "current state" score has been tuned against in-field agronomist observations. Treat outputs as decision-support signals, not diagnoses.
+- **Image classifier is pretrained, not retrained** — disease labels come from PlantVillage via MobileNetV2; field-captured phones under variable lighting will generalise imperfectly.
+- **Regional coverage** — the forecast model is trained on a small set of Indian agri-zones. Out-of-distribution locations (different climate regimes) will produce lower-quality probabilities, and the `confidence` field is a calibration proxy, not a guarantee.
+- **Educational prototype** — designed for academic submission alignment with the project PPT; does not replace agronomist judgment or professional advice.
 
 ## Project Structure
 

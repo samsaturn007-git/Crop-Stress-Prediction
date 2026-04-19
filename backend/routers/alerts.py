@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from auth import AuthUser, get_current_user
+from database import _rest_url, get_client
 from services.alert_service import alert_service
 from services.epidemiology_service import available_rule_types
 
@@ -136,3 +137,34 @@ async def push_subscribe(body: PushSubBody, user: AuthUser = Depends(get_current
 async def push_unsubscribe(body: PushSubBody, user: AuthUser = Depends(get_current_user)):
     ok = await alert_service.remove_push_subscription(user.id, body.endpoint)
     return {"unsubscribed": ok}
+
+
+# ------------------------------------------------------------------
+# Phase 3 — lead-time stress alerts (fired by the BiLSTM forecast poller).
+# ------------------------------------------------------------------
+
+
+@router.get("/stress")
+async def list_stress_alerts(
+    stress_type: Optional[str] = None,
+    limit: int = 50,
+    user: AuthUser = Depends(get_current_user),
+):
+    """Return historical forecasts that crossed the alert threshold.
+
+    Filters to the caller's alerts (or global alerts when no user_id was set).
+    Supports ``stress_type`` filter (heat/water/waterlog).
+    """
+    params: dict[str, str] = {
+        "order": "fired_at.desc",
+        "limit": str(max(1, min(limit, 200))),
+        "or": f"(user_id.eq.{user.id},user_id.is.null)",
+    }
+    if stress_type in {"heat", "water", "waterlog"}:
+        params["stress_type"] = f"eq.{stress_type}"
+
+    client = get_client()
+    resp = await client.get(_rest_url("stress_alerts"), params=params)
+    if resp.status_code != 200:
+        return {"alerts": []}
+    return {"alerts": resp.json()}

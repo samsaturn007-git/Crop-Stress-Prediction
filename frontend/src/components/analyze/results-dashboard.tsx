@@ -12,6 +12,9 @@ import { SoilPanel } from "./soil-panel";
 import { RecommendationsPanel } from "./recommendations-panel";
 import { ContributionChart } from "./contribution-chart";
 import { ForecastChart } from "./forecast-chart";
+import { StressForecastChart } from "./stress-forecast-chart";
+import { LeadTimeAlert } from "./lead-time-alert";
+import { ShapDriverPanel } from "./shap-driver-panel";
 import { SeverityIndicator } from "./severity-indicator";
 import { HeatmapPanel } from "./heatmap-panel";
 import { ChatDrawer } from "./chat-drawer";
@@ -51,11 +54,17 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Card className="md:col-span-1">
           <CardContent className="pt-6 pb-6 flex flex-col items-center">
+            <p className="text-label-upper text-muted-foreground/60 mb-2">
+              Current State
+            </p>
             <RiskGauge score={result.risk_score} band={result.risk_band} />
             <div className="mt-4 flex items-center gap-2">
               <span className={`h-3 w-3 rounded-full ${riskColor.bg}`} />
               <span className="text-sm font-semibold">{result.risk_band} Risk</span>
             </div>
+            <p className="mt-1 text-[11px] text-muted-foreground/60 text-center">
+              Multi-signal fusion of visual + weather + soil
+            </p>
           </CardContent>
         </Card>
 
@@ -138,6 +147,21 @@ export function ResultsDashboard({ result }: ResultsDashboardProps) {
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground/80">{result.explanation}</p>
       </div>
+
+      {/* Phase 3: Abiotic stress forecast (lead-time banner + 48h chart + XAI drivers) */}
+      {result.stress_forecast && (
+        <div className="space-y-5">
+          <LeadTimeAlert forecast={result.stress_forecast} />
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+            <div className="lg:col-span-3">
+              <StressForecastChart forecast={result.stress_forecast} />
+            </div>
+            <div className="lg:col-span-2">
+              <ShapDriverPanel drivers={result.stress_forecast.top_drivers} />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Wave 4: Disease progression forecast */}
       {result.visual?.disease_flag && <ProgressionForecast analysisId={result.id} />}

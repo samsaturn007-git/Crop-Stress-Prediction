@@ -21,7 +21,46 @@ from services.phenology_service import phenology_service
 from services.field_service import field_service
 from services.cycle_service import cycle_service
 from services.treatment_service import treatment_service
+from services.stress_forecast_service import StressForecast, stress_forecast_service
+from services.cache import get_cache
 from services import forecast_service, spray_timing_service
+
+STRESS_FORECAST_CACHE_TTL = 3 * 3600  # 3h per phase-2 spec
+
+
+def _stress_cache_key(lat: float, lon: float, lead_hours: int) -> str:
+    return f"stress_forecast:{round(lat, 3)}:{round(lon, 3)}:{lead_hours}"
+
+
+async def _get_stress_forecast(
+    lat: float, lon: float, lead_hours: int = 48
+) -> Optional[StressForecast]:
+    """Return a cached-or-fresh StressForecast, persisting new ones."""
+    if not stress_forecast_service.is_ready():
+        return None
+    cache = get_cache()
+    key = _stress_cache_key(lat, lon, lead_hours)
+    cached = await cache.get(key)
+    if cached:
+        try:
+            return StressForecast.model_validate(cached)
+        except Exception:
+            await cache.delete(key)
+    try:
+        forecast = await stress_forecast_service.forecast(lat, lon, lead_hours=lead_hours)
+    except Exception as exc:
+        import logging as _log
+        _log.getLogger(__name__).warning("stress forecast failed: %s", exc)
+        return None
+    if forecast is None:
+        return None
+    await cache.set(key, forecast.model_dump(mode="json"), STRESS_FORECAST_CACHE_TTL)
+    try:
+        await history_service.save_stress_forecast(lat, lon, forecast)
+    except Exception as exc:
+        import logging as _log
+        _log.getLogger(__name__).warning("stress forecast persist failed: %s", exc)
+    return forecast
 
 router = APIRouter()
 
@@ -149,6 +188,7 @@ async def analyze_full(
         weather_service.fetch(latitude, longitude, captured_at=captured_dt),
         soil_service.fetch(latitude, longitude),
         _upload_to_storage(contents, storage_filename, image.content_type, user_id=user_id),
+        _get_stress_forecast(latitude, longitude, lead_hours=48),
         return_exceptions=True,
     )
 
@@ -156,6 +196,7 @@ async def analyze_full(
     weather_result = results[1] if not isinstance(results[1], Exception) else None
     soil_result = results[2] if not isinstance(results[2], Exception) else None
     storage_url = results[3] if not isinstance(results[3], Exception) else None
+    stress_forecast_result = results[4] if not isinstance(results[4], Exception) else None
 
     if visual_result is None and weather_result is None and soil_result is None:
         raise HTTPException(
@@ -274,15 +315,20 @@ async def analyze_full(
         field_id=field_id,
         crop_cycle_id=crop_cycle_id,
         growth_stage_bbch=growth_stage_bbch,
+        stress_forecast=stress_forecast_result,
     )
 
-    await history_service.save(
-        analysis,
-        user_id=user_id,
-        field_id=field_id,
-        crop_cycle_id=crop_cycle_id,
-        growth_stage_bbch=growth_stage_bbch,
-    )
+    try:
+        await history_service.save(
+            analysis,
+            user_id=user_id,
+            field_id=field_id,
+            crop_cycle_id=crop_cycle_id,
+            growth_stage_bbch=growth_stage_bbch,
+        )
+    except Exception as exc:
+        warnings.append(f"History save failed: {exc}")
+        analysis.warnings = warnings
 
     if user_id:
         try:
@@ -323,6 +369,35 @@ async def analyze_full(
             pass
 
     return analysis
+
+
+# ------------------------------------------------------------------
+# Stress forecast endpoint (Phase 2) — lead-time abiotic-stress probabilities.
+# ------------------------------------------------------------------
+
+
+@router.get("/forecast/stress", response_model=StressForecast)
+async def get_stress_forecast(
+    lat: float,
+    lon: float,
+    lead_hours: int = 48,
+):
+    """Calibrated abiotic-stress (heat/water/waterlog) probabilities for a point.
+
+    Cached for 3 hours and persisted for later backtesting. Returns 503 when
+    the model artifact is not yet trained (Phase 1 train_forecast.py).
+    """
+    if lead_hours not in (24, 48):
+        raise HTTPException(status_code=400, detail="lead_hours must be 24 or 48")
+    if not stress_forecast_service.is_ready():
+        raise HTTPException(
+            status_code=503,
+            detail="Stress forecast model not loaded. Run data/training/train_forecast.py first.",
+        )
+    forecast = await _get_stress_forecast(lat, lon, lead_hours=lead_hours)
+    if forecast is None:
+        raise HTTPException(status_code=502, detail="Forecast generation failed")
+    return forecast
 
 
 # ------------------------------------------------------------------

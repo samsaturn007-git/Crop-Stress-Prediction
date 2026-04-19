@@ -1,6 +1,6 @@
 import { API_BASE } from "./constants";
 import { getSupabase } from "./supabase-client";
-import type { AnalysisResult, HistorySummary } from "@/types";
+import type { AnalysisResult, HistorySummary, StressForecast } from "@/types";
 
 export class ApiError extends Error {
   constructor(
@@ -73,6 +73,52 @@ export async function analyzeImage(formData: FormData): Promise<AnalysisResult> 
 
 export async function getEnvironment(lat: number, lon: number) {
   return fetchApi(`/api/environment?lat=${lat}&lon=${lon}`);
+}
+
+export async function getStressForecast(
+  lat: number,
+  lon: number,
+  leadHours: 24 | 48 = 48,
+): Promise<StressForecast> {
+  return fetchApi(
+    `/api/analyze/forecast/stress?lat=${lat}&lon=${lon}&lead_hours=${leadHours}`,
+  );
+}
+
+export interface StressAlert {
+  id: string;
+  location_key: string;
+  user_id: string | null;
+  field_id: string | null;
+  stress_type: "heat" | "water" | "waterlog";
+  probability: number;
+  lead_hours: number;
+  payload: {
+    stress_type: string;
+    stress_label: string;
+    probability: number;
+    lead_hours: number;
+    lat: number;
+    lon: number;
+    top_drivers: Array<{ feature: string; contribution: number }>;
+    mitigation: string[];
+    confidence: number;
+    model_version: string;
+    generated_at: string;
+    status?: string;
+  };
+  fired_at: string;
+}
+
+export async function listStressAlerts(params?: {
+  stress_type?: "heat" | "water" | "waterlog";
+  limit?: number;
+}): Promise<{ alerts: StressAlert[] }> {
+  const q = new URLSearchParams();
+  if (params?.stress_type) q.set("stress_type", params.stress_type);
+  if (params?.limit) q.set("limit", String(params.limit));
+  const qs = q.toString();
+  return fetchApi(`/api/alerts/stress${qs ? `?${qs}` : ""}`);
 }
 
 export async function getHistory(params?: { field_id?: string }): Promise<{ analyses: HistorySummary[] }> {

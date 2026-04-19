@@ -232,6 +232,73 @@ class ReportService:
             story.append(w_table)
             story.append(Spacer(1, 4 * mm))
 
+        # ---- 5b. 48-hour Stress Forecast (Phase 3) ----
+        if analysis.stress_forecast is not None:
+            sf = analysis.stress_forecast
+            story.append(Paragraph(f"{sf.lead_hours}-hour Stress Forecast", heading_style))
+            probs_rows = [
+                ["Stress type", "Probability", "Status"],
+                [
+                    "Heat stress",
+                    f"{sf.heat_prob * 100:.0f}%",
+                    "ALERT" if sf.heat_prob >= 0.6 else "ok",
+                ],
+                [
+                    "Water stress (drought)",
+                    f"{sf.water_prob * 100:.0f}%",
+                    "ALERT" if sf.water_prob >= 0.6 else "ok",
+                ],
+                [
+                    "Waterlogging",
+                    f"{sf.waterlog_prob * 100:.0f}%",
+                    "ALERT" if sf.waterlog_prob >= 0.6 else "ok",
+                ],
+            ]
+            probs_table = Table(probs_rows, colWidths=[7 * cm, 4 * cm, 5 * cm])
+            probs_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e5e7eb")),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTSIZE", (0, 0), (-1, -1), 10),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#d1d5db")),
+            ]))
+            story.append(probs_table)
+            story.append(Spacer(1, 2 * mm))
+            story.append(Paragraph(
+                f"Model: {sf.model_version} &middot; confidence "
+                f"{sf.confidence * 100:.0f}% &middot; generated "
+                f"{sf.generated_at.isoformat()}",
+                small_style,
+            ))
+            story.append(Spacer(1, 4 * mm))
+
+            # ---- 5c. Model Drivers (XAI) ----
+            if sf.top_drivers:
+                story.append(Paragraph("Model Drivers (XAI)", heading_style))
+                story.append(Paragraph(
+                    "Integrated-gradients attribution for the dominant stress class. "
+                    "Positive values push the probability up, negative values pull it down.",
+                    body_style,
+                ))
+                driver_rows = [["Feature", "Contribution", "Direction"]]
+                for d in sf.top_drivers[:5]:
+                    arrow = "up" if d.contribution >= 0 else "down"
+                    driver_rows.append([
+                        d.feature.replace("_", " "),
+                        f"{d.contribution:+.4f}",
+                        arrow,
+                    ])
+                d_table = Table(driver_rows, colWidths=[8 * cm, 4 * cm, 4 * cm])
+                d_table.setStyle(TableStyle([
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e5e7eb")),
+                    ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                    ("FONTSIZE", (0, 0), (-1, -1), 9),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#d1d5db")),
+                ]))
+                story.append(d_table)
+                story.append(Spacer(1, 4 * mm))
+
         # ---- 6. Soil Summary ----
         if analysis.soil is not None:
             story.append(Paragraph("Soil Summary", heading_style))

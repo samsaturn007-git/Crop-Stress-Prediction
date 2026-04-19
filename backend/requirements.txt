@@ -23,3 +23,6 @@ scikit-image>=0.22.0
 scipy>=1.11.0
 email-validator>=2.0
 pywebpush>=1.14.0
+pandas>=2.1.0
+pyarrow>=15.0.0
+scikit-learn>=1.4.0

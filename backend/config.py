@@ -77,6 +77,12 @@ class Settings(BaseSettings):
     enable_alert_scheduler: bool = False
     alert_interval_hours: int = 6
 
+    # Stress forecast poller (Phase 2)
+    enable_forecast_poller: bool = False
+    forecast_poll_interval_hours: int = 3
+    stress_alert_prob_threshold: float = 0.6
+    stress_alert_dedup_hours: int = 12
+
     # Rate limiting
     default_rate_limit_per_min: int = 60
     analyze_rate_limit_per_day: int = 50

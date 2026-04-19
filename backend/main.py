@@ -52,6 +52,15 @@ async def lifespan(app: FastAPI):
         job_queue.start_worker()
         print(f"Job worker started ({settings.job_worker_concurrency} concurrency)")
 
+    # Phase 2: stress forecast poller (lead-time alert framework).
+    forecast_poller_task = None
+    if settings.enable_forecast_poller:
+        from tasks.forecast_poller import start_poller
+        forecast_poller_task = start_poller(settings.forecast_poll_interval_hours)
+        print(
+            f"Stress forecast poller started (every {settings.forecast_poll_interval_hours}h)"
+        )
+
     # Wave 4: periodic NDVI refresh enqueue.
     ndvi_task = None
     if settings.enable_ndvi_refresh:
@@ -81,6 +90,10 @@ async def lifespan(app: FastAPI):
 
     if ndvi_task:
         ndvi_task.cancel()
+
+    if forecast_poller_task:
+        from tasks.forecast_poller import stop_poller
+        stop_poller()
 
 
 app = FastAPI(
