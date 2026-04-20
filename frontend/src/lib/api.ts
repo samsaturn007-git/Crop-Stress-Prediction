@@ -66,9 +66,19 @@ export async function analyzeImage(formData: FormData): Promise<AnalysisResult> 
   }
   if (!res.ok) {
     const text = await res.text().catch(() => "Analysis failed");
-    throw new ApiError(res.status, text);
+    throw new ApiError(res.status, extractDetail(text));
   }
   return res.json();
+}
+
+function extractDetail(body: string): string {
+  try {
+    const parsed = JSON.parse(body);
+    if (parsed && typeof parsed.detail === "string") return parsed.detail;
+  } catch {
+    /* not JSON — fall through */
+  }
+  return body || "Analysis failed";
 }
 
 export async function getEnvironment(lat: number, lon: number) {

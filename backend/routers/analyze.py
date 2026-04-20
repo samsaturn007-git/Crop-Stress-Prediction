@@ -14,6 +14,7 @@ from middleware.rate_limit_deps import analyze_rate_limit
 from database import _rest_url, get_client, _storage_url
 from models.schemas import AnalysisResult, ImageAnalysisResult
 from services.ml_service import ml_service
+from services.plant_validator import validate_is_plant
 from services.weather_service import weather_service
 from services.soil_service import soil_service
 from services.fusion_engine import fusion_engine
@@ -127,6 +128,18 @@ async def analyze_image(
     with open(local_path, "wb") as f:
         f.write(contents)
 
+    validation = validate_is_plant(local_path)
+    if not validation.is_plant:
+        try:
+            local_path.unlink()
+        except Exception:
+            pass
+        raise HTTPException(
+            status_code=422,
+            detail=validation.reason
+            or "Image does not appear to contain a crop or plant.",
+        )
+
     try:
         if not ml_service.is_loaded:
             ml_service.load()
@@ -175,6 +188,18 @@ async def analyze_full(
     local_path = settings.uploads_dir / f"{analysis_id}.{ext}"
     with open(local_path, "wb") as f:
         f.write(contents)
+
+    validation = validate_is_plant(local_path)
+    if not validation.is_plant:
+        try:
+            local_path.unlink()
+        except Exception:
+            pass
+        raise HTTPException(
+            status_code=422,
+            detail=validation.reason
+            or "Image does not appear to contain a crop or plant.",
+        )
 
     loop = asyncio.get_event_loop()
 
