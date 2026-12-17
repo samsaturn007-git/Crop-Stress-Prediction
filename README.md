@@ -1,16 +1,20 @@
 # CropGuard AI
 
-**Predictive crop-stress forecasting using time-series weather, soil intelligence, and pretrained vision models.**
+**How much warning can a grower get before weather conditions become stressful for a crop?** CropGuard estimates heat, drought and waterlogging risk over the next 48 hours. A separate vision model can analyze a leaf image alongside the weather and soil inputs.
 
-CropGuard AI forecasts the probability of abiotic stress — heat, drought, and waterlogging — over a 24–48h window so growers can act *before* visible damage. An optional image classifier provides visual confirmation when a leaf sample is available.
+![Wheat demo with a lead-time alert, 48-hour heat forecast and feature contributions](docs/screenshots/wheat-forecast.png)
 
----
+*The Punjab wheat scenario, rendered locally from the [bundled examples](backend/data/demo_scenarios.json). The 38/100 current score and the 78% forecast describe different quantities. One summarizes present stress, the other estimates future heat risk.*
+
+[Run locally](#quick-start) · [Explore three scenarios](#demo-scenarios) · [Training data](backend/data/training/dataset_card.md) · [Limitations](#limitations)
+
+This is a research prototype. The training labels come from weather and soil rules. The estimates have yet to be validated against observed crop damage in the field.
 
 ## Highlights
 
-- **48h abiotic stress forecast** — BiLSTM + attention model outputs calibrated heat / water / waterlog probabilities, with integrated-gradients driver attribution.
+- **48h abiotic stress forecast** — BiLSTM + attention model estimates heat, drought and waterlogging probabilities, with integrated-gradients driver attribution.
 - **Lead-time alerts** — A poller re-scores tracked locations every 3h; probabilities above 0.6 fire deduped in-app alerts with mitigation tips.
-- **Visual confirmation** — Optional MobileNetV2 inference over 38 PlantVillage disease classes.
+- **Leaf image classification** — Optional MobileNetV2 inference over 38 PlantVillage disease classes.
 - **Weather + soil pipeline** — Open-Meteo and NASA POWER for weather; SoilGrids v2.0 for soil.
 - **Dashboard** — "Current State" fusion gauge alongside the "Predicted Stress (next 48h)" chart and driver panel.
 - **Alert inbox** — Historical threshold crossings with filters and drill-through.
@@ -47,7 +51,7 @@ CropGuard AI forecasts the probability of abiotic stress — heat, drought, and 
 
 ### Prerequisites
 - Python 3.10+
-- Node.js 18+
+- A Node.js release compatible with the [frontend dependencies](frontend/package.json)
 - npm
 
 ### Backend
@@ -64,6 +68,8 @@ uvicorn main:app --reload --port 8000
 The model (~14MB) downloads on first run.
 
 ### Frontend
+
+In a separate terminal, start at the repository root. Create `frontend/.env.local` with `NEXT_PUBLIC_API_URL` pointing to the backend and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for development sign-in. Keep service credentials on the backend.
 
 ```bash
 cd frontend
